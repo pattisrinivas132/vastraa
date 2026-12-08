@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState, useEffect } from "react";
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import type { RailGarment } from "@/components/ui/product-rail-gallery";
 
@@ -129,7 +129,10 @@ export const RAIL_DEMO_ITEMS: RailGarment[] = [
 
 export default function ClothingRailHeroDemo({ autoplay = true }: { autoplay?: boolean }) {
   return (
-    <main data-rail-demo className="flex min-h-svh w-full items-center justify-center bg-background text-foreground">
+    <>
+      <Navigation />
+      <main>
+      <section id="rail" data-rail-demo className="flex min-h-svh w-full items-center justify-center bg-background text-foreground">
       <ClothingRailHero
         items={RAIL_DEMO_ITEMS}
         hanger="none"
@@ -139,7 +142,10 @@ export default function ClothingRailHeroDemo({ autoplay = true }: { autoplay?: b
         autoplay={autoplay}
         action={(openItem) => <CollectionPicker onChoose={openItem} />}
       />
+    </section>
+    <LandingSections />
     </main>
+    </>
   );
 }
 
@@ -174,4 +180,47 @@ function CollectionPicker({ onChoose }: { onChoose: (index: number) => void }) {
       </dialog>
     </>
   );
+}
+
+const labels = [
+  {name:"DHxWHY", id:"dhxwhy", pieces:[0,5], note:"Tonal embroidery and raised puff prints."},
+  {name:"CCgather", id:"ccgather", pieces:[1,6,9], note:"Graphic tees, piqué knits and bold back prints."},
+  {name:"Maestiq", id:"maestiq", pieces:[2,4], note:"Oxford cotton and heavyweight fleece."},
+];
+function Navigation() {
+  const [active,setActive] = useState("rail");
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const track = () => {
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+      const current = sections.filter(s => s.getBoundingClientRect().top <= window.innerHeight*.45).pop();
+      setActive(current?.id ?? "rail");
+    };
+    const dismiss = (e:PointerEvent) => { if(menu.current && !menu.current.contains(e.target as Node)) menu.current.open=false; };
+    track(); window.addEventListener("scroll",track,{passive:true}); document.addEventListener("pointerdown",dismiss);
+    return () => {window.removeEventListener("scroll",track);document.removeEventListener("pointerdown",dismiss);};
+  },[]);
+  return <nav className="topnav" aria-label="Main navigation" onKeyDown={e=>{if(e.key==="Escape" && menu.current?.open){menu.current.open=false;menu.current.querySelector("summary")?.focus();}}}>
+    <a className="wordmark" href="#rail">The Clothing Rail</a>
+    <div className="navlinks">
+      <a href="#rail" aria-current={active==="rail"?"location":undefined}>Rail</a>
+      <details ref={menu}><summary className={active!=="rail"&&active!=="contact"?"selected":""}>Brands</summary><div className="brandmenu">{labels.map(b=><a key={b.id} href={"#"+b.id} onClick={()=>{if(menu.current)menu.current.open=false;}}>{b.name}</a>)}</div></details>
+      <a href="#contact" aria-current={active==="contact"?"location":undefined}>Contact</a>
+    </div>
+  </nav>;
+}
+function LandingSections() {
+  const [saved,setSaved] = useState(false);
+  return <div className="landing"><h2 className="sectiontitle">The brand edit</h2>
+    {labels.map(b=><section id={b.id} className="labelrow" key={b.id}>
+      <div><h3>{b.name}</h3><p>{b.note}</p></div>
+      <ul>{b.pieces.map(i=>{const g=RAIL_DEMO_ITEMS[i];return <li key={g.id}><figure><div className="piece"><img loading="lazy" src={g.image} alt={g.name}/><img loading="lazy" src={g.backImage} alt="" /></div><figcaption>{g.name}<small>{g.tag}</small></figcaption></figure></li>;})}</ul>
+    </section>)}
+    <section id="contact" className="contact"><div><h2>Contact</h2><p>Have a question about a piece? Prepare an enquiry to share with the team.</p></div>
+      <form onChange={()=>setSaved(false)} onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const url=URL.createObjectURL(new Blob([String(f.get("email"))+"\n\n"+String(f.get("message"))],{type:"text/plain"}));const a=document.createElement("a");a.href=url;a.download="clothing-rail-enquiry.txt";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);setSaved(true);}}>
+        <label>Your email<input type="email" name="email" autoComplete="email" required/></label>
+        <label>Enquiry<textarea name="message" rows={3} required/></label>
+        <button>Download enquiry draft</button><span role="status">{saved?"Your draft is ready to share.":""}</span>
+      </form>
+    </section></div>;
 }
