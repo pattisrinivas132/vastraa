@@ -67,3 +67,26 @@ html{scroll-padding-top:5rem;scroll-behavior:smooth}
 .contact form{display:grid;gap:1rem;max-width:35rem}.contact label{font-size:.9rem}.contact input,.contact textarea{display:block;border:1px solid var(--color-border);border-radius:.4rem;width:100%;margin-top:.3rem;padding:.7rem;background:white}.contact button{justify-self:start;padding:.75rem 1.25rem;border-radius:3rem;background:var(--color-foreground);color:white}
 @media(max-width:650px){.labelrow,.contact{grid-template-columns:1fr}.labelrow ul{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.piece img{transition:none}}
+
+/* Client presentation finish */
+:root{--color-foreground:#263b32;--color-ring:#8f6848;--color-muted-foreground:#716c60;--color-border:#dfd8cb;--color-background:#faf8f2}
+body{background:#faf8f2}
+.topnav{padding:.8rem clamp(1rem,6vw,6rem);background:#faf8f2ed;border-color:#ded8cb}
+.wordmark{font-size:1.6rem;color:#283d33}
+.navlinks{background:#eeece4}.navlinks>a,.navlinks summary{transition:background .2s,color .2s}
+.navlinks [aria-current],.navlinks .selected,.navlinks details[open] summary{background:#344c3e}
+#rail{min-height:calc(100svh - 4.2rem);background:radial-gradient(ellipse at center,#f1eee4 0,#faf8f2 72%)}
+#rail header p:first-child{color:#846a4e;letter-spacing:.3em}
+#rail header h2{color:#263b32}
+.landing{max-width:86rem;padding-top:clamp(4rem,9vw,8rem)}
+.edit-intro{max-width:48rem;margin-bottom:4rem}.edit-intro h2{white-space:pre-line;font:400 clamp(3rem,7vw,6.5rem)/.96 Georgia,serif;letter-spacing:-.065em;color:#263b32}.edit-intro p{margin-top:1.3rem;font-size:1.05rem}
+.edit-mark{font:600 .72rem "Courier New",monospace;letter-spacing:.18em;color:#956b48}
+.labelrow{scroll-margin-top:6rem;border-color:#d9d2c4;margin-top:0;padding:2.7rem 0;align-items:center}
+.labelrow h3{font-size:2.7rem;color:#344c3e}.piece{background:#f0ede4;border-radius:.35rem;overflow:hidden}.piece img{padding:.45rem}.piece:hover img{transform:scale(1.035)}.labelrow figure{transition:transform .25s}.labelrow figure:hover{transform:translateY(-3px)}
+.labelrow figcaption{font-size:.92rem}.landing small{font:500 .82rem "Courier New",monospace;margin-top:.2rem}
+.contact{scroll-margin-top:6rem;margin-top:2rem;padding:clamp(2rem,5vw,4rem);grid-template-columns:1fr 1fr;gap:4rem;background:#eceee6;border:0;border-radius:.6rem}.contact h2{color:#344c3e}.contact p{font-size:1rem;line-height:1.7}.contact form{width:100%;max-width:none}.contact input,.contact textarea{background:#faf9f5;border-color:#d4d0c4;padding:.85rem}.contact input:focus,.contact textarea:focus{outline:2px solid #8f6848;outline-offset:2px}.contact button{background:#344c3e;padding:.85rem 1.35rem}
+.site-footer{margin:4rem calc(clamp(1.25rem,5vw,5rem)*-1) -4rem;padding:3rem clamp(1.25rem,5vw,5rem) 1.3rem;background:#283d33;color:#f8f5ec}
+.footer-top{display:grid;grid-template-columns:1.2fr 1fr auto;gap:2rem;align-items:start;padding-bottom:3rem}.footer-brand{font:400 2rem Georgia,serif;letter-spacing:-.04em}.footer-top p{color:#c6c7ba;font-size:.92rem;margin-top:.55rem}.footer-nav{display:grid;gap:.65rem;font-size:.94rem}.footer-nav a:hover,.footer-bottom a:hover{text-decoration:underline;text-underline-offset:4px}.back-top{border:1px solid #8b9489;border-radius:3rem;padding:.65rem 1rem;font-size:.85rem}.back-top span{margin-left:.6rem}
+.footer-bottom{border-top:1px solid #647167;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;font-size:.74rem;letter-spacing:.07em;color:#d1d2c8}
+@media(max-width:650px){.labelrow,.contact{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr}.back-top{justify-self:start}.footer-bottom{flex-direction:column;gap:.6rem}.edit-intro{margin-bottom:2.5rem}}
+@media(prefers-reduced-motion:reduce){.labelrow figure,.piece img{transition:none}}
