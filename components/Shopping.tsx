@@ -5,6 +5,7 @@ import {
   useState,
   useRef,
   ReactNode,
+  FormEvent,
 } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -17,6 +18,7 @@ import {
   nameOf,
   validLine,
   Line,
+  catalogCategories,
 } from "@/lib/catalog";
 import { Icon } from "./Icon";
 import { bundleOffer } from "@/lib/bundles";
@@ -195,42 +197,41 @@ export function Header() {
     </>
   );
 }
-function NavLinks() {
+function NavLinks({ mobile = false }: { mobile?: boolean }) {
   return (
     <>
-      <Link prefetch={false} href="/shop/">
-        Shop collection
-      </Link>
+      <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}>
+        <summary>Shop</summary>
+        <div className="nav-category-menu">
+          <Link prefetch={false} href="/shop/">All clothing</Link>
+          {catalogCategories.map((category) => <Link key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}
+        </div>
+      </details>
       <Link prefetch={false} href="/rail/">
         The rail
       </Link>
       <Link prefetch={false} href="/lookbook/">
         Lookbook
       </Link>
-      <Link prefetch={false} href="/shop/?category=Shirts">Clothing</Link>
     </>
   );
 }
 export function Footer() {
+  const [subscribed,setSubscribed]=useState(false);
+  const subscribe=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();const field=event.currentTarget.elements.namedItem("email") as HTMLInputElement;try{const list=JSON.parse(localStorage.getItem("vastra.newsletter.preview")||"[]");if(!list.includes(field.value))localStorage.setItem("vastra.newsletter.preview",JSON.stringify([...list,field.value]));}catch{}setSubscribed(true);field.value="";};
   return (
     <footer className="footer">
       <div className="foot-main">
-        <div>
+        <div className="foot-brand">
           <Wordmark />
-          <p>A wardrobe in good company.</p>
+          <p>Clothes for the days that make up a life.</p>
+          <small>Thoughtfully chosen menswear, designed to find its way into your regular rotation.</small>
         </div>
-        <nav aria-label="Footer navigation">
-          <NavLinks />
-          <Link href="/contact/">Studio enquiries</Link>
-          <Link prefetch={false} href="/saved/">
-            Saved pieces
-          </Link>
-          <Link prefetch={false} href="/admin/">Studio admin</Link>
-        </nav>
+        <div className="foot-links"><nav aria-label="Shop departments"><b>Shop</b>{catalogCategories.map((category)=><Link key={category} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</nav><nav aria-label="Vastra information"><b>Vastra &amp; Co.</b><Link href="/lookbook/">Our lookbook</Link><Link href="/rail/">The clothing rail</Link><Link href="/contact/">Contact the studio</Link><Link href="/saved/">Saved pieces</Link><Link href="/admin/">Studio admin</Link></nav><div className="foot-news"><b>A note from the wardrobe</b><p>New arrivals, considered edits and a little inspiration. Infrequent, always intentional.</p><form onSubmit={subscribe}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address"/><button type="submit">Join the list</button></form><span className="newsletter-state" aria-live="polite">{subscribed?"Signed up for this preview. No email was sent.":""}</span></div></div>
       </div>
       <div className="foot-base">
-        <span>© Vastra & Co.</span>
-        <span>Thoughtful everyday wear &nbsp; / &nbsp; INR ₹</span>
+        <span>© Vastra & Co. &nbsp; · &nbsp; India</span>
+        <span>Preview store · No payment is collected &nbsp; / &nbsp; INR ₹</span>
       </div>
     </footer>
   );
@@ -305,7 +306,7 @@ function Panels() {
         </div>
         {panel === "menu" && (
           <nav className="mobile-links">
-            <NavLinks />
+            <NavLinks mobile />
             <Link href="/saved/">Saved pieces</Link>
           </nav>
         )}
