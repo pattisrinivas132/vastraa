@@ -24,6 +24,7 @@ export interface RailGarment {
   sideImage?: string;
   /** Short hang-tag text such as a price or a size. */
   tag?: string;
+  href?: string;
   /** Short facts listed in the detail view. */
   details?: string[];
 }
@@ -47,6 +48,7 @@ export interface ClothingRailHeroProps extends React.ComponentProps<"section"> {
   autoplay?: boolean;
   /** Milliseconds each piece faces the front during autoplay. */
   interval?: number;
+  onTourStop?: () => void;
   /** Drawn hanger. Use "none" when your photos already include a hanger with its hook at the top. */
   hanger?: "wood" | "matte" | "none";
   labels?: ClothingRailHeroLabels;
@@ -533,6 +535,7 @@ export function ClothingRailHero({
   hanger = "wood",
   labels = DEFAULT_LABELS,
   onOpenChange,
+  onTourStop,
   className,
   ...rest
 }: ClothingRailHeroProps) {
@@ -772,7 +775,7 @@ export function ClothingRailHero({
     });
   }, [impulse]);
 
-  const stop = React.useCallback(() => setPlaying(false), []);
+  const stop = React.useCallback(() => {setPlaying(false);onTourStop?.()}, [onTourStop]);
 
   React.useEffect(() => {
     if (!playing || reduced || openIndex !== null || count === 0 || !size.width) return;
@@ -1184,7 +1187,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
     if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") { turnTo(side === "front" ? "back" : "front"); return; }
     if (event.key !== "Tab") return;
-    const controls = [...(dialogRef.current?.querySelectorAll("button") ?? [])].filter((node) => !node.disabled);
+    const controls = [...(dialogRef.current?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]") ?? [])];
     const first = controls[0];
     const last = controls.at(-1);
     if (!first || !last) return;
@@ -1235,6 +1238,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
               {item.details.map((detail) => <li key={detail} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{detail}</li>)}
             </ul>
           )}
+          {item.href && <a href={item.href} className="btn dark rail-buy">Shop this piece · {item.tag}</a>}
           <div role="group" aria-label={`${labels.front} / ${labels.back}`} className="mt-2 inline-flex justify-center gap-6 md:justify-start">
             {(["front", "back"] as const).map((face) => (
               <button key={face} type="button" aria-pressed={side === face} onClick={() => turnTo(face)} className={`relative pb-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${side === face ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>

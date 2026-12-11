@@ -1,0 +1,234 @@
+import { useRef, useState } from "react";
+import Link from "next/link";
+import {
+  products,
+  productPath,
+  sizes,
+  getProduct,
+  nameOf,
+} from "@/lib/catalog";
+import { Favorite, useShop } from "@/components/Shopping";
+import { Grid } from "@/components/Edit";
+import { Seo, origin } from "@/components/Seo";
+import { Icon } from "@/components/Icon";
+export function getStaticPaths() {
+  return {
+    paths: products.map((p) => ({ params: { id: p.id } })),
+    fallback: false,
+  };
+}
+export function getStaticProps({ params }: { params: { id: string } }) {
+  return { props: { id: params.id } };
+}
+export default function Piece({ id }: { id: string }) {
+  const p = getProduct(id)!;
+  const { add } = useShop(),
+    [face, setFace] = useState(0),
+    [size, setSize] = useState(""),
+    [missing, setMissing] = useState(false);
+  const zoom = useRef<HTMLDialogElement>(null),
+    guide = useRef<HTMLDialogElement>(null),
+    firstSize = useRef<HTMLButtonElement>(null);
+  const images = [p.image, p.backImage, p.sideImage],
+    labels = ["Front", "Back", "Side"];
+  const related = [...products]
+    .filter((o) => o.id !== id)
+    .sort(
+      (a, b) =>
+        Number(b.category === p.category) - Number(a.category === p.category),
+    )
+    .slice(0, 4);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    image: images.map((im) => origin + im),
+    description: p.description,
+    sku: p.id,
+    color: p.shade,
+    category: p.category,
+    url: origin + productPath(p),
+  };
+  const submit = () => {
+    if (!size) {
+      setMissing(true);
+      firstSize.current?.focus();
+      return;
+    }
+    add(id, size);
+  };
+  return (
+    <div className="wrap pdp">
+      <Seo
+        title={p.name}
+        path={productPath(p)}
+        description={p.description}
+        photo={p.image}
+        schema={schema}
+      />
+      <nav className="crumb" aria-label="Breadcrumb">
+        <Link href="/shop/">Collection</Link> / {p.name}
+      </nav>
+      <div className="pdp-grid">
+        <div>
+          <div className={"pdp-photo field-" + p.id}>
+            <img
+              key={face}
+              src={images[face]}
+              alt={p.name + ", " + labels[face].toLowerCase() + " view"}
+              width="645"
+              height="1000"
+              fetchPriority="high"
+            />
+            <button
+              className="iconbtn zoom"
+              aria-label="Enlarge garment image"
+              onClick={() => zoom.current?.showModal()}
+            >
+              <Icon name="expand" />
+            </button>
+          </div>
+          <div className="photo-switch">
+            {labels.map((s, i) => (
+              <button
+                key={s}
+                aria-pressed={i === face}
+                onClick={() => setFace(i)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="pdp-copy">
+          <p className="kicker">
+            <span />
+            {p.category}
+          </p>
+          <div className="pdp-name">
+            <h1>{nameOf(p)}</h1>
+            <Favorite id={id} />
+          </div>
+          <p className="pdp-price">{p.tag}</p>
+          <p className="pdp-desc">{p.description}</p>
+          <p className="swatch">
+            <i style={{ background: p.color }} />
+            {p.shade}
+          </p>
+          <fieldset>
+            <legend>Choose a size</legend>
+            <div className="size-options">
+              {sizes.map((s, i) => (
+                <button
+                  key={s}
+                  ref={i === 0 ? firstSize : undefined}
+                  aria-pressed={s === size}
+                  onClick={() => {
+                    setSize(s);
+                    setMissing(false);
+                  }}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <button
+            className="textlink size-guide"
+            onClick={() => guide.current?.showModal()}
+          >
+            Size guide
+          </button>
+          {missing && (
+            <p className="form-error" role="alert">
+              Choose a size to add this piece.
+            </p>
+          )}
+          <button className="btn dark buy" onClick={submit}>
+            Add to bag <Icon name="bag" size={18} />
+          </button>
+          <details className="accordion" open>
+            <summary>
+              Fabric & details <Icon name="plus" size={17} />
+            </summary>
+            <ul>
+              {p.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </details>
+          <details className="accordion">
+            <summary>
+              Delivery <Icon name="plus" size={17} />
+            </summary>
+            <p>
+              Preview standard delivery is ₹99, complimentary on bags of ₹5,000
+              or more. Express delivery is ₹199. Orders placed here are for
+              demonstration.
+            </p>
+          </details>
+        </div>
+      </div>
+      <section className="section">
+        <div className="section-head">
+          <h2>
+            Wear it <em>with.</em>
+          </h2>
+        </div>
+        <Grid items={related} />
+      </section>
+      <dialog className="modal" ref={guide} aria-labelledby="guide-title">
+        <form method="dialog">
+          <button className="iconbtn" aria-label="Close size guide">
+            <Icon name="close" />
+          </button>
+        </form>
+        <p className="kicker">Fit notes</p>
+        <h2 id="guide-title">Size guide</h2>
+        <p>
+          Body chest measurements in centimetres for this preview collection.
+          For a roomier fit, choose the larger size.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Size</th>
+              <th>Chest (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {["81–86", "87–92", "93–98", "99–104", "105–110"].map((v, i) => (
+              <tr key={v}>
+                <td>{sizes[i]}</td>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </dialog>
+      <dialog
+        ref={zoom}
+        className="modal zoom-modal"
+        aria-label={p.name + " enlarged image"}
+      >
+        <form method="dialog">
+          <button className="iconbtn" aria-label="Close enlarged image">
+            <Icon name="close" />
+          </button>
+        </form>
+        <img src={images[face]} alt={p.name + ", " + labels[face]} />
+        <div className="photo-switch">
+          {labels.map((s, i) => (
+            <button
+              key={s}
+              aria-pressed={i === face}
+              onClick={() => setFace(i)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </dialog>
+    </div>
+  );
+}

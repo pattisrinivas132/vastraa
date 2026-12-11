@@ -1,0 +1,420 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useRef,
+  ReactNode,
+} from "react";
+import { useRouter } from "next/router";
+import Link from "next/link";
+import {
+  getProduct,
+  products,
+  money,
+  totalOf,
+  productPath,
+  nameOf,
+  validLine,
+  Line,
+} from "@/lib/catalog";
+import { Icon } from "./Icon";
+type Panel = "bag" | "search" | "menu" | null;
+type ShoppingState = {
+  lines: Line[];
+  saved: string[];
+  ready: boolean;
+  add: (id: string, size: string) => void;
+  quantity: (id: string, size: string, qty: number) => void;
+  clear: () => void;
+  toggle: (id: string) => void;
+  open: (panel: Panel) => void;
+  panel: Panel;
+};
+const Context = createContext<ShoppingState | null>(null);
+export function useShop() {
+  const s = useContext(Context);
+  if (!s) throw new Error("Shopping provider required");
+  return s;
+}
+function readList(key: string): unknown[] {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+export function Shopping({ children }: { children: ReactNode }) {
+  const [lines, setLines] = useState<Line[]>([]),
+    [saved, setSaved] = useState<string[]>([]),
+    [ready, setReady] = useState(false),
+    [panel, open] = useState<Panel>(null);
+  const router = useRouter();
+  useEffect(() => {
+    const load = () => {
+      setLines(readList("vastra.bag.v1").filter(validLine));
+      setSaved(
+        readList("vastra.saved.v1").filter(
+          (id): id is string => typeof id === "string" && !!getProduct(id),
+        ),
+      );
+    };
+    load();
+    setReady(true);
+    window.addEventListener("storage", load);
+    return () => window.removeEventListener("storage", load);
+  }, []);
+  useEffect(() => {
+    if (ready) {
+      try {
+        localStorage.setItem("vastra.bag.v1", JSON.stringify(lines));
+      } catch {}
+    }
+  }, [ready, lines]);
+  useEffect(() => {
+    if (ready) {
+      try {
+        localStorage.setItem("vastra.saved.v1", JSON.stringify(saved));
+      } catch {}
+    }
+  }, [ready, saved]);
+  useEffect(() => {
+    const close = () => open(null);
+    router.events.on("routeChangeStart", close);
+    return () => router.events.off("routeChangeStart", close);
+  }, [router.events]);
+  const add = (id: string, size: string) => {
+    setLines((old) => {
+      const item = old.find((l) => l.id === id && l.size === size);
+      return item
+        ? old.map((l) =>
+            l === item ? { ...l, qty: Math.min(10, l.qty + 1) } : l,
+          )
+        : [...old, { id, size, qty: 1 }];
+    });
+    open("bag");
+  };
+  const quantity = (id: string, size: string, qty: number) =>
+    setLines((old) =>
+      old
+        .map((l) => (l.id === id && l.size === size ? { ...l, qty } : l))
+        .filter(validLine),
+    );
+  const toggle = (id: string) =>
+    setSaved((old) =>
+      old.includes(id) ? old.filter((x) => x !== id) : [...old, id],
+    );
+  return (
+    <Context.Provider
+      value={{
+        lines,
+        saved,
+        ready,
+        add,
+        quantity,
+        clear: () => setLines([]),
+        toggle,
+        open,
+        panel,
+      }}
+    >
+      {children}
+      <Panels />
+    </Context.Provider>
+  );
+}
+export function Wordmark() {
+  return (
+    <Link
+      prefetch={false}
+      href="/"
+      aria-label="Vastra and Co. home"
+      className="wordmark"
+    >
+      Vastra <i>&amp;</i> Co.
+    </Link>
+  );
+}
+export function Header() {
+  const { open, lines } = useShop();
+  const count = lines.reduce((n, l) => n + l.qty, 0);
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <div className="announce">
+        <span className="tiny-diamond" aria-hidden="true" />
+        The winter collection is on the rail
+        <Link prefetch={false} href="/rail/">
+          Explore
+        </Link>
+      </div>
+      <header className="mast">
+        <div className="mast-inner">
+          <button
+            className="iconbtn mobile-menu"
+            aria-label="Open navigation"
+            onClick={() => open("menu")}
+          >
+            <Icon name="menu" />
+          </button>
+          <Wordmark />
+          <nav className="desktop-nav" aria-label="Main navigation">
+            <NavLinks />
+          </nav>
+          <div className="tools">
+            <button
+              className="iconbtn"
+              aria-label="Search pieces"
+              onClick={() => open("search")}
+            >
+              <Icon name="search" />
+            </button>
+            <Link
+              prefetch={false}
+              href="/saved/"
+              className="iconbtn saved-nav"
+              aria-label="Saved pieces"
+            >
+              <Icon name="heart" />
+            </Link>
+            <button
+              className="iconbtn bagbtn"
+              onClick={() => open("bag")}
+              aria-label={"Shopping bag, " + count + " items"}
+            >
+              <Icon name="bag" />
+              <span>{count}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
+function NavLinks() {
+  return (
+    <>
+      <Link prefetch={false} href="/shop/">
+        Shop collection
+      </Link>
+      <Link prefetch={false} href="/rail/">
+        The rail
+      </Link>
+      <Link prefetch={false} href="/lookbook/">
+        Lookbook
+      </Link>
+    </>
+  );
+}
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="foot-main">
+        <div>
+          <Wordmark />
+          <p>A wardrobe in good company.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <NavLinks />
+          <Link href="/contact/">Studio enquiries</Link>
+          <Link prefetch={false} href="/saved/">
+            Saved pieces
+          </Link>
+        </nav>
+      </div>
+      <div className="foot-base">
+        <span>© Vastra & Co.</span>
+        <span>India &nbsp; / &nbsp; INR ₹</span>
+      </div>
+    </footer>
+  );
+}
+export function Favorite({ id }: { id: string }) {
+  const { saved, toggle } = useShop();
+  const on = saved.includes(id);
+  return (
+    <button
+      className="favorite iconbtn"
+      aria-label={
+        (on ? "Unsave " : "Save ") + (getProduct(id)?.name || "piece")
+      }
+      aria-pressed={on}
+      onClick={() => toggle(id)}
+    >
+      <Icon name="heart" size={18} filled={on} />
+    </button>
+  );
+}
+function Panels() {
+  const { panel, open, lines, quantity } = useShop(),
+    ref = useRef<HTMLDialogElement>(null);
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (panel) {
+      if (!d.open) d.showModal();
+      const saved = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = saved;
+      };
+    }
+    d.close();
+    setQuery("");
+  }, [panel]);
+  const results = products.filter((p) =>
+    (p.name + " " + p.shade + " " + p.category + " " + p.details.join(" "))
+      .toLowerCase()
+      .includes(query.toLowerCase().trim()),
+  );
+  return (
+    <dialog
+      className="drawer"
+      ref={ref}
+      aria-labelledby="drawer-title"
+      onCancel={() => open(null)}
+      onClick={(e) => {
+        if (e.target === ref.current) open(null);
+      }}
+    >
+      <div className="drawer-inner">
+        <div className="drawer-heading">
+          <h2 id="drawer-title">
+            {panel === "bag"
+              ? "Shopping bag"
+              : panel === "search"
+                ? "Find a piece"
+                : "Explore"}
+          </h2>
+          <button
+            className="iconbtn"
+            aria-label="Close panel"
+            onClick={() => open(null)}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        {panel === "menu" && (
+          <nav className="mobile-links">
+            <NavLinks />
+            <Link href="/saved/">Saved pieces</Link>
+          </nav>
+        )}
+        {panel === "search" && (
+          <>
+            <label className="searchbox">
+              <Icon name="search" />
+              <input
+                autoFocus
+                placeholder="Search by piece, colour or fabric"
+                aria-label="Search catalogue"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </label>
+            <span className="micro">{results.length} pieces</span>
+            <div className="result-list">
+              {results.map((p) => (
+                <Link href={productPath(p)} prefetch={false} key={p.id}>
+                  <img
+                    src={p.image}
+                    width="60"
+                    height="76"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span>
+                    {nameOf(p)}
+                    <small>{p.shade}</small>
+                  </span>
+                  <b>{p.tag}</b>
+                </Link>
+              ))}
+              {!results.length && (
+                <p>Try a colour like olive or a fabric like cotton.</p>
+              )}
+            </div>
+          </>
+        )}
+        {panel === "bag" &&
+          (lines.length ? (
+            <>
+              <div className="bag-list">
+                {lines.map((l) => {
+                  const p = getProduct(l.id)!;
+                  return (
+                    <div className="bag-line" key={l.id + l.size}>
+                      <Link href={productPath(p)}>
+                        <img src={p.image} alt={p.name} />
+                      </Link>
+                      <div>
+                        <Link href={productPath(p)}>{nameOf(p)}</Link>
+                        <small>
+                          {p.shade} · {l.size}
+                        </small>
+                        <div className="stepper">
+                          <button
+                            aria-label={"Decrease quantity of " + p.name}
+                            onClick={() => quantity(l.id, l.size, l.qty - 1)}
+                          >
+                            <Icon size={13} name="minus" />
+                          </button>
+                          <span>{l.qty}</span>
+                          <button
+                            disabled={l.qty >= 10}
+                            aria-label={"Increase quantity of " + p.name}
+                            onClick={() => quantity(l.id, l.size, l.qty + 1)}
+                          >
+                            <Icon size={13} name="plus" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="line-end">
+                        <b>{money(p.price * l.qty)}</b>
+                        <button onClick={() => quantity(l.id, l.size, 0)}>
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="drawer-total">
+                <div>
+                  <span>Subtotal</span>
+                  <b>{money(totalOf(lines))}</b>
+                </div>
+                <p>Delivery is calculated at checkout.</p>
+                <Link
+                  href="/checkout/"
+                  onClick={() => open(null)}
+                  className="btn dark"
+                >
+                  Continue to checkout
+                </Link>
+                <button className="textlink" onClick={() => open(null)}>
+                  Continue browsing
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="empty">
+              <Icon name="bag" size={35} />
+              <h3>Your bag is empty.</h3>
+              <Link
+                className="btn dark"
+                href="/shop/"
+                onClick={() => open(null)}
+              >
+                Browse collection
+              </Link>
+            </div>
+          ))}
+      </div>
+    </dialog>
+  );
+}

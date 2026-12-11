@@ -1,0 +1,109 @@
+import {
+  getProduct,
+  validLine,
+  totalOf,
+  deliveryFee,
+  type Line,
+} from "../lib/catalog";
+export type Stored = { id: string; fingerprint: string; receipt: string };
+export interface OrderStore {
+  find: (id: string) => Promise<Stored | null>;
+  insert: (key: string, record: Stored) => Promise<Stored>;
+}
+export type Receipt = {
+  id: string;
+  date: string;
+  delivery: string;
+  lines: (Line & { name: string; price: number })[];
+  subtotal: number;
+  shipping: number;
+  total: number;
+};
+const uuid =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function reply(value: unknown, status = 200) {
+  return Response.json(value, {
+    status,
+    headers: {
+      "Cache-Control": "private, no-store",
+      "X-Robots-Tag": "noindex",
+    },
+  });
+}
+export async function orders(
+  request: Request,
+  store: OrderStore,
+): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method === "GET") {
+    const id = url.searchParams.get("id") || "";
+    const record = uuid.test(id) ? await store.find(id) : null;
+    return record
+      ? reply(JSON.parse(record.receipt))
+      : reply({ error: "Receipt unavailable." }, 404);
+  }
+  if (request.method !== "POST")
+    return reply({ error: "Method unavailable." }, 405);
+  if (
+    request.headers.get("origin") &&
+    request.headers.get("origin") !== url.origin
+  )
+    return reply({ error: "Invalid request origin." }, 403);
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return reply({ error: "Expected a JSON order." }, 415);
+  const key = request.headers.get("idempotency-key") || "";
+  if (!uuid.test(key))
+    return reply({ error: "Invalid checkout reference." }, 400);
+  let input;
+  try {
+    const raw = await request.text();
+    if (raw.length > 8192) return reply({ error: "Bag is too large." }, 413);
+    input = JSON.parse(raw);
+  } catch {
+    return reply({ error: "Invalid order." }, 400);
+  }
+  if (
+    !input ||
+    !Array.isArray(input.lines) ||
+    !input.lines.length ||
+    input.lines.length > 50 ||
+    !input.lines.every(validLine) ||
+    !["standard", "express"].includes(input.delivery)
+  )
+    return reply(
+      { error: "Check the pieces, sizes and delivery option in your bag." },
+      400,
+    );
+  const lines: Line[] = input.lines
+    .map(({ id, size, qty }: Line) => ({ id, size, qty }))
+    .sort((a: Line, b: Line) => (a.id + a.size).localeCompare(b.id + b.size));
+  if (new Set(lines.map((l) => l.id + l.size)).size !== lines.length)
+    return reply({ error: "Duplicate size in bag." }, 400);
+  const subtotal = totalOf(lines),
+    shipping = deliveryFee(subtotal, input.delivery);
+  const receipt: Receipt = {
+    id: crypto.randomUUID(),
+    date: new Date().toISOString(),
+    delivery: input.delivery,
+    lines: lines.map((l) => ({
+      ...l,
+      name: getProduct(l.id)!.name,
+      price: getProduct(l.id)!.price,
+    })),
+    subtotal,
+    shipping,
+    total: subtotal + shipping,
+  };
+  const fingerprint = JSON.stringify([lines, input.delivery]);
+  const record = await store.insert(key, {
+    id: receipt.id,
+    receipt: JSON.stringify(receipt),
+    fingerprint,
+  });
+  return record.fingerprint === fingerprint
+    ? reply(JSON.parse(record.receipt), record.id === receipt.id ? 201 : 200)
+    : reply(
+        { error: "This checkout changed. Review the bag and try again." },
+        409,
+      );
+}

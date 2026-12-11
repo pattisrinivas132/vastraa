@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://new-season-clothing-rail-8c41.leisurelyfir.chatgpt.site/sitemap.xml
