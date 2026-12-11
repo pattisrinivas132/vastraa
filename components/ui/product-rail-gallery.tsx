@@ -585,7 +585,9 @@ export function ClothingRailHero({
       const restK = footprint(1, REST, sideW) + GAP;
       const activeK = footprint(1, 0, sideW) + GAP;
       const fit = (width - 24) / (count * restK + (activeK - restK));
-      const carousel = fit < MIN_WIDE_H;
+      // Use the focused carousel on phone and portrait-tablet widths; the
+      // full rail becomes too compressed to browse comfortably there.
+      const carousel = width <= 820 || fit < MIN_WIDE_H;
       const h = carousel ? Math.min(CAROUSEL_H, Math.max(220, width * 0.86)) : Math.min(MAX_H, fit);
       setSize((old) => (Math.abs(old.width - width) < 0.5 && old.carousel === carousel && Math.abs(old.h - h) < 0.5 ? old : { width, h: Math.round(h), carousel }));
     };
