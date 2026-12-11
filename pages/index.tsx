@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
 import Link from "next/link";
+import Head from "next/head";
 import { Campaign, Grid } from "@/components/Edit";
 import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
@@ -22,6 +23,30 @@ export default function Home() {
   }, [router]);
   return (
     <>
+      <Head>
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          media="(max-width: 650px)"
+          href="/campaign/soft-structure-mobile.avif"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          media="(650px < width <= 1050px)"
+          href="/campaign/soft-structure-960.webp"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          media="(width > 1050px)"
+          href="/campaign/soft-structure-1600.webp"
+          fetchPriority="high"
+        />
+      </Head>
       <Seo
         title="The Winter Edit"
         description="Explore ten wardrobe pieces in cotton, wool and fleece. Browse the winter campaign or lift a garment from our interactive clothing rail."
@@ -42,7 +67,7 @@ export default function Home() {
             Shop all pieces
           </Link>
         </div>
-        <Grid items={edits[0].ids.map((id) => getProduct(id)!)} />
+        <Grid deferImages items={edits[0].ids.map((id) => getProduct(id)!)} />
       </section>
       <Rail />
     </>

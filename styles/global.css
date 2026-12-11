@@ -528,11 +528,11 @@ select:focus-visible {
   background: #fcfaf6;
 }
 @media (hover: hover) {
-  .card-field > a:hover .card-back {
+  .card-field[data-back-ready="true"] > a:hover .card-back {
     opacity: 1;
     transform: scale(1.035);
   }
-  .card-field > a:hover .card-front {
+  .card-field[data-back-ready="true"] > a:hover .card-front {
     opacity: 0;
     transform: scale(1.035);
   }

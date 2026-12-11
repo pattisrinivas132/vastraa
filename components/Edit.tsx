@@ -13,6 +13,11 @@ export function Photo({
   const base = "/campaign/" + edit.slug;
   return (
     <picture>
+      <source
+        media="(max-width: 650px)"
+        type="image/avif"
+        srcSet={base + "-mobile.avif"}
+      />
       <source media="(max-width: 650px)" srcSet={base + "-mobile.webp"} />
       <source media="(max-width: 1050px)" srcSet={base + "-960.webp"} />
       <img
@@ -142,31 +147,78 @@ export function Campaign() {
     </section>
   );
 }
-export function Card({ p }: { p: Product }) {
+export function Card({
+  p,
+  deferImages = false,
+}: {
+  p: Product;
+  deferImages?: boolean;
+}) {
+  const field = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(!deferImages);
+  const [inspect, setInspect] = useState(false);
+  const [backReady, setBackReady] = useState(false);
+  useEffect(() => {
+    if (near || !field.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "32px" },
+    );
+    observer.observe(field.current);
+    return () => observer.disconnect();
+  }, [near]);
   return (
     <article className="product-card">
-      <div className={"card-field field-" + p.id}>
+      <div
+        ref={field}
+        data-back-ready={backReady}
+        className={"card-field field-" + p.id}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setInspect(true);
+        }}
+        onFocus={() => setInspect(true)}
+      >
         <Link
           href={productPath(p)}
           prefetch={false}
           aria-label={"View " + p.name}
         >
-          <img
-            className="card-front"
-            src={"/thumbs/" + p.id + "-front.webp"}
-            alt={p.name + " on a hanger"}
-            loading="lazy"
-            width="330"
-            height="385"
-          />
-          <img
-            className="card-back"
-            src={"/thumbs/" + p.id + "-back.webp"}
-            alt=""
-            loading="lazy"
-            width="330"
-            height="385"
-          />
+          {near && (
+            <img
+              className="card-front"
+              src={"/thumbs/" + p.id + "-front.webp"}
+              alt={p.name + " on a hanger"}
+              loading="lazy"
+              width="330"
+              height="385"
+            />
+          )}
+          {!near && (
+            <noscript>
+              <img
+                className="card-front"
+                loading="lazy"
+                src={"/thumbs/" + p.id + "-front.webp"}
+                alt={p.name}
+              />
+            </noscript>
+          )}
+          {inspect && (
+            <img
+              className="card-back"
+              onLoad={() => setBackReady(true)}
+              src={"/thumbs/" + p.id + "-back.webp"}
+              alt=""
+              loading="lazy"
+              width="330"
+              height="385"
+            />
+          )}
         </Link>
         <Favorite id={p.id} />
       </div>
@@ -185,11 +237,17 @@ export function Card({ p }: { p: Product }) {
     </article>
   );
 }
-export function Grid({ items }: { items: Product[] }) {
+export function Grid({
+  items,
+  deferImages = false,
+}: {
+  items: Product[];
+  deferImages?: boolean;
+}) {
   return (
     <div className="card-grid">
       {items.map((p) => (
-        <Card key={p.id} p={p} />
+        <Card key={p.id} p={p} deferImages={deferImages} />
       ))}
     </div>
   );
