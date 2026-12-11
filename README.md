@@ -20,4 +20,4 @@ Next.js statically renders the product pages and core storefront routes. Product
 
 ## Catalogue and assets
 
-Edit `lib/catalog.json` for the shipped catalogue. All entries use local product photography under `public/garments/` and `public/thumbs/`; campaign images are under `public/campaign/`. `public/fonts/` includes the local font license files.
+Edit `lib/catalog.json` for the shipped catalogue. The 96 expanded department SKUs each have a category-matched, locally served product photo in `public/catalog-products/`; original rail photography is under `public/garments/` and `public/thumbs/`. Campaign images are under `public/campaign/`. `public/fonts/` includes the local font license files.
