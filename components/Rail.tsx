@@ -5,10 +5,22 @@ import type { RailGarment } from "./ui/product-rail-gallery";
 const Original = dynamic(() => import("./ui/product-rail-gallery"), {
   ssr: false,
 });
-const railItems = products.map((p) => ({
-  ...p,
-  href: productPath(p),
-})) as RailGarment[];
+// Keep the animated rail focused. Rendering the full 106 piece catalogue here
+// created a huge mobile carousel, a wall of navigation markers, and noisy
+// hanging price tags. The complete catalogue remains available in /shop/.
+const railItems = [
+  "t-shirt-sand",
+  "cotton-oxford-shirt-sand",
+  "utility-jacket-sand",
+  "everyday-pullover-hoodie-sand",
+  "baggy-fit-jeans-ink",
+  "cotton-banyan-vest-sand",
+  "performance-track-pant-moss",
+  "tailored-straight-trouser-sand",
+].map((id) => {
+  const product = products.find((item) => item.id === id);
+  return product ? { ...product, href: productPath(product), tag: undefined } : null;
+}).filter((item): item is NonNullable<typeof item> => item !== null) as RailGarment[];
 export function Rail({ standalone = false }: { standalone?: boolean }) {
   const ref = useRef<HTMLDivElement>(null),
     [near, setNear] = useState(standalone),

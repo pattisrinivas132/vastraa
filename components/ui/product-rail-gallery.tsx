@@ -1044,11 +1044,11 @@ export function ClothingRailHero({
       </div>
 
       {size.carousel && count > 1 && (
-        <div className="relative z-10 mt-1 flex justify-center gap-1.5" role="group" aria-label={labels.show}>
-          {items.map((item, i) => (
-            <button key={item.id} type="button" aria-label={`${labels.show} ${item.name}`} aria-current={carouselIndex === i} onClick={() => { stop(); choose(i); }} className={`relative after:absolute after:-inset-y-3 after:-inset-x-0.5 h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring ${carouselIndex === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"}`} />
-          ))}
-        </div>
+        <nav className="relative z-10 mt-1 flex items-center justify-center gap-5" aria-label="Clothing rail controls">
+          <button type="button" aria-label="Previous piece" onClick={() => { stop(); choose(Math.max(0, (carouselIndex ?? 0) - 1)); }} className="rail-carousel-control" disabled={(carouselIndex ?? 0) === 0}>←</button>
+          <span aria-live="polite" className="rail-carousel-position">{String((carouselIndex ?? 0) + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
+          <button type="button" aria-label="Next piece" onClick={() => { stop(); choose(Math.min(count - 1, (carouselIndex ?? 0) + 1)); }} className="rail-carousel-control" disabled={(carouselIndex ?? 0) === count - 1}>→</button>
+        </nav>
       )}
 
       <div className="relative z-10 flex flex-col items-center gap-4 px-6 pb-8 pt-4 text-center">
