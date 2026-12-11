@@ -1099,6 +1099,9 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   const kind = item.kind ?? "tee";
   const color = item.color ?? "var(--color-muted-foreground)";
   const trim = item.trim ?? mix(color, -0.12);
+  // Photo based pieces only have a back view when a distinct back image exists.
+  // Procedural garments can still rotate because both faces are drawn in code.
+  const hasBack = !item.image || (!!item.backImage && item.backImage !== item.image);
   const titleId = `${uid}-detail-title`;
 
   const spin = React.useCallback(() => {
@@ -1119,13 +1122,14 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   }, [reduced]);
 
   const turnTo = React.useCallback((next: "front" | "back") => {
+    if (next === "back" && !hasBack) return;
     const a = angle.current;
     const base = Math.round(a.value / 360) * 360;
     a.target = base + (next === "back" ? 180 : 0);
     if (Math.abs(a.target - a.value) > 180) a.target -= 360 * Math.sign(a.target - a.value);
     setSide(next);
     spin();
-  }, [spin]);
+  }, [spin, hasBack]);
 
   React.useLayoutEffect(() => {
     const figure = figureRef.current;
@@ -1202,7 +1206,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
         style={{ perspective: "1400px" }}
         onPointerDown={(event) => { const a = angle.current; a.dragging = true; a.startX = event.clientX; a.startAngle = a.value; cancelAnimationFrame(a.raf); a.raf = 0; a.last = 0; event.currentTarget.setPointerCapture(event.pointerId); }}
         onPointerMove={(event) => { const a = angle.current; if (!a.dragging) return; a.value = clamp(a.startAngle + (event.clientX - a.startX) * 0.45, a.startAngle - 220, a.startAngle + 220); if (spinRef.current) spinRef.current.style.transform = `rotateY(${a.value.toFixed(2)}deg)`; }}
-        onPointerUp={() => { const a = angle.current; if (!a.dragging) return; a.dragging = false; const facing = (((a.value % 360) + 360) % 360); turnTo(facing > 90 && facing < 270 ? "back" : "front"); }}
+        onPointerUp={() => { const a = angle.current; if (!a.dragging) return; a.dragging = false; const facing = (((a.value % 360) + 360) % 360); turnTo(hasBack && facing > 90 && facing < 270 ? "back" : "front"); }}
         onPointerCancel={() => { angle.current.dragging = false; turnTo(side); }}
       >
         <div ref={spinRef} className="absolute inset-0 [transform-style:preserve-3d]">
@@ -1238,14 +1242,14 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
             </ul>
           )}
           {item.href && <a href={item.href} className="btn dark rail-buy">Shop this piece · {item.tag}</a>}
-          <div role="group" aria-label={`${labels.front} / ${labels.back}`} className="mt-2 inline-flex justify-center gap-6 md:justify-start">
+          {hasBack && <div role="group" aria-label={`${labels.front} / ${labels.back}`} className="mt-2 inline-flex justify-center gap-6 md:justify-start">
             {(["front", "back"] as const).map((face) => (
               <button key={face} type="button" aria-pressed={side === face} onClick={() => turnTo(face)} className={`relative pb-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${side === face ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
                 {face === "front" ? labels.front : labels.back}
                 <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px origin-left bg-foreground transition-transform duration-300 motion-reduce:transition-none ${side === face ? "scale-x-100" : "scale-x-0"}`} />
               </button>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
     </div>,
