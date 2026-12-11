@@ -601,11 +601,8 @@ export function ClothingRailHero({
     const feet = items.map((_, i) => footprint(h, i === front ? 0 : REST, sideWidths[i]) + h * GAP);
     if (carousel) {
       const centre = front ?? 0;
-      const xs = feet.map(() => 0);
-      xs[centre] = width / 2;
-      for (let i = centre + 1; i < feet.length; i++) xs[i] = (xs[i - 1] ?? 0) + ((feet[i - 1] ?? 0) + (feet[i] ?? 0)) / 2;
-      for (let i = centre - 1; i >= 0; i--) xs[i] = (xs[i + 1] ?? 0) - ((feet[i + 1] ?? 0) + (feet[i] ?? 0)) / 2;
-      return xs;
+      const step = width * 0.9;
+      return feet.map((_, i) => width / 2 + (i - centre) * step);
     }
     const total = feet.reduce((sum, f) => sum + f, 0);
     let cursor = (width - total) / 2;
