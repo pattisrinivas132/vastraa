@@ -158,6 +158,9 @@ export function Card({
   const [near, setNear] = useState(!deferImages);
   const [inspect, setInspect] = useState(false);
   const [backReady, setBackReady] = useState(false);
+  const extended = p as Product & { thumb?: string; featured?: boolean };
+  const frontImage = extended.thumb || (extended.featured === false ? p.image : "/thumbs/" + p.id + "-front.webp");
+  const backImage = extended.featured === false ? p.image : "/thumbs/" + p.id + "-back.webp";
   useEffect(() => {
     if (near || !field.current) return;
     const observer = new IntersectionObserver(
@@ -191,7 +194,7 @@ export function Card({
           {near && (
             <img
               className="card-front"
-              src={"/thumbs/" + p.id + "-front.webp"}
+              src={frontImage}
               alt={p.name + " on a hanger"}
               loading="lazy"
               width="330"
@@ -203,7 +206,7 @@ export function Card({
               <img
                 className="card-front"
                 loading="lazy"
-                src={"/thumbs/" + p.id + "-front.webp"}
+                src={frontImage}
                 alt={p.name}
               />
             </noscript>
@@ -212,7 +215,7 @@ export function Card({
             <img
               className="card-back"
               onLoad={() => setBackReady(true)}
-              src={"/thumbs/" + p.id + "-back.webp"}
+              src={backImage}
               alt=""
               loading="lazy"
               width="330"

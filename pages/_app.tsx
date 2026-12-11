@@ -4,7 +4,7 @@ import "@/styles/global.css";
 export default function App({ Component, pageProps, router }: AppProps) {
   return (
     <Shopping>
-      <Header />
+      {router.pathname !== "/admin" && <Header />}
       <main id="main" tabIndex={-1}>
         <Component
           key={
@@ -13,7 +13,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
           {...pageProps}
         />
       </main>
-      <Footer />
+      {router.pathname !== "/admin" && <Footer />}
     </Shopping>
   );
 }

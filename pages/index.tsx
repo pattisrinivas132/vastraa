@@ -49,8 +49,8 @@ export default function Home() {
         />
       </Head>
       <Seo
-        title="The Winter Edit"
-        description="Explore ten wardrobe pieces in cotton, wool and fleece. Browse the winter campaign or lift a garment from our interactive clothing rail."
+        title="Everyday, Considered"
+        description="Explore the Vastra & Co. collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
       <section className="section wrap">

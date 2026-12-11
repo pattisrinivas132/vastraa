@@ -207,6 +207,7 @@ function NavLinks() {
       <Link prefetch={false} href="/lookbook/">
         Lookbook
       </Link>
+      <Link prefetch={false} href="/shop/?category=Shirts">Clothing</Link>
     </>
   );
 }
@@ -224,11 +225,12 @@ export function Footer() {
           <Link prefetch={false} href="/saved/">
             Saved pieces
           </Link>
+          <Link prefetch={false} href="/admin/">Studio admin</Link>
         </nav>
       </div>
       <div className="foot-base">
         <span>© Vastra & Co.</span>
-        <span>India &nbsp; / &nbsp; INR ₹</span>
+        <span>Thoughtful everyday wear &nbsp; / &nbsp; INR ₹</span>
       </div>
     </footer>
   );
@@ -270,7 +272,7 @@ function Panels() {
     setQuery("");
   }, [panel]);
   const results = products.filter((p) =>
-    (p.name + " " + p.shade + " " + p.category + " " + p.details.join(" "))
+    (p.name + " " + p.shade + " " + p.category + " " + p.details.join(" ") + " " + (p.material || ""))
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );

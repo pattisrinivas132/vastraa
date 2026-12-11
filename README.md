@@ -1,23 +1,23 @@
 # Vastra & Co.
 
-A Next.js clothing storefront built around the original Vastra & Co. garment rail. All ten pieces retain their original photography, descriptions and INR prices.
+An original Next.js menswear storefront mockup built around the Vastra & Co. interactive clothing rail and seasonal campaign. The full catalogue has 106 products across T-shirts, shirts, jackets, hoodies, innerwear, track pants, jeans and trousers. Each department has at least 12 pieces; the shirt edit includes cotton, slim-fit and polyester options.
 
 ## Run locally
 
-Use Node.js 22.13 or newer and npm. Run `npm ci`, then `npm run dev`. For a production build, run `npm run build` and `npm start`.
+Use Node.js 22.13 or newer and npm. Run `npm ci`, then `npm run dev`. For a production build, run `npm run build` and `npm start`. `npm run build:sites` creates the static Next.js pages and worker package in `dist/`.
 
-## Preview orders
+## Shopping preview
 
-Checkout accepts a sample address and saves a preview order. It collects no payments and creates no shipments. Address fields stay in the browser tab. The server uses the catalogue to validate variants and quantities, calculate totals, and record a receipt. An idempotency key makes retries safe. The receipt URL contains a private, random reference.
+The cart, saved items, search, size selection, filtering, outfit bundles and preview order flow are interactive. Checkout collects no payment details, sends no payment request and creates no shipments. Preview orders are validated and saved as receipts. Complete outfit sets receive a 10% saving.
 
-The collection includes two selectable three piece outfit edits with a 10% set saving, live size and colour filters, price sorting, and product quantity controls. Set savings apply to complete sets and are included in the server calculated receipt.
+## Product studio
 
-The regular Next.js API uses SQLite in `.data/orders.sqlite`. Set `VASTRA_DATA_DIR` to a durable, writable volume for a self-hosted deployment. The Sites build serves pre-rendered Next.js pages with a small edge adapter for the same order handler and writes receipts to the bound D1 database.
+Open `/admin/` for the catalogue management mockup. It includes product search, department filters, create/edit/remove, price, SKU, material, fit, sizes, stock, image path and listing status. Admin changes persist in browser local storage on that device. This showcase panel is not a secured or multi-user production inventory backend; connect an authenticated inventory service before using it for live operations.
 
-## Hosting and SEO
+## SEO and performance
 
-The default build runs on a Node.js Next.js host. Set `NEXT_PUBLIC_SITE_URL` before building to use another canonical origin. The sitemap and robots file are generated during build. For the existing Sites deployment, `npm run build:sites` packages the static pages and order API in `dist/` and the migration is in `drizzle/`.
+Next.js statically renders the product pages and core storefront routes. Product images and font files are served locally. The sitemap and robots file are generated during build. Set `NEXT_PUBLIC_SITE_URL` before building to use another canonical origin.
 
-## Catalogue and imagery
+## Catalogue and assets
 
-Edit `lib/catalog.json` for garment details and prices. The ten garments and three label edits come from the original rail project. `public/garments/` contains the matching front, back and side images. The two campaign photographs were made for this showcase with ImageGen. Their responsive derivatives are in `public/campaign/`. The prompts are in `campaign-prompts.txt`. The locally served typefaces include their licenses in `public/fonts/`.
+Edit `lib/catalog.json` for the shipped catalogue. All entries use local product photography under `public/garments/` and `public/thumbs/`; campaign images are under `public/campaign/`. `public/fonts/` includes the local font license files.

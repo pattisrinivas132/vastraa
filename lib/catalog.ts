@@ -1,7 +1,8 @@
 import catalog from "./catalog.json";
 export type Product = (typeof catalog)[number];
 export const products = catalog;
-export const sizes = ["XS", "S", "M", "L", "XL"] as const;
+export const catalogCategories = ["T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
+export const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 export const edits = [
   {
     slug: "soft-structure",

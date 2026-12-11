@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
@@ -8,7 +9,7 @@ import { FilterPanel, type Filters } from "@/components/Filters";
 import { BundleSets } from "@/components/Bundles";
 import { Icon } from "@/components/Icon";
 
-const categories = ["All pieces", "T-shirts", "Shirts", "Layers"];
+const categories = ["All pieces", "T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
 const emptyFilters: Filters = {
   sizes: [],
   colors: [],
@@ -18,15 +19,19 @@ const emptyFilters: Filters = {
 };
 
 export default function Shop() {
+  const router = useRouter();
   const [category, setCategory] = useState("All pieces");
   const [sort, setSort] = useState("featured");
   const [filters, setFilters] = useState(emptyFilters);
   const [filterOpen, setFilterOpen] = useState(false);
+  useEffect(() => {
+    if (typeof router.query.category === "string" && categories.includes(router.query.category)) setCategory(router.query.category);
+  }, [router.query.category]);
   const items = useMemo(() => {
     return products
       .filter((product: Product) => {
         const categoryMatches =
-          category === "All pieces" || product.category === category;
+          category === "All pieces" || product.category === category || (category === "Jackets" && product.category === "Layers");
         const sizeMatches =
           !filters.sizes.length ||
           filters.sizes.some((size) => product.sizes.includes(size));
@@ -62,19 +67,19 @@ export default function Shop() {
   return (
     <div className="wrap collection-page">
       <Seo
-        title="Shop the Collection"
+        title="Shop Men’s Clothing"
         description="Shop the complete Vastra & Co. edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
         path="/shop/"
       />
       <div className="page-heading">
         <p className="kicker">
           <span />
-          Winter 2026
+          The Vastra Edit
         </p>
         <h1>
-          The <em>collection.</em>
+          Everyday, <em>considered.</em>
         </h1>
-        <p>Ten pieces, from the first layer to the finishing knit.</p>
+        <p>Thoughtful essentials, easy layers and everyday favourites. {products.length} pieces, made for your rotation.</p>
       </div>
       <BundleSets />
       <div className="filterbar">
