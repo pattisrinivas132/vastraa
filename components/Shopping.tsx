@@ -19,12 +19,13 @@ import {
   Line,
 } from "@/lib/catalog";
 import { Icon } from "./Icon";
+import { bundleOffer } from "@/lib/bundles";
 type Panel = "bag" | "search" | "menu" | null;
 type ShoppingState = {
   lines: Line[];
   saved: string[];
   ready: boolean;
-  add: (id: string, size: string) => void;
+  add: (id: string, size: string, qty?: number) => void;
   quantity: (id: string, size: string, qty: number) => void;
   clear: () => void;
   toggle: (id: string) => void;
@@ -84,14 +85,14 @@ export function Shopping({ children }: { children: ReactNode }) {
     router.events.on("routeChangeStart", close);
     return () => router.events.off("routeChangeStart", close);
   }, [router.events]);
-  const add = (id: string, size: string) => {
+  const add = (id: string, size: string, qty = 1) => {
     setLines((old) => {
       const item = old.find((l) => l.id === id && l.size === size);
       return item
         ? old.map((l) =>
-            l === item ? { ...l, qty: Math.min(10, l.qty + 1) } : l,
+            l === item ? { ...l, qty: Math.min(10, l.qty + qty) } : l,
           )
-        : [...old, { id, size, qty: 1 }];
+        : [...old, { id, size, qty }];
     });
     open("bag");
   };
@@ -145,8 +146,8 @@ export function Header() {
         Skip to content
       </a>
       <div className="announce">
-        <span className="tiny-diamond" aria-hidden="true" />
-        The winter collection is on the rail
+        <span className="tiny-diamond" aria-hidden="true" />A featured three
+        piece set now saves 10%
         <Link prefetch={false} href="/rail/">
           Explore
         </Link>
@@ -252,6 +253,8 @@ function Panels() {
   const { panel, open, lines, quantity } = useShop(),
     ref = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
+  const offer = bundleOffer(lines),
+    discounted = totalOf(lines) - offer.saved;
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -387,6 +390,16 @@ function Panels() {
                 <div>
                   <span>Subtotal</span>
                   <b>{money(totalOf(lines))}</b>
+                </div>
+                {offer.saved > 0 && (
+                  <p className="bundle-discount">
+                    <span>{offer.title} · set saving</span>
+                    <b>−{money(offer.saved)}</b>
+                  </p>
+                )}
+                <div>
+                  <span>Bag total</span>
+                  <b>{money(discounted)}</b>
                 </div>
                 <p>Delivery is calculated at checkout.</p>
                 <Link

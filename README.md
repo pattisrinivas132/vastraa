@@ -10,6 +10,8 @@ Use Node.js 22.13 or newer and npm. Run `npm ci`, then `npm run dev`. For a prod
 
 Checkout accepts a sample address and saves a preview order. It collects no payments and creates no shipments. Address fields stay in the browser tab. The server uses the catalogue to validate variants and quantities, calculate totals, and record a receipt. An idempotency key makes retries safe. The receipt URL contains a private, random reference.
 
+The collection includes two selectable three piece outfit edits with a 10% set saving, live size and colour filters, price sorting, and product quantity controls. Set savings apply to complete sets and are included in the server calculated receipt.
+
 The regular Next.js API uses SQLite in `.data/orders.sqlite`. Set `VASTRA_DATA_DIR` to a durable, writable volume for a self-hosted deployment. The Sites build serves pre-rendered Next.js pages with a small edge adapter for the same order handler and writes receipts to the bound D1 database.
 
 ## Hosting and SEO

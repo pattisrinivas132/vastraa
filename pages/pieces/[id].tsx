@@ -25,7 +25,8 @@ export default function Piece({ id }: { id: string }) {
   const { add } = useShop(),
     [face, setFace] = useState(0),
     [size, setSize] = useState(""),
-    [missing, setMissing] = useState(false);
+    [missing, setMissing] = useState(false),
+    [quantity, setQuantity] = useState(1);
   const zoom = useRef<HTMLDialogElement>(null),
     guide = useRef<HTMLDialogElement>(null),
     firstSize = useRef<HTMLButtonElement>(null);
@@ -55,7 +56,7 @@ export default function Piece({ id }: { id: string }) {
       firstSize.current?.focus();
       return;
     }
-    add(id, size);
+    add(id, size, quantity);
   };
   return (
     <div className="wrap pdp">
@@ -144,6 +145,28 @@ export default function Piece({ id }: { id: string }) {
               Choose a size to add this piece.
             </p>
           )}
+          <div className="quantity-control">
+            <span>Quantity</span>
+            <div>
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                disabled={quantity === 1}
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              >
+                −
+              </button>
+              <span aria-live="polite">{quantity}</span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                disabled={quantity === 10}
+                onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+              >
+                +
+              </button>
+            </div>
+          </div>
           <button className="btn dark buy" onClick={submit}>
             Add to bag <Icon name="bag" size={18} />
           </button>

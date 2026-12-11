@@ -18,7 +18,10 @@ export type Receipt = {
   subtotal: number;
   shipping: number;
   total: number;
+  bundleSaving: number;
+  bundleTitle: string;
 };
+import { bundleOffer } from "../lib/bundles";
 const uuid =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function reply(value: unknown, status = 200) {
@@ -80,7 +83,9 @@ export async function orders(
   if (new Set(lines.map((l) => l.id + l.size)).size !== lines.length)
     return reply({ error: "Duplicate size in bag." }, 400);
   const subtotal = totalOf(lines),
-    shipping = deliveryFee(subtotal, input.delivery);
+    offer = bundleOffer(lines),
+    discounted = subtotal - offer.saved,
+    shipping = deliveryFee(discounted, input.delivery);
   const receipt: Receipt = {
     id: crypto.randomUUID(),
     date: new Date().toISOString(),
@@ -92,7 +97,9 @@ export async function orders(
     })),
     subtotal,
     shipping,
-    total: subtotal + shipping,
+    bundleSaving: offer.saved,
+    bundleTitle: offer.title,
+    total: discounted + shipping,
   };
   const fingerprint = JSON.stringify([lines, input.delivery]);
   const record = await store.insert(key, {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useRef, useState, type FormEvent } from "react";
 import { Seo } from "@/components/Seo";
+import { bundleOffer } from "@/lib/bundles";
 import { useShop } from "@/components/Shopping";
 import { getProduct, totalOf, deliveryFee, money, nameOf } from "@/lib/catalog";
 const sample = {
@@ -26,7 +27,9 @@ export default function Checkout() {
     submitting = useRef(false),
     keyRef = useRef({ fingerprint: "", key: "" });
   const subtotal = totalOf(lines),
-    shipping = deliveryFee(subtotal, delivery);
+    offer = bundleOffer(lines),
+    discounted = subtotal - offer.saved,
+    shipping = deliveryFee(discounted, delivery);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (submitting.current || !lines.length) return;
@@ -158,8 +161,8 @@ export default function Checkout() {
                       : "Express delivery"}
                   </span>
                   <b>
-                    {deliveryFee(subtotal, d)
-                      ? money(deliveryFee(subtotal, d))
+                    {deliveryFee(discounted, d)
+                      ? money(deliveryFee(discounted, d))
                       : "Complimentary"}
                   </b>
                 </label>
@@ -198,6 +201,12 @@ export default function Checkout() {
               <span>Subtotal</span>
               <b>{money(subtotal)}</b>
             </p>
+            {offer.saved > 0 && (
+              <p className="bundle-discount">
+                <span>{offer.title} · set saving</span>
+                <b>−{money(offer.saved)}</b>
+              </p>
+            )}
             <p>
               <span>Delivery</span>
               <b>{shipping ? money(shipping) : "Complimentary"}</b>
@@ -206,7 +215,7 @@ export default function Checkout() {
               <span>
                 Total <small>INR</small>
               </span>
-              <b>{money(subtotal + shipping)}</b>
+              <b>{money(discounted + shipping)}</b>
             </p>
           </aside>
         </div>

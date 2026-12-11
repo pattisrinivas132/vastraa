@@ -1,25 +1,69 @@
 import Link from "next/link";
+import { useMemo, useState } from "react";
 import { labels } from "@/lib/labels";
-import { useState } from "react";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
-import { products } from "@/lib/catalog";
+import { products, type Product } from "@/lib/catalog";
+import { FilterPanel, type Filters } from "@/components/Filters";
+import { BundleSets } from "@/components/Bundles";
+import { Icon } from "@/components/Icon";
+
 const categories = ["All pieces", "T-shirts", "Shirts", "Layers"];
+const emptyFilters: Filters = {
+  sizes: [],
+  colors: [],
+  availableOnly: false,
+  min: "",
+  max: "",
+};
+
 export default function Shop() {
-  const [category, setCategory] = useState("All pieces"),
-    [sort, setSort] = useState("featured");
-  let items = products.filter(
-    (p) => category === "All pieces" || p.category === category,
-  );
-  if (sort !== "featured")
-    items.sort((a, b) =>
-      sort === "low" ? a.price - b.price : b.price - a.price,
-    );
+  const [category, setCategory] = useState("All pieces");
+  const [sort, setSort] = useState("featured");
+  const [filters, setFilters] = useState(emptyFilters);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const items = useMemo(() => {
+    return products
+      .filter((product: Product) => {
+        const categoryMatches =
+          category === "All pieces" || product.category === category;
+        const sizeMatches =
+          !filters.sizes.length ||
+          filters.sizes.some((size) => product.sizes.includes(size));
+        const colorMatches =
+          !filters.colors.length || filters.colors.includes(product.shade);
+        const stockMatches =
+          !filters.availableOnly || product.availability === "in-stock";
+        const priceMatches =
+          (!filters.min || product.price >= Number(filters.min)) &&
+          (!filters.max || product.price <= Number(filters.max));
+        return (
+          categoryMatches &&
+          sizeMatches &&
+          colorMatches &&
+          stockMatches &&
+          priceMatches
+        );
+      })
+      .sort((a, b) =>
+        sort === "low"
+          ? a.price - b.price
+          : sort === "high"
+            ? b.price - a.price
+            : products.indexOf(a) - products.indexOf(b),
+      );
+  }, [category, sort, filters]);
+  const activeFilterCount =
+    filters.sizes.length +
+    filters.colors.length +
+    Number(filters.availableOnly) +
+    Number(Boolean(filters.min || filters.max));
+
   return (
     <div className="wrap collection-page">
       <Seo
         title="Shop the Collection"
-        description="Shop the complete Vastra & Co. edit of shirts, T-shirts and layers. Browse by category and price."
+        description="Shop the complete Vastra & Co. edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
         path="/shop/"
       />
       <div className="page-heading">
@@ -32,45 +76,70 @@ export default function Shop() {
         </h1>
         <p>Ten pieces, from the first layer to the finishing knit.</p>
       </div>
+      <BundleSets />
       <div className="filterbar">
         <div className="tabs" aria-label="Product category">
-          {categories.map((c) => (
+          {categories.map((item) => (
             <button
-              key={c}
-              aria-pressed={category === c}
-              onClick={() => setCategory(c)}
+              key={item}
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
             >
-              {c}
+              {item}
             </button>
           ))}
         </div>
-        <label className="sort">
-          Sort{" "}
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="featured">Featured</option>
-            <option value="low">Price, low to high</option>
-            <option value="high">Price, high to low</option>
-          </select>
-        </label>
+        <div className="collection-tools">
+          <button className="filter-button" onClick={() => setFilterOpen(true)}>
+            <Icon name="filter" size={17} />
+            Filter{activeFilterCount ? " · " + activeFilterCount : ""}
+          </button>
+          <label className="sort">
+            Sort{" "}
+            <select
+              value={sort}
+              onChange={(event) => setSort(event.target.value)}
+            >
+              <option value="featured">Featured</option>
+              <option value="low">Price, low to high</option>
+              <option value="high">Price, high to low</option>
+            </select>
+          </label>
+        </div>
       </div>
       <p className="result-count" aria-live="polite">
         {items.length} pieces
       </p>
-      <Grid items={items} />
+      {items.length ? (
+        <Grid items={items} />
+      ) : (
+        <div className="empty filter-empty">
+          <h2>No pieces match those filters.</h2>
+          <button className="textlink" onClick={() => setFilters(emptyFilters)}>
+            Clear filters
+          </button>
+        </div>
+      )}
       <div className="label-edits">
         <h2>Label edits</h2>
         <nav aria-label="Label edits">
-          {labels.map((l) => (
+          {labels.map((label) => (
             <Link
-              key={l.slug}
+              key={label.slug}
               className="textlink"
-              href={"/labels/" + l.slug + "/"}
+              href={"/labels/" + label.slug + "/"}
             >
-              {l.name}
+              {label.name}
             </Link>
           ))}
         </nav>
       </div>
+      <FilterPanel
+        open={filterOpen}
+        onClose={() => setFilterOpen(false)}
+        value={filters}
+        onChange={setFilters}
+      />
     </div>
   );
 }

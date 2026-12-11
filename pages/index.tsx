@@ -6,6 +6,7 @@ import Head from "next/head";
 import { Campaign, Grid } from "@/components/Edit";
 import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
+import { BundleSets } from "@/components/Bundles";
 import { edits, getProduct } from "@/lib/catalog";
 export default function Home() {
   const router = useRouter();
@@ -53,6 +54,7 @@ export default function Home() {
       />
       <Campaign />
       <section className="section wrap">
+        <BundleSets />
         <div className="section-head">
           <div>
             <p className="kicker">

@@ -75,6 +75,16 @@ export default function Confirmation() {
               </div>
             ))}
             <p>
+              <span>Subtotal</span>
+              <b>{money(data.subtotal)}</b>
+            </p>
+            {data.bundleSaving > 0 && (
+              <p className="bundle-discount">
+                <span>{data.bundleTitle} · set saving</span>
+                <b>−{money(data.bundleSaving)}</b>
+              </p>
+            )}
+            <p>
               <span>Delivery · {data.delivery}</span>
               <b>{money(data.shipping)}</b>
             </p>
