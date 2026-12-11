@@ -30,8 +30,16 @@ export default function Piece({ id }: { id: string }) {
   const zoom = useRef<HTMLDialogElement>(null),
     guide = useRef<HTMLDialogElement>(null),
     firstSize = useRef<HTMLButtonElement>(null);
-  const images = [p.image, p.backImage, p.sideImage],
-    labels = ["Front", "Back", "Side"];
+  const gallery = [
+    { src: p.image, label: "Front" },
+    { src: p.backImage, label: "Back" },
+    { src: p.sideImage, label: "Side" },
+  ].reduce<{ src: string; label: string }[]>((views, view) => {
+    if (view.src && !views.some((existing) => existing.src === view.src))
+      views.push(view);
+    return views;
+  }, []);
+  const image = gallery[face] ?? gallery[0];
   const related = [...products]
     .filter((o) => o.id !== id)
     .sort(
@@ -43,7 +51,7 @@ export default function Piece({ id }: { id: string }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
-    image: images.map((im) => origin + im),
+    image: gallery.map((view) => origin + view.src),
     description: p.description,
     sku: p.id,
     color: p.shade,
@@ -75,8 +83,8 @@ export default function Piece({ id }: { id: string }) {
           <div className={"pdp-photo field-" + p.id}>
             <img
               key={face}
-              src={images[face]}
-              alt={p.name + ", " + labels[face].toLowerCase() + " view"}
+              src={image.src}
+              alt={p.name + ", " + image.label.toLowerCase() + " view"}
               width="645"
               height="1000"
               fetchPriority="high"
@@ -89,17 +97,17 @@ export default function Piece({ id }: { id: string }) {
               <Icon name="expand" />
             </button>
           </div>
-          <div className="photo-switch">
-            {labels.map((s, i) => (
+          {gallery.length > 1 && <div className="photo-switch">
+            {gallery.map(({ label }, i) => (
               <button
-                key={s}
+                key={label}
                 aria-pressed={i === face}
                 onClick={() => setFace(i)}
               >
-                {s}
+                {label}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
         <div className="pdp-copy">
           <p className="kicker">
@@ -239,18 +247,18 @@ export default function Piece({ id }: { id: string }) {
             <Icon name="close" />
           </button>
         </form>
-        <img src={images[face]} alt={p.name + ", " + labels[face]} />
-        <div className="photo-switch">
-          {labels.map((s, i) => (
+        <img src={image.src} alt={p.name + ", " + image.label} />
+        {gallery.length > 1 && <div className="photo-switch">
+          {gallery.map(({ label }, i) => (
             <button
-              key={s}
+              key={label}
               aria-pressed={i === face}
               onClick={() => setFace(i)}
             >
-              {s}
+              {label}
             </button>
           ))}
-        </div>
+        </div>}
       </dialog>
     </div>
   );
