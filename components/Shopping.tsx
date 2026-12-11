@@ -55,13 +55,19 @@ export function Shopping({ children }: { children: ReactNode }) {
     [panel, open] = useState<Panel>(null);
   const router = useRouter();
   useEffect(() => {
-    const load = () => {
-      setLines(readList("vastra.bag.v1").filter(validLine));
-      setSaved(
-        readList("vastra.saved.v1").filter(
-          (id): id is string => typeof id === "string" && !!getProduct(id),
-        ),
-      );
+    const load = (event?: StorageEvent) => {
+      // Ignore changes to the other key. Reloading both values on every
+      // storage event lets a stale tab's bag update race with a fresh save.
+      if (!event || event.key === null || event.key === "vastra.bag.v1") {
+        setLines(readList("vastra.bag.v1").filter(validLine));
+      }
+      if (!event || event.key === null || event.key === "vastra.saved.v1") {
+        setSaved(
+          readList("vastra.saved.v1").filter(
+            (id): id is string => typeof id === "string" && !!getProduct(id),
+          ),
+        );
+      }
     };
     load();
     setReady(true);
