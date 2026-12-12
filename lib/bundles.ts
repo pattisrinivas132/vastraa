@@ -3,15 +3,21 @@ import { products, type Line, totalOf } from "./catalog";
 export const bundles = [
   {
     slug: "soft-structure-set",
-    title: "The Soft Structure set",
-    note: "Three layers that leave room to breathe.",
-    ids: ["oxford-sky", "cardigan-olive", "bone-tee"],
+    title: "The Easy Layers set",
+    note: "A cotton shirt, a soft layer and a jogger for the everyday runaround.",
+    ids: ["cotton-oxford-shirt-sand", "everyday-pullover-hoodie-sand", "performance-track-pant-moss"],
   },
   {
     slug: "after-hours-set",
-    title: "The After Hours set",
-    note: "Ease into the evening in three considered layers.",
-    ids: ["henley-brick", "oversized-ochre", "hoodie-heather"],
+    title: "The Weekend set",
+    note: "A linen blend, a favourite tee and an easy relaxed fit.",
+    ids: ["linen-blend-shirt-moss", "ringer-tee-rust", "relaxed-jogger-ink"],
+  },
+  {
+    slug: "weekend-set",
+    title: "The Street set",
+    note: "A clean base and a tapered bottom for days on the move.",
+    ids: ["essential-crew-tee-charcoal", "graphic-tee-ink", "tapered-track-pant-sand"],
   },
 ] as const;
 

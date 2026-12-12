@@ -6,7 +6,6 @@ import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
 import { products, type Product } from "@/lib/catalog";
 import { FilterPanel, type Filters } from "@/components/Filters";
-import { BundleSets } from "@/components/Bundles";
 import { Icon } from "@/components/Icon";
 
 const categories = ["All pieces", "T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
@@ -26,7 +25,9 @@ export default function Shop() {
   const [filterOpen, setFilterOpen] = useState(false);
   useEffect(() => {
     if (typeof router.query.category === "string" && categories.includes(router.query.category)) setCategory(router.query.category);
-  }, [router.query.category]);
+    if (typeof router.query.sort === "string" && ["recent","popular","low","high","deals"].includes(router.query.sort)) setSort(router.query.sort);
+  }, [router.query.category, router.query.sort]);
+  const deal = typeof router.query.deal === "string" ? Number(router.query.deal) : 0;
   const items = useMemo(() => {
     return products
       .filter((product: Product) => {
@@ -42,12 +43,13 @@ export default function Shop() {
         const priceMatches =
           (!filters.min || product.price >= Number(filters.min)) &&
           (!filters.max || product.price <= Number(filters.max));
+        const dealMatches = !deal || (product.compareAtPrice ? Math.round((1-product.price/product.compareAtPrice)*100) >= deal : false);
         return (
           categoryMatches &&
           sizeMatches &&
           colorMatches &&
           stockMatches &&
-          priceMatches
+          priceMatches && dealMatches
         );
       })
       .sort((a, b) =>
@@ -55,9 +57,15 @@ export default function Shop() {
           ? a.price - b.price
           : sort === "high"
             ? b.price - a.price
+            : sort === "recent"
+              ? Number(b.featured === false) - Number(a.featured === false)
+              : sort === "popular"
+                ? Number(b.featured === true) - Number(a.featured === true)
+                : sort === "deals"
+                  ? Number(!!b.compareAtPrice) - Number(!!a.compareAtPrice)
             : products.indexOf(a) - products.indexOf(b),
       );
-  }, [category, sort, filters]);
+  }, [category, sort, filters, deal]);
   const activeFilterCount =
     filters.sizes.length +
     filters.colors.length +
@@ -68,20 +76,16 @@ export default function Shop() {
     <div className="wrap collection-page">
       <Seo
         title="Shop Men’s Clothing"
-        description="Shop the complete Vastra & Co. edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
+        description="Shop the complete Vastraa & Khoo edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
         path="/shop/"
       />
       <div className="page-heading">
         <p className="kicker">
-          <span />
-          The Vastra Edit
+          <span />The Vastraa &amp; Khoo edit
         </p>
-        <h1>
-          Everyday, <em>considered.</em>
-        </h1>
-        <p>Thoughtful essentials, easy layers and everyday favourites. {products.length} pieces, made for your rotation.</p>
+        <h1>{category === "All pieces" ? <>Shop <em>all</em></> : <>{category}</>}</h1>
+        <p>Easy layers, everyday favourites, and a little room to move. {items.length} pieces in this edit.</p>
       </div>
-      <BundleSets />
       <div className="filterbar">
         <div className="tabs" aria-label="Product category">
           {categories.map((item) => (
@@ -106,15 +110,16 @@ export default function Shop() {
               onChange={(event) => setSort(event.target.value)}
             >
               <option value="featured">Featured</option>
+              <option value="recent">New arrivals</option>
+              <option value="popular">Best sellers</option>
+              <option value="deals">Biggest savings</option>
               <option value="low">Price, low to high</option>
               <option value="high">Price, high to low</option>
             </select>
           </label>
         </div>
       </div>
-      <p className="result-count" aria-live="polite">
-        {items.length} pieces
-      </p>
+      <p className="result-count" aria-live="polite">{items.length} products</p>
       {items.length ? (
         <Grid items={items} />
       ) : (

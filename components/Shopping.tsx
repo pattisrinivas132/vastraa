@@ -138,10 +138,10 @@ export function Wordmark() {
     <Link
       prefetch={false}
       href="/"
-      aria-label="Vastra and Co. home"
+      aria-label="Vastraa and Khoo home"
       className="wordmark"
     >
-      Vastra <i>&amp;</i> Co.
+      VASTRAA <i>&amp;</i> KHOO
     </Link>
   );
 }
@@ -153,13 +153,7 @@ export function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="announce">
-        <span className="tiny-diamond" aria-hidden="true" />A featured three
-        piece set now saves 10%
-        <Link prefetch={false} href="/rail/">
-          Explore
-        </Link>
-      </div>
+      <div className="announce"><span className="tiny-diamond" aria-hidden="true" />A little more, for less — get 10% off any 3-piece preview set<Link prefetch={false} href="/#shop-the-combo">Explore&nbsp; ›</Link></div>
       <header className="mast">
         <div className="mast-inner">
           <button
@@ -206,19 +200,9 @@ export function Header() {
 function NavLinks({ mobile = false }: { mobile?: boolean }) {
   return (
     <>
-      <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}>
-        <summary>Shop</summary>
-        <div className="nav-category-menu">
-          <Link prefetch={false} href="/shop/">All clothing</Link>
-          {catalogCategories.map((category) => <Link key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}
-        </div>
-      </details>
-      <Link prefetch={false} href="/rail/">
-        The rail
-      </Link>
-      <Link prefetch={false} href="/lookbook/">
-        Lookbook
-      </Link>
+      <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
+      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link href="/shop/?sort=recent">New drop</Link><Link href="/shop/?sort=popular">Best sellers</Link><Link href="/shop/?deal=25">Price drop</Link><Link href="/lookbook/">The campaign edit</Link><Link href="/#rail">The interactive rail</Link></div></details>}
+      {!mobile && <><Link prefetch={false} href="/shop/?sort=recent">New drop</Link><Link prefetch={false} href="/shop/?deal=25">Price drop</Link><Link prefetch={false} href="/lookbook/">Campaign</Link></>}
     </>
   );
 }
@@ -236,7 +220,7 @@ export function Footer() {
         <div className="foot-links"><nav aria-label="Shop departments"><b>Shop</b>{catalogCategories.map((category)=><Link key={category} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</nav><nav aria-label="Vastra information"><b>Vastra &amp; Co.</b><Link href="/lookbook/">Our lookbook</Link><Link href="/rail/">The clothing rail</Link><Link href="/contact/">Contact the studio</Link><Link href="/saved/">Saved pieces</Link><Link href="/admin/">Studio admin</Link></nav><div className="foot-news"><b>A note from the wardrobe</b><p>New arrivals, considered edits and a little inspiration. Infrequent, always intentional.</p><form onSubmit={subscribe}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address"/><button type="submit">Join the list</button></form><span className="newsletter-state" aria-live="polite">{subscribed?"Signed up for this preview. No email was sent.":""}</span></div></div>
       </div>
       <div className="foot-base">
-        <span>© Vastra & Co. &nbsp; · &nbsp; India</span>
+        <span>© Vastraa & Khoo &nbsp; · &nbsp; India</span>
         <span>Preview store · No payment is collected &nbsp; / &nbsp; INR ₹</span>
       </div>
     </footer>

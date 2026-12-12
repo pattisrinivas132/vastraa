@@ -6,7 +6,7 @@ export default function Contact() {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const body =
-      "Vastra & Co. — Studio enquiry\n\nFrom: " +
+      "Vastraa & Khoo — Studio enquiry\n\nFrom: " +
       data.get("email") +
       "\n\n" +
       data.get("brief") +
@@ -25,7 +25,7 @@ export default function Contact() {
     <div className="wrap contact-page">
       <Seo
         title="Studio Enquiries"
-        description="Prepare a project enquiry for a Vastra & Co. storefront presentation."
+        description="Prepare a project enquiry for a Vastraa & Khoo storefront presentation."
         path="/contact/"
       />
       <div className="page-heading">

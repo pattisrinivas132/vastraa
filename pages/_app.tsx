@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
-import { Shopping, Header, Footer } from "@/components/Shopping";
+import { Shopping, Header } from "@/components/Shopping";
+import { BrandFooter } from "@/components/BrandFooter";
 import "@/styles/global.css";
 export default function App({ Component, pageProps, router }: AppProps) {
   return (
@@ -13,7 +14,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
           {...pageProps}
         />
       </main>
-      {router.pathname !== "/admin" && <Footer />}
+      {router.pathname !== "/admin" && <BrandFooter />}
     </Shopping>
   );
 }

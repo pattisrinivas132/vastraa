@@ -18,13 +18,13 @@ export function Seo({
   privatePage?: boolean;
   schema?: object;
 }) {
-  const pageTitle = title + " | Vastra & Co.";
+  const pageTitle = title + " | Vastraa & Khoo";
   return (
     <Head>
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={origin + path} />
-      <meta property="og:site_name" content="Vastra & Co." />
+      <meta property="og:site_name" content="Vastraa & Khoo" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={origin + path} />

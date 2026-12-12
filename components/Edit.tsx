@@ -191,6 +191,7 @@ export function Card({
           prefetch={false}
           aria-label={"View " + p.name}
         >
+          {p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}
           {near && (
             <img
               className="card-front"
@@ -235,7 +236,7 @@ export function Card({
             {p.shade}
           </small>
         </div>
-        <span>{p.tag}</span>
+          <span className="product-prices">{p.compareAtPrice && p.compareAtPrice > p.price && <del>{"₹"+p.compareAtPrice.toLocaleString("en-IN")}</del>}<b>{p.tag}</b></span>
       </div>
     </article>
   );

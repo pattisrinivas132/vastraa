@@ -61,7 +61,7 @@ export default function Admin() {
     reader.readAsDataURL(file);
   };
   return <div className="admin-page">
-    <Seo title="Studio Admin" description="Vastra & Co. product catalogue management showcase." privatePage />
+    <Seo title="Studio Admin" description="Vastraa & Khoo product catalogue management showcase." privatePage />
     <aside className="admin-sidebar"><a className="admin-brand" href="/">Vastra <i>&amp;</i> Co.</a><span className="admin-overline">STUDIO</span><a className="admin-side-active" href="#catalog"><Icon name="bag" size={17} /> Catalogue</a><a href="#inventory"><Icon name="filter" size={17} /> Inventory</a><a href="/shop/"><Icon name="search" size={17} /> View storefront</a><div className="admin-sidebar-foot">Storefront preview<br/><b>India · INR ₹</b></div></aside>
     <main className="admin-main" id="catalog"><div className="admin-top"><div><span className="admin-overline">VASTRA & CO. / OPERATIONS</span><h1>Product <em>studio.</em></h1><p>Manage the pieces in your everyday edit.</p></div><button className="btn dark" onClick={openNew}>＋ Add product</button></div>
       <div className="admin-stats"><article><span>CATALOGUE</span><b>{items.length}</b><small>products across 8 departments</small></article><article><span>ACTIVE LISTINGS</span><b>{active}</b><small>visible in the current catalogue</small></article><article><span>LOW STOCK</span><b>{items.filter((p) => p.stock < 8).length}</b><small>fewer than 8 units remaining</small></article><article><span>DEPARTMENTS</span><b>08</b><small>menswear categories</small></article></div>

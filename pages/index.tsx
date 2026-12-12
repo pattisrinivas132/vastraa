@@ -6,7 +6,7 @@ import { Campaign } from "@/components/Edit";
 import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
 import { BundleSets } from "@/components/Bundles";
-import { BrandStory, CommunityEdit, Departments, NewArrivals, PriceEdit, ServiceNote } from "@/components/HomeSections";
+import { BrandStory, CommunityEdit, Departments, EverydayEdits, NewArrivals, SaleEdits, ServiceNote } from "@/components/HomeSections";
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
@@ -49,17 +49,18 @@ export default function Home() {
       </Head>
       <Seo
         title="Everyday, Considered"
-        description="Explore the Vastra & Co. collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
+        description="Explore the Vastraa & Khoo collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
-      <section className="section wrap home-combos"><BundleSets /></section>
+      <section className="section wrap home-combos" id="shop-the-combo"><BundleSets /></section>
       <Departments />
+      <Rail />
       <NewArrivals />
-      <PriceEdit />
+      <SaleEdits />
       <CommunityEdit />
+      <EverydayEdits />
       <BrandStory />
       <ServiceNote />
-      <Rail />
     </>
   );
 }
