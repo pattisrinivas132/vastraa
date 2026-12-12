@@ -19,6 +19,18 @@ export const bundles = [
     note: "A clean base and a tapered bottom for days on the move.",
     ids: ["essential-crew-tee-charcoal", "graphic-tee-ink", "tapered-track-pant-sand"],
   },
+  {
+    slug: "city-denim-set",
+    title: "The City Denim set",
+    note: "A relaxed denim silhouette, crisp cotton and a soft tee.",
+    ids: ["baggy-fit-jeans-ink", "striped-cotton-shirt-olive", "t-shirt-sand"],
+  },
+  {
+    slug: "trail-day-set",
+    title: "The Trail Day set",
+    note: "A light utility layer paired with an easy tee and cargo jogger.",
+    ids: ["utility-jacket-sand", "cargo-jogger-blue", "essential-crew-tee-charcoal"],
+  },
 ] as const;
 
 export function bundleOffer(lines: Line[]) {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useRef } from "react";
 import { Grid } from "@/components/Edit";
 import { getProduct, products } from "@/lib/catalog";
 
@@ -22,7 +23,7 @@ export function NewArrivals() {
   const items = products.filter((p) => p.featured === false).slice(0, 8);
   return <section className="section wrap home-product-section tones-product-section" aria-labelledby="new-title" id="new-drop">
     <div className="section-head"><div><p className="kicker"><span/>Just landed</p><h2 id="new-title">New <em>drop</em></h2></div><Link className="textlink" href="/shop/?sort=recent">Shop new arrivals&nbsp; ›</Link></div>
-    <Grid items={items}/>
+    <ProductCarousel items={items} label="New drop pieces"/>
   </section>;
 }
 
@@ -34,7 +35,7 @@ function DealBand({ low, high, title }: { low: number; high: number; title: stri
   if (!items.length) return null;
   return <section className="section wrap tones-product-section deal-band" aria-label={title}>
     <div className="section-head"><div><p className="kicker"><span/>The price edit</p><h2>{title}</h2></div><Link className="textlink" href={'/shop/?deal='+low}>Shop the edit&nbsp; ›</Link></div>
-    <Grid items={items}/>
+    <ProductCarousel items={items} label={title+" products"}/>
   </section>;
 }
 
@@ -47,11 +48,26 @@ export function SaleEdits() {
 }
 
 function FeaturedCategory({ title, category, ids, subtitle }: { title: string; category: string; ids: string[]; subtitle: string }) {
-  const items = ids.map((id) => getProduct(id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const curated = ids.map((id) => getProduct(id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const items = [...curated, ...products.filter((p) => p.category === category && !curated.some((item) => item.id === p.id))].slice(0, 8);
   return <section className="section wrap tones-product-section featured-category">
     <div className="section-head"><div><p className="kicker"><span/>{subtitle}</p><h2>{title}</h2></div><Link className="textlink" href={'/shop/?category='+encodeURIComponent(category)}>Shop all&nbsp; ›</Link></div>
-    <Grid items={items}/>
+    <ProductCarousel items={items} label={title+" products"}/>
   </section>;
+}
+
+function ProductCarousel({ items, label }: { items: typeof products; label: string }) {
+  const track = useRef<HTMLDivElement>(null);
+  const move = (direction: number) => track.current?.scrollBy({ left: direction * track.current.clientWidth * 0.82, behavior: "smooth" });
+  return <>
+    <div className="home-rail-controls" aria-label={label+" carousel controls"}>
+      <button type="button" aria-label={"Previous "+label} onClick={() => move(-1)}>←</button>
+      <button type="button" aria-label={"Next "+label} onClick={() => move(1)}>→</button>
+    </div>
+    <div className="home-product-rail" ref={track} role="region" aria-label={label}>
+      <Grid items={[...items]}/>
+    </div>
+  </>;
 }
 
 export function EverydayEdits() {
