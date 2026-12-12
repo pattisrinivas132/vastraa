@@ -188,7 +188,6 @@ export default function Piece({ id }: { id: string }) {
           </div>
           <div className="pdp-actions"><button className="btn dark buy" onClick={submit}>Add to bag <Icon name="bag" size={18} /></button><button className="btn preview-buy" onClick={previewCheckout}>Preview checkout&nbsp; →</button></div>
           <div className="product-guarantees"><span><i>✳</i>Quality checked</span><span><i>↺</i>Easy exchanges</span><span><i>⌁</i>Pan India delivery</span></div>
-          <div className="pdp-combo"><span className="micro">COMPLETE THE LOOK</span><b>Pick any 3 &amp; save 10%</b><Link href="/#shop-the-combo">Explore the outfit sets&nbsp; ›</Link></div>
           <details className="accordion" open>
             <summary>
               Product details <Icon name="plus" size={17} />

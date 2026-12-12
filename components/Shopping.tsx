@@ -174,7 +174,6 @@ export function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="announce"><span className="tiny-diamond" aria-hidden="true" />A little more, for less — get 10% off any 3-piece preview set<Link prefetch={false} href="/#shop-the-combo">Explore&nbsp; ›</Link></div>
       <header className="mast">
         <div className="mast-inner">
           <button
@@ -226,7 +225,7 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
   return (
     <>
       <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link onClick={closeMenu} prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link onClick={closeMenu} key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
-      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Best sellers</Link><Link onClick={closeMenu} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/#rail">The interactive rail</Link></div></details>}
+      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Best sellers</Link><Link onClick={closeMenu} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/rail/">The interactive rail</Link></div></details>}
       {!mobile && <><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} prefetch={false} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} prefetch={false} href="/lookbook/">Campaign</Link></>}
     </>
   );

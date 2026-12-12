@@ -3,9 +3,7 @@ import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
 import Head from "next/head";
 import { Campaign } from "@/components/Edit";
-import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
-import { BundleSets } from "@/components/Bundles";
 import { BrandStory, CommunityEdit, Departments, EverydayEdits, NewArrivals, SaleEdits, ServiceNote } from "@/components/HomeSections";
 export default function Home() {
   const router = useRouter();
@@ -15,7 +13,7 @@ export default function Home() {
       if (h === "contact") void router.replace("/contact/");
       else if (labels.some((l) => l.slug === h))
         void router.replace("/labels/" + h + "/");
-      else if (h === "rail") document.getElementById("rail")?.scrollIntoView();
+      else if (h === "rail") void router.replace("/rail/");
     };
     jump();
     window.addEventListener("hashchange", jump);
@@ -52,9 +50,7 @@ export default function Home() {
         description="Explore the Vastraa collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
-      <section className="section wrap home-combos" id="shop-the-combo"><BundleSets /></section>
       <Departments />
-      <Rail />
       <NewArrivals />
       <SaleEdits />
       <CommunityEdit />
