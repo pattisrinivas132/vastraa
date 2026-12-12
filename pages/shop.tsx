@@ -76,12 +76,12 @@ export default function Shop() {
     <div className="wrap collection-page">
       <Seo
         title="Shop Men’s Clothing"
-        description="Shop the complete Vastraa & Khoo edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
+        description="Shop the complete Vastraa edit of shirts, T-shirts and layers. Filter by size, colour, availability and price."
         path="/shop/"
       />
       <div className="page-heading">
         <p className="kicker">
-          <span />The Vastraa &amp; Khoo edit
+          <span />The Vastraa edit
         </p>
         <h1>{category === "All pieces" ? <>Shop <em>all</em></> : <>{category}</>}</h1>
         <p>Easy layers, everyday favourites, and a little room to move. {items.length} pieces in this edit.</p>

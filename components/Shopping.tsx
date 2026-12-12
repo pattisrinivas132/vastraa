@@ -138,10 +138,10 @@ export function Wordmark() {
     <Link
       prefetch={false}
       href="/"
-      aria-label="Vastraa and Khoo home"
+      aria-label="Vastraa home"
       className="wordmark"
     >
-      VASTRAA <i>&amp;</i> KHOO
+      VASTRAA
     </Link>
   );
 }
@@ -197,12 +197,16 @@ export function Header() {
     </>
   );
 }
-function NavLinks({ mobile = false }: { mobile?: boolean }) {
+function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
+  const closeMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.currentTarget.closest("details")?.removeAttribute("open");
+    onNavigate?.();
+  };
   return (
     <>
-      <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
-      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link href="/shop/?sort=recent">New drop</Link><Link href="/shop/?sort=popular">Best sellers</Link><Link href="/shop/?deal=25">Price drop</Link><Link href="/lookbook/">The campaign edit</Link><Link href="/#rail">The interactive rail</Link></div></details>}
-      {!mobile && <><Link prefetch={false} href="/shop/?sort=recent">New drop</Link><Link prefetch={false} href="/shop/?deal=25">Price drop</Link><Link prefetch={false} href="/lookbook/">Campaign</Link></>}
+      <details className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link onClick={closeMenu} prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link onClick={closeMenu} key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
+      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Best sellers</Link><Link onClick={closeMenu} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/#rail">The interactive rail</Link></div></details>}
+      {!mobile && <><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} prefetch={false} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} prefetch={false} href="/lookbook/">Campaign</Link></>}
     </>
   );
 }
@@ -217,10 +221,10 @@ export function Footer() {
           <p>Clothes for the days that make up a life.</p>
           <small>Thoughtfully chosen menswear, designed to find its way into your regular rotation.</small>
         </div>
-        <div className="foot-links"><nav aria-label="Shop departments"><b>Shop</b>{catalogCategories.map((category)=><Link key={category} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</nav><nav aria-label="Vastra information"><b>Vastra &amp; Co.</b><Link href="/lookbook/">Our lookbook</Link><Link href="/rail/">The clothing rail</Link><Link href="/contact/">Contact the studio</Link><Link href="/saved/">Saved pieces</Link><Link href="/admin/">Studio admin</Link></nav><div className="foot-news"><b>A note from the wardrobe</b><p>New arrivals, considered edits and a little inspiration. Infrequent, always intentional.</p><form onSubmit={subscribe}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address"/><button type="submit">Join the list</button></form><span className="newsletter-state" aria-live="polite">{subscribed?"Signed up for this preview. No email was sent.":""}</span></div></div>
+        <div className="foot-links"><nav aria-label="Shop departments"><b>Shop</b>{catalogCategories.map((category)=><Link key={category} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</nav><nav aria-label="Vastra information"><b>Vastraa</b><Link href="/lookbook/">Our lookbook</Link><Link href="/rail/">The clothing rail</Link><Link href="/contact/">Contact the studio</Link><Link href="/saved/">Saved pieces</Link><Link href="/admin/">Studio admin</Link></nav><div className="foot-news"><b>A note from the wardrobe</b><p>New arrivals, considered edits and a little inspiration. Infrequent, always intentional.</p><form onSubmit={subscribe}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address"/><button type="submit">Join the list</button></form><span className="newsletter-state" aria-live="polite">{subscribed?"Signed up for this preview. No email was sent.":""}</span></div></div>
       </div>
       <div className="foot-base">
-        <span>© Vastraa & Khoo &nbsp; · &nbsp; India</span>
+        <span>© Vastraa &nbsp; · &nbsp; India</span>
         <span>Preview store · No payment is collected &nbsp; / &nbsp; INR ₹</span>
       </div>
     </footer>
@@ -296,8 +300,8 @@ function Panels() {
         </div>
         {panel === "menu" && (
           <nav className="mobile-links">
-            <NavLinks mobile />
-            <Link href="/saved/">Saved pieces</Link>
+            <NavLinks mobile onNavigate={() => open(null)} />
+            <Link href="/saved/" onClick={() => open(null)}>Saved pieces</Link>
           </nav>
         )}
         {panel === "search" && (

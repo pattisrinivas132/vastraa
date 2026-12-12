@@ -49,7 +49,7 @@ export default function Home() {
       </Head>
       <Seo
         title="Everyday, Considered"
-        description="Explore the Vastraa & Khoo collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
+        description="Explore the Vastraa collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
       <section className="section wrap home-combos" id="shop-the-combo"><BundleSets /></section>

@@ -6,7 +6,7 @@ export default function RailPage() {
     <>
       <Seo
         title="The Clothing Rail"
-        description="Browse a curated selection of Vastraa & Khoo garments. Turn a hanger, inspect both sides and select your size."
+        description="Browse a curated selection of Vastraa garments. Turn a hanger, inspect both sides and select your size."
         path="/rail/"
       />
       <Rail standalone />

@@ -9,5 +9,5 @@ const policies = [
 ];
 
 export default function Policies() {
-  return <div className="wrap policies-page"><Seo title="Help & policies" description="Preview storefront policies for Vastraa & Khoo." path="/policies/"/><div className="page-heading"><p className="kicker"><span/>Vastraa &amp; Khoo / Help</p><h1>Help &amp; <em>policies</em></h1><p>Clear answers for a preview storefront.</p></div><div className="policy-list">{policies.map(([title,body])=><details key={title} className="accordion"><summary>{title}<span>＋</span></summary><p>{body}</p></details>)}</div><div className="policy-contact"><p>Need more information?</p><Link href="/contact/" className="textlink">Contact the studio&nbsp; ›</Link></div></div>;
+  return <div className="wrap policies-page"><Seo title="Help & policies" description="Preview storefront policies for Vastraa." path="/policies/"/><div className="page-heading"><p className="kicker"><span/>Vastraa / Help</p><h1>Help &amp; <em>policies</em></h1><p>Clear answers for a preview storefront.</p></div><div className="policy-list">{policies.map(([title,body])=><details key={title} className="accordion"><summary>{title}<span>＋</span></summary><p>{body}</p></details>)}</div><div className="policy-contact"><p>Need more information?</p><Link href="/contact/" className="textlink">Contact the studio&nbsp; ›</Link></div></div>;
 }

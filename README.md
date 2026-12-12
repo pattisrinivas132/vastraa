@@ -1,6 +1,6 @@
-# Vastra & Co.
+# Vastraa
 
-An original Next.js menswear storefront mockup built around the Vastra & Co. interactive clothing rail and seasonal campaign. The full catalogue has 106 products across T-shirts, shirts, jackets, hoodies, innerwear, track pants, jeans and trousers. Each department has at least 12 pieces; the shirt edit includes cotton, slim-fit and polyester options.
+An original Next.js menswear storefront mockup built around the Vastraa interactive clothing rail and seasonal campaign. The full catalogue has 106 products across T-shirts, shirts, jackets, hoodies, innerwear, track pants, jeans and trousers. Each department has at least 12 pieces; the shirt edit includes cotton, slim-fit and polyester options.
 
 ## Run locally
 

@@ -13,7 +13,7 @@ export function Departments() {
   return <section className="section wrap department-section" aria-labelledby="department-title">
     <div className="section-head tones-section-head"><div><p className="kicker"><span/>Find your fit</p><h2 id="department-title">Shop by <em>category</em></h2></div></div>
     <div className="department-grid">{departments.map((item, i) => { const p = getProduct(item.id)!; return <Link className="department-card" href={'/shop/?category='+encodeURIComponent(item.category)} key={item.title}>
-      <div className="department-photo"><img src={p.image} alt={item.title+" from the Vastraa & Khoo collection"} loading={i<2?"eager":"lazy"} width="520" height="620"/><span>{item.title}</span><i aria-hidden="true">Shop</i></div>
+      <div className="department-photo"><img src={p.image} alt={item.title+" from the Vastraa collection"} loading={i<2?"eager":"lazy"} width="520" height="620"/><span>{item.title}</span><i aria-hidden="true">Shop</i></div>
     </Link>; })}</div>
   </section>;
 }
@@ -72,15 +72,15 @@ const standards = [
 ];
 
 export function BrandStory() {
-  return <section className="tones-standard" aria-labelledby="standard-title"><div className="tones-standard-inner"><div className="tones-standard-intro"><p className="kicker light"><span/>The Vastraa & Khoo standard</p><h2 id="standard-title">What goes into<br/>every <em>piece</em></h2><p>Seven things we keep in mind when we build your everyday wardrobe.</p><Link className="textlink" href="/shop/">Shop the latest edit&nbsp; ›</Link></div>
+  return <section className="tones-standard" aria-labelledby="standard-title"><div className="tones-standard-inner"><div className="tones-standard-intro"><p className="kicker light"><span/>The Vastraa standard</p><h2 id="standard-title">What goes into<br/>every <em>piece</em></h2><p>Seven things we keep in mind when we build your everyday wardrobe.</p><Link className="textlink" href="/shop/">Shop the latest edit&nbsp; ›</Link></div>
     <div className="standard-list">{standards.map(([n,title,description])=><article key={n}><span>{n}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>;
 }
 
 export function CommunityEdit() {
   const ids=["baggy-fit-jeans-ink","textured-overshirt-white","washed-fleece-hoodie-blue","cotton-oxford-shirt-sand","utility-jacket-sand","oversized-hoodie-moss"];
-  return <section className="community-section tones-community"><div className="wrap community-head"><div><p className="kicker"><span/>The Vastraa & Khoo community</p><h2>Everyday, <em>in motion.</em></h2></div><p>Real wardrobes, personal style. A little inspiration for the pieces you’ll reach for most.</p></div><div className="community-grid">{ids.map((id,i)=>{const p=getProduct(id)!;return <Link key={id} href={'/pieces/'+id+'/'} aria-label={'Explore '+p.name}><img src={p.image} alt={p.name+" from the Vastraa & Khoo collection"} loading="lazy" width="360" height="420"/><span>V&amp;K / 0{i+1}</span></Link>})}</div><div className="wrap community-bottom"><span>Style it your way</span><Link href="/shop/" className="textlink">Find your next favourite&nbsp; ›</Link></div></section>;
+  return <section className="community-section tones-community"><div className="wrap community-head"><div><p className="kicker"><span/>The Vastraa community</p><h2>Everyday, <em>in motion.</em></h2></div><p>Real wardrobes, personal style. A little inspiration for the pieces you’ll reach for most.</p></div><div className="community-grid">{ids.map((id,i)=>{const p=getProduct(id)!;return <Link key={id} href={'/pieces/'+id+'/'} aria-label={'Explore '+p.name}><img src={p.image} alt={p.name+" from the Vastraa collection"} loading="lazy" width="360" height="420"/><span>VASTRAA / 0{i+1}</span></Link>})}</div><div className="wrap community-bottom"><span>Style it your way</span><Link href="/shop/" className="textlink">Find your next favourite&nbsp; ›</Link></div></section>;
 }
 
 export function ServiceNote() {
-  return <section className="tones-service wrap" aria-label="Why shop Vastraa & Khoo"><div className="tones-service-title">Why shop with us</div><article><span aria-hidden="true">✳</span><b>Preview checkout</b><small>Sample orders, no payment taken</small></article><article><span aria-hidden="true">↺</span><b>Easy returns</b><small>Simple support when you need it</small></article><article><span aria-hidden="true">⌁</span><b>Pan India delivery</b><small>Delivery options shown at checkout</small></article></section>;
+  return <section className="tones-service wrap" aria-label="Why shop Vastraa"><div className="tones-service-title">Why shop with us</div><article><span aria-hidden="true">✳</span><b>Preview checkout</b><small>Sample orders, no payment taken</small></article><article><span aria-hidden="true">↺</span><b>Easy returns</b><small>Simple support when you need it</small></article><article><span aria-hidden="true">⌁</span><b>Pan India delivery</b><small>Delivery options shown at checkout</small></article></section>;
 }
