@@ -53,13 +53,16 @@ export function Shopping({ children }: { children: ReactNode }) {
     [saved, setSaved] = useState<string[]>([]),
     [ready, setReady] = useState(false),
     [panel, open] = useState<Panel>(null);
+  const linesRef = useRef<Line[]>([]);
   const router = useRouter();
   useEffect(() => {
     const load = (event?: StorageEvent) => {
       // Ignore changes to the other key. Reloading both values on every
       // storage event lets a stale tab's bag update race with a fresh save.
       if (!event || event.key === null || event.key === "vastra.bag.v1") {
-        setLines(readList("vastra.bag.v1").filter(validLine));
+        const next = readList("vastra.bag.v1").filter(validLine);
+        linesRef.current = next;
+        setLines(next);
       }
       if (!event || event.key === null || event.key === "vastra.saved.v1") {
         setSaved(
@@ -77,13 +80,6 @@ export function Shopping({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (ready) {
       try {
-        localStorage.setItem("vastra.bag.v1", JSON.stringify(lines));
-      } catch {}
-    }
-  }, [ready, lines]);
-  useEffect(() => {
-    if (ready) {
-      try {
         localStorage.setItem("vastra.saved.v1", JSON.stringify(saved));
       } catch {}
     }
@@ -94,22 +90,31 @@ export function Shopping({ children }: { children: ReactNode }) {
     return () => router.events.off("routeChangeStart", close);
   }, [router.events]);
   const add = (id: string, size: string, qty = 1) => {
-    setLines((old) => {
-      const item = old.find((l) => l.id === id && l.size === size);
-      return item
-        ? old.map((l) =>
-            l === item ? { ...l, qty: Math.min(10, l.qty + qty) } : l,
-          )
-        : [...old, { id, size, qty }];
-    });
+    const old = linesRef.current;
+    const item = old.find((l) => l.id === id && l.size === size);
+    const next = item
+      ? old.map((l) =>
+          l === item ? { ...l, qty: Math.min(10, l.qty + qty) } : l,
+        )
+      : [...old, { id, size, qty }];
+    linesRef.current = next;
+    setLines(next);
+    try { localStorage.setItem("vastra.bag.v1", JSON.stringify(next)); } catch {}
     open("bag");
   };
-  const quantity = (id: string, size: string, qty: number) =>
-    setLines((old) =>
-      old
+  const quantity = (id: string, size: string, qty: number) => {
+    const next = linesRef.current
         .map((l) => (l.id === id && l.size === size ? { ...l, qty } : l))
-        .filter(validLine),
-    );
+        .filter(validLine);
+    linesRef.current = next;
+    setLines(next);
+    try { localStorage.setItem("vastra.bag.v1", JSON.stringify(next)); } catch {}
+  };
+  const clear = () => {
+    linesRef.current = [];
+    setLines([]);
+    try { localStorage.setItem("vastra.bag.v1", "[]"); } catch {}
+  };
   const toggle = (id: string) =>
     setSaved((old) =>
       old.includes(id) ? old.filter((x) => x !== id) : [...old, id],
@@ -122,7 +127,7 @@ export function Shopping({ children }: { children: ReactNode }) {
         ready,
         add,
         quantity,
-        clear: () => setLines([]),
+        clear,
         toggle,
         open,
         panel,
