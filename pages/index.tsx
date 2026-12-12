@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
 import Head from "next/head";
 import { Campaign } from "@/components/Edit";
+import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
 import { BrandStory, CommunityEdit, Departments, EverydayEdits, NewArrivals, SaleEdits, ServiceNote } from "@/components/HomeSections";
 export default function Home() {
@@ -13,7 +14,6 @@ export default function Home() {
       if (h === "contact") void router.replace("/contact/");
       else if (labels.some((l) => l.slug === h))
         void router.replace("/labels/" + h + "/");
-      else if (h === "rail") void router.replace("/rail/");
     };
     jump();
     window.addEventListener("hashchange", jump);
@@ -53,6 +53,7 @@ export default function Home() {
       <Departments />
       <NewArrivals />
       <SaleEdits />
+      <Rail />
       <CommunityEdit />
       <EverydayEdits />
       <BrandStory />
