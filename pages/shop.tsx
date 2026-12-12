@@ -17,6 +17,10 @@ const emptyFilters: Filters = {
   max: "",
 };
 
+function discountPercent(product: Product) {
+  return product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
+}
+
 export default function Shop() {
   const router = useRouter();
   const [category, setCategory] = useState("All pieces");
@@ -28,6 +32,7 @@ export default function Shop() {
     if (typeof router.query.sort === "string" && ["recent","popular","low","high","deals"].includes(router.query.sort)) setSort(router.query.sort);
   }, [router.query.category, router.query.sort]);
   const deal = typeof router.query.deal === "string" ? Number(router.query.deal) : 0;
+  const maxDeal = typeof router.query.maxDeal === "string" ? Number(router.query.maxDeal) : 100;
   const items = useMemo(() => {
     return products
       .filter((product: Product) => {
@@ -43,7 +48,8 @@ export default function Shop() {
         const priceMatches =
           (!filters.min || product.price >= Number(filters.min)) &&
           (!filters.max || product.price <= Number(filters.max));
-        const dealMatches = !deal || (product.compareAtPrice ? Math.round((1-product.price/product.compareAtPrice)*100) >= deal : false);
+        const discount = discountPercent(product);
+        const dealMatches = discount >= deal && discount <= maxDeal;
         return (
           categoryMatches &&
           sizeMatches &&
@@ -62,10 +68,10 @@ export default function Shop() {
               : sort === "popular"
                 ? Number(b.featured === true) - Number(a.featured === true)
                 : sort === "deals"
-                  ? Number(!!b.compareAtPrice) - Number(!!a.compareAtPrice)
+                  ? discountPercent(b) - discountPercent(a)
             : products.indexOf(a) - products.indexOf(b),
       );
-  }, [category, sort, filters, deal]);
+  }, [category, sort, filters, deal, maxDeal]);
   const activeFilterCount =
     filters.sizes.length +
     filters.colors.length +

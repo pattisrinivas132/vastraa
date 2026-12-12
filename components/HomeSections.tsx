@@ -5,9 +5,9 @@ import { getProduct, products } from "@/lib/catalog";
 
 const departments = [
   { title: "Shirts", category: "Shirts", id: "cotton-oxford-shirt-sand" },
-  { title: "T-shirts & sweatshirts", category: "T-shirts", id: "essential-crew-tee-charcoal" },
+  { title: "T-shirts", category: "T-shirts", id: "essential-crew-tee-charcoal" },
   { title: "Jackets & layers", category: "Jackets", id: "denim-jacket-moss" },
-  { title: "Bottom wear", category: "Jeans", id: "baggy-fit-jeans-ink" },
+  { title: "Jeans", category: "Jeans", id: "baggy-fit-jeans-ink" },
 ];
 
 export function Departments() {
@@ -34,16 +34,16 @@ function DealBand({ low, high, title }: { low: number; high: number; title: stri
   }).slice(0, 8);
   if (!items.length) return null;
   return <section className="section wrap tones-product-section deal-band" aria-label={title}>
-    <div className="section-head"><div><p className="kicker"><span/>The price edit</p><h2>{title}</h2></div><Link className="textlink" href={'/shop/?deal='+low}>Shop the edit&nbsp; ›</Link></div>
+    <div className="section-head"><div><p className="kicker"><span/>The price edit</p><h2>{title}</h2></div><Link className="textlink" href={'/shop/?deal='+low+'&maxDeal='+high}>Shop the edit&nbsp; ›</Link></div>
     <ProductCarousel items={items} label={title+" products"}/>
   </section>;
 }
 
 export function SaleEdits() {
   return <>
-    <DealBand low={45} high={55} title="40–50% off" />
-    <DealBand low={35} high={44} title="30–40% off" />
-    <DealBand low={25} high={34} title="20–30% off" />
+    <DealBand low={40} high={50} title="40–50% off" />
+    <DealBand low={30} high={40} title="30–40% off" />
+    <DealBand low={20} high={30} title="20–30% off" />
   </>;
 }
 
@@ -73,7 +73,7 @@ function ProductCarousel({ items, label }: { items: typeof products; label: stri
 export function EverydayEdits() {
   return <>
     <FeaturedCategory title="Casuals" category="T-shirts" subtitle="Easy on, easy out" ids={["essential-crew-tee-charcoal","washed-tee-white","ringer-tee-rust","performance-tee-blue"]}/>
-    <FeaturedCategory title="Cargos in town" category="Track pants" subtitle="Made to move" ids={["cargo-jogger-blue","performance-track-pant-moss","zip-cuff-track-pant-navy","everyday-sweatpant-olive"]}/>
+    <FeaturedCategory title="Track pants & joggers" category="Track pants" subtitle="Made to move" ids={["cargo-jogger-blue","performance-track-pant-moss","zip-cuff-track-pant-navy","everyday-sweatpant-olive"]}/>
   </>;
 }
 
