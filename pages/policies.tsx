@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Link from "next/link";
 import { Seo } from "@/components/Seo";
 
@@ -9,5 +10,14 @@ const policies = [
 ];
 
 export default function Policies() {
-  return <div className="wrap policies-page"><Seo title="Help & policies" description="Preview storefront policies for Vastraa." path="/policies/"/><div className="page-heading"><p className="kicker"><span/>Vastraa / Help</p><h1>Help &amp; <em>policies</em></h1><p>Clear answers for a preview storefront.</p></div><div className="policy-list">{policies.map(([title,body])=><details key={title} className="accordion"><summary>{title}<span>＋</span></summary><p>{body}</p></details>)}</div><div className="policy-contact"><p>Need more information?</p><Link href="/contact/" className="textlink">Contact the studio&nbsp; ›</Link></div></div>;
+  useEffect(() => {
+    function revealPolicy() {
+      const section = document.getElementById(location.hash.slice(1));
+      if (section instanceof HTMLDetailsElement) section.open = true;
+    }
+    revealPolicy();
+    window.addEventListener("hashchange", revealPolicy);
+    return () => window.removeEventListener("hashchange", revealPolicy);
+  }, []);
+  return <div className="wrap policies-page"><Seo title="Help & policies" description="Preview storefront policies for Vastraa." path="/policies/"/><div className="page-heading"><p className="kicker"><span/>Vastraa / Help</p><h1>Help &amp; <em>policies</em></h1><p>Clear answers for a preview storefront.</p></div><div className="policy-list">{policies.map(([title,body])=><details id={title.split(" ")[0].toLowerCase()} style={{scrollMarginTop:"7rem"}} key={title} className="accordion"><summary>{title}<span>＋</span></summary><p>{body}</p></details>)}</div><div className="policy-contact"><p>Need more information?</p><Link href="/contact/" className="textlink">Contact the studio&nbsp; ›</Link></div></div>;
 }

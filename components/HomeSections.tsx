@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Grid } from "@/components/Edit";
-import { getProduct, products } from "@/lib/catalog";
+import { getProduct, products, arrivals, discountPercent } from "@/lib/catalog";
 
 const departments = [
   { title: "Shirts", category: "Shirts", id: "cotton-oxford-shirt-sand" },
@@ -20,18 +20,22 @@ export function Departments() {
 }
 
 export function NewArrivals() {
-  const items = products.filter((p) => p.featured === false).slice(0, 8);
+
   return <section className="section wrap home-product-section tones-product-section" aria-labelledby="new-title" id="new-drop">
     <div className="section-head"><div><p className="kicker"><span/>Just landed</p><h2 id="new-title">New <em>drop</em></h2></div><Link className="textlink" href="/shop/?sort=recent">Shop new arrivals&nbsp; ›</Link></div>
-    <ProductCarousel items={items} label="New drop pieces"/>
+    <ProductCarousel items={arrivals} label="New drop pieces"/>
   </section>;
 }
 
 function DealBand({ low, high, title }: { low: number; high: number; title: string }) {
-  const items = products.filter((p) => {
-    const discount = p.compareAtPrice ? Math.round((1-p.price/p.compareAtPrice)*100) : 0;
-    return discount >= low && discount <= high;
-  }).slice(0, 8);
+  const matches = products.filter((p) => {
+    const discount = discountPercent(p);
+    return !arrivals.includes(p) && discount >= low && discount <= high;
+  });
+  const firstByCategory = matches.filter((p, index) =>
+    matches.findIndex(item => item.category === p.category) === index
+  );
+  const items = [...new Set([...firstByCategory, ...matches])].slice(0, 8);
   if (!items.length) return null;
   return <section className="section wrap tones-product-section deal-band" aria-label={title}>
     <div className="section-head"><div><p className="kicker"><span/>The price edit</p><h2>{title}</h2></div><Link className="textlink" href={'/shop/?deal='+low+'&maxDeal='+high}>Shop the edit&nbsp; ›</Link></div>
@@ -42,8 +46,8 @@ function DealBand({ low, high, title }: { low: number; high: number; title: stri
 export function SaleEdits() {
   return <>
     <DealBand low={40} high={50} title="40–50% off" />
-    <DealBand low={30} high={40} title="30–40% off" />
-    <DealBand low={20} high={30} title="20–30% off" />
+    <DealBand low={30} high={39} title="30–39% off" />
+    <DealBand low={20} high={29} title="20–29% off" />
   </>;
 }
 
@@ -58,7 +62,15 @@ function FeaturedCategory({ title, category, ids, subtitle }: { title: string; c
 
 function ProductCarousel({ items, label }: { items: typeof products; label: string }) {
   const track = useRef<HTMLDivElement>(null);
-  const move = (direction: number) => track.current?.scrollBy({ left: direction * track.current.clientWidth * 0.82, behavior: "smooth" });
+  const move = (direction: number) => {
+    const rail = track.current;
+    if (!rail) return;
+    const end = rail.scrollWidth - rail.clientWidth;
+    const next = rail.scrollLeft + direction * rail.clientWidth;
+    const left = direction < 0 && rail.scrollLeft <= 1 ? end
+      : direction > 0 && rail.scrollLeft >= end - 1 ? 0 : next;
+    rail.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
   return <>
     <div className="home-rail-controls" aria-label={label+" carousel controls"}>
       <button type="button" aria-label={"Previous "+label} onClick={() => move(-1)}>←</button>

@@ -2,6 +2,14 @@ import catalog from "./catalog.json";
 export type Product = (typeof catalog)[number];
 export const products = catalog;
 export const catalogCategories = ["T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
+export function discountPercent(product: Product) {
+  return product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
+}
+
+export const arrivals = catalogCategories.flatMap(category =>
+  products.filter(product => product.category === category && !product.featured).slice(0, 1)
+);
+
 export const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 export const edits = [
   {

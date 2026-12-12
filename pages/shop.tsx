@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
-import { products, type Product } from "@/lib/catalog";
+import { products, arrivals, discountPercent, type Product } from "@/lib/catalog";
 import { FilterPanel, type Filters } from "@/components/Filters";
 import { Icon } from "@/components/Icon";
 
@@ -17,10 +17,6 @@ const emptyFilters: Filters = {
   max: "",
 };
 
-function discountPercent(product: Product) {
-  return product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
-}
-
 export default function Shop() {
   const router = useRouter();
   const [category, setCategory] = useState("All pieces");
@@ -29,8 +25,11 @@ export default function Shop() {
   const [filterOpen, setFilterOpen] = useState(false);
   useEffect(() => {
     if (typeof router.query.category === "string" && categories.includes(router.query.category)) setCategory(router.query.category);
+    else setCategory("All pieces");
     if (typeof router.query.sort === "string" && ["recent","popular","low","high","deals"].includes(router.query.sort)) setSort(router.query.sort);
-  }, [router.query.category, router.query.sort]);
+    else setSort("featured");
+    setFilters(emptyFilters);
+  }, [router.asPath]);
   const deal = typeof router.query.deal === "string" ? Number(router.query.deal) : 0;
   const maxDeal = typeof router.query.maxDeal === "string" ? Number(router.query.maxDeal) : 100;
   const items = useMemo(() => {
@@ -64,7 +63,7 @@ export default function Shop() {
           : sort === "high"
             ? b.price - a.price
             : sort === "recent"
-              ? Number(b.featured === false) - Number(a.featured === false)
+              ? Number(arrivals.includes(b)) - Number(arrivals.includes(a)) || Number(a.featured) - Number(b.featured)
               : sort === "popular"
                 ? Number(b.featured === true) - Number(a.featured === true)
                 : sort === "deals"
@@ -89,7 +88,7 @@ export default function Shop() {
         <p className="kicker">
           <span />The Vastraa edit
         </p>
-        <h1>{category === "All pieces" ? <>Shop <em>all</em></> : <>{category}</>}</h1>
+        <h1>{category !== "All pieces" ? category : deal ? (maxDeal < 100 ? deal + "–" + maxDeal + "% off" : deal + "% off or more") : sort === "recent" ? "New drop" : <>Shop <em>all</em></>}</h1>
         <p>Easy layers, everyday favourites, and a little room to move. {items.length} pieces in this edit.</p>
       </div>
       <div className="filterbar">
@@ -131,7 +130,7 @@ export default function Shop() {
       ) : (
         <div className="empty filter-empty">
           <h2>No pieces match those filters.</h2>
-          <button className="textlink" onClick={() => setFilters(emptyFilters)}>
+          <button className="textlink" onClick={() => { setFilters(emptyFilters); setCategory("All pieces"); router.push("/shop/"); }}>
             Clear filters
           </button>
         </div>
