@@ -23,6 +23,7 @@ import {
 import { Icon } from "./Icon";
 import { bundleOffer } from "@/lib/bundles";
 type Panel = "bag" | "search" | "menu" | null;
+const BAG_STORAGE_KEY = "vastra.bag.v2";
 type ShoppingState = {
   lines: Line[];
   saved: string[];
@@ -48,6 +49,21 @@ function readList(key: string): unknown[] {
     return [];
   }
 }
+function readBag(): unknown[] {
+  try {
+    let raw = localStorage.getItem(BAG_STORAGE_KEY);
+    // Migrate the previous preview bag once. Older storefront tabs keep using
+    // v1, so they cannot overwrite cart changes made by the current version.
+    if (raw === null) {
+      raw = localStorage.getItem("vastra.bag.v1");
+      if (raw !== null) localStorage.setItem(BAG_STORAGE_KEY, raw);
+    }
+    const data = JSON.parse(raw || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
 export function Shopping({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<Line[]>([]),
     [saved, setSaved] = useState<string[]>([]),
@@ -59,8 +75,8 @@ export function Shopping({ children }: { children: ReactNode }) {
     const load = (event?: StorageEvent) => {
       // Ignore changes to the other key. Reloading both values on every
       // storage event lets a stale tab's bag update race with a fresh save.
-      if (!event || event.key === null || event.key === "vastra.bag.v1") {
-        const next = readList("vastra.bag.v1").filter(validLine);
+      if (!event || event.key === null || event.key === BAG_STORAGE_KEY) {
+        const next = readBag().filter(validLine);
         linesRef.current = next;
         setLines(next);
       }
@@ -99,7 +115,7 @@ export function Shopping({ children }: { children: ReactNode }) {
       : [...old, { id, size, qty }];
     linesRef.current = next;
     setLines(next);
-    try { localStorage.setItem("vastra.bag.v1", JSON.stringify(next)); } catch {}
+    try { localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(next)); } catch {}
     open("bag");
   };
   const quantity = (id: string, size: string, qty: number) => {
@@ -108,12 +124,12 @@ export function Shopping({ children }: { children: ReactNode }) {
         .filter(validLine);
     linesRef.current = next;
     setLines(next);
-    try { localStorage.setItem("vastra.bag.v1", JSON.stringify(next)); } catch {}
+    try { localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(next)); } catch {}
   };
   const clear = () => {
     linesRef.current = [];
     setLines([]);
-    try { localStorage.setItem("vastra.bag.v1", "[]"); } catch {}
+    try { localStorage.setItem(BAG_STORAGE_KEY, "[]"); } catch {}
   };
   const toggle = (id: string) =>
     setSaved((old) =>
