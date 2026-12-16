@@ -1879,6 +1879,8 @@ body:has(.campaign) .announce{display:none} body:has(.campaign) .mast{position:a
 body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 .mast .iconbtn { width: 46px; height: 46px; }
 .mast .iconbtn svg { width: 23px; height: 23px; }
+.mast .tools button svg { width: 32px; height: 32px; }
+.mast .bagbtn span { top: -2px; right: -3px; }
 .campaign .campaign-content {
   top: 56%;
   bottom: auto;
@@ -1922,6 +1924,7 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 @media (max-width: 760px) {
   body .mast .mast-inner .wordmark { font-size: 1.0625rem; }
   .mast .iconbtn { width: 40px; }
+  .mast .tools button svg { width: 28px; height: 28px; }
 
   .tones-product-section .section-head { flex-wrap: wrap; gap: .65rem; }
   .tones-product-section .section-head .textlink { font-size: .9375rem; }
