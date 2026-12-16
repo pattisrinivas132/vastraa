@@ -18,11 +18,11 @@ export default function Label({ slug }: { slug: string }) {
     <div className="wrap collection-page">
       <Seo
         title={edit.name + " Edit"}
-        description={edit.description}
+        description={"Shop " + edit.name + " at Vastraa."}
         path={"/labels/" + slug + "/"}
       />
       <nav className="crumb">
-        <Link href="/shop/">Collection</Link> / Label edits
+        <Link href="/shop/">Collection</Link>
       </nav>
       <div className="page-heading">
         <p className="kicker">
@@ -30,9 +30,9 @@ export default function Label({ slug }: { slug: string }) {
           From the original rail
         </p>
         <h1>
-          The {edit.name} <em>edit.</em>
+          {edit.name}
         </h1>
-        <p>{edit.description}</p>
+
       </div>
       <Grid items={edit.ids.map((id) => getProduct(id)!)} />
     </div>

@@ -1,20 +1,17 @@
 export const labels = [
   {
-    name: "Nicobar",
+    name: "Cotton & fleece",
     slug: "nicobar",
-    description: "Easy layers and considered everyday pieces.",
     ids: ["bone-tee", "sweat-lilac"],
   },
   {
-    name: "Okhai",
+    name: "Prints & polos",
     slug: "okhai",
-    description: "Expressive prints and colourful wardrobe staples.",
     ids: ["cc-graphic", "polo-forest", "oversized-ochre"],
   },
   {
-    name: "Suta",
+    name: "Shirts & hoodies",
     slug: "suta",
-    description: "Soft textures and relaxed, modern silhouettes.",
     ids: ["oxford-sky", "hoodie-heather"],
   },
 ];

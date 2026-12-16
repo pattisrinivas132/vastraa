@@ -5,7 +5,7 @@
     "kind": "tee",
     "color": "#EFEBE2",
     "tag": "₹3,999",
-    "description": "240 gsm organic cotton with a tonal DHxWHY embroidery on the chest.",
+    "description": "240 gsm organic cotton with tonal embroidery on the chest.",
     "details": [
       "240 gsm",
       "Regular fit",
@@ -32,11 +32,11 @@
   },
   {
     "id": "cc-graphic",
-    "name": "Graphic tee · CCgather",
+    "name": "Graphic tee · Ink",
     "kind": "tee",
     "color": "#101214",
     "tag": "₹4,299",
-    "description": "Black tee with the CCgather wordmark printed front and back.",
+    "description": "Black tee with a wordmark printed front and back.",
     "details": [
       "240 gsm",
       "Regular fit",
@@ -67,7 +67,7 @@
     "kind": "shirt",
     "color": "#A3D3EB",
     "tag": "₹6,199",
-    "description": "Pale sky oxford with a button-down collar and a tiny Maestiq embroidery.",
+    "description": "Pale sky oxford with a button-down collar and small embroidered detailing.",
     "details": [
       "Oxford cotton",
       "Button-down collar",
@@ -125,11 +125,11 @@
   },
   {
     "id": "hoodie-heather",
-    "name": "Hoodie · Maestiq",
+    "name": "Hoodie · Heather",
     "kind": "hoodie",
     "color": "#A0A5AB",
     "tag": "₹7,299",
-    "description": "Heather fleece hoodie with the Maestiq wordmark across the chest.",
+    "description": "Heather fleece hoodie with a wordmark across the chest.",
     "details": [
       "400 gsm fleece",
       "Kangaroo pocket",
@@ -160,7 +160,7 @@
     "kind": "knit",
     "color": "#CCB2E0",
     "tag": "₹6,499",
-    "description": "Muted lilac fleece crewneck with a raised DHxWHY puff print.",
+    "description": "Muted lilac fleece crewneck with a raised puff print.",
     "details": [
       "400 gsm fleece",
       "Ribbed trims",
@@ -191,7 +191,7 @@
     "kind": "tee",
     "color": "#185B37",
     "tag": "₹5,199",
-    "description": "Forest piqué polo with a bone CCgather embroidery on the chest.",
+    "description": "Forest piqué polo with bone embroidery on the chest.",
     "details": [
       "Piqué knit",
       "Two-button placket",
@@ -222,7 +222,7 @@
     "kind": "knit",
     "color": "#B05139",
     "tag": "₹4,699",
-    "description": "Dusty brick henley with a three-button placket, worn in from day one.",
+    "description": "Dusty brick henley with a three-button placket.",
     "details": [
       "Slub cotton",
       "Three buttons",
@@ -280,11 +280,11 @@
   },
   {
     "id": "oversized-ochre",
-    "name": "Oversized tee · CCgather",
+    "name": "Oversized tee · Ochre",
     "kind": "tee",
     "color": "#DE9C31",
     "tag": "₹4,299",
-    "description": "Boxy ochre tee with a small chest mark and a large CCgather back print.",
+    "description": "Boxy ochre tee with a small chest mark and a large back print.",
     "details": [
       "Oversized",
       "Dropped shoulder",
@@ -315,11 +315,10 @@
     "kind": "tee",
     "color": "#d6c8b3",
     "tag": "₹899",
-    "description": "Cotton jersey construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/t-shirt-sand.jpg",
     "backImage": "/catalog-products/t-shirt-sand.jpg",
@@ -349,11 +348,10 @@
     "kind": "tee",
     "color": "#252827",
     "tag": "₹1,099",
-    "description": "Cotton jersey construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/graphic-tee-ink.jpg",
     "backImage": "/catalog-products/graphic-tee-ink.jpg",
@@ -383,11 +381,10 @@
     "kind": "tee",
     "color": "#59654d",
     "tag": "₹1,299",
-    "description": "Heavyweight cotton construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Heavyweight cotton · Regular fit",
     "details": [
       "Heavyweight cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/oversized-tee-moss.jpg",
     "backImage": "/catalog-products/oversized-tee-moss.jpg",
@@ -417,11 +414,10 @@
     "kind": "tee",
     "color": "#b9b5ad",
     "tag": "₹1,299",
-    "description": "Cotton piqué construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton piqué · Regular fit",
     "details": [
       "Cotton piqué",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/polo-tee-stone.jpg",
     "backImage": "/catalog-products/polo-tee-stone.jpg",
@@ -451,11 +447,10 @@
     "kind": "tee",
     "color": "#283b53",
     "tag": "₹1,199",
-    "description": "Cotton slub construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton slub · Regular fit",
     "details": [
       "Cotton slub",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/henley-tee-navy.jpg",
     "backImage": "/catalog-products/henley-tee-navy.jpg",
@@ -485,11 +480,10 @@
     "kind": "tee",
     "color": "#a85e43",
     "tag": "₹999",
-    "description": "Cotton jersey construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/ringer-tee-rust.jpg",
     "backImage": "/catalog-products/ringer-tee-rust.jpg",
@@ -519,11 +513,10 @@
     "kind": "tee",
     "color": "#ebe5d8",
     "tag": "₹1,099",
-    "description": "Cotton jersey construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/stripe-tee-ecru.jpg",
     "backImage": "/catalog-products/stripe-tee-ecru.jpg",
@@ -553,11 +546,10 @@
     "kind": "tee",
     "color": "#567491",
     "tag": "₹999",
-    "description": "Polyester blend construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester blend · Regular fit",
     "details": [
       "Polyester blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/performance-tee-blue.jpg",
     "backImage": "/catalog-products/performance-tee-blue.jpg",
@@ -587,11 +579,10 @@
     "kind": "tee",
     "color": "#4b4c4d",
     "tag": "₹799",
-    "description": "Combed cotton construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Combed cotton · Regular fit",
     "details": [
       "Combed cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/essential-crew-tee-charcoal.jpg",
     "backImage": "/catalog-products/essential-crew-tee-charcoal.jpg",
@@ -621,11 +612,10 @@
     "kind": "tee",
     "color": "#7a8063",
     "tag": "₹1,199",
-    "description": "Cotton jersey construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/long-sleeve-tee-olive.jpg",
     "backImage": "/catalog-products/long-sleeve-tee-olive.jpg",
@@ -655,11 +645,10 @@
     "kind": "tee",
     "color": "#f2f0eb",
     "tag": "₹1,099",
-    "description": "Cotton jersey construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/washed-tee-white.jpg",
     "backImage": "/catalog-products/washed-tee-white.jpg",
@@ -689,11 +678,10 @@
     "kind": "tee",
     "color": "#704348",
     "tag": "₹999",
-    "description": "Cotton jersey construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/pocket-tee-burgundy.jpg",
     "backImage": "/catalog-products/pocket-tee-burgundy.jpg",
@@ -723,11 +711,10 @@
     "kind": "shirt",
     "color": "#d6c8b3",
     "tag": "₹1,899",
-    "description": "100% cotton construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "100% cotton · Regular fit",
     "details": [
       "100% cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/cotton-oxford-shirt-sand.jpg",
     "backImage": "/catalog-products/cotton-oxford-shirt-sand.jpg",
@@ -757,11 +744,10 @@
     "kind": "shirt",
     "color": "#252827",
     "tag": "₹1,799",
-    "description": "Cotton poplin construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton poplin · Regular fit",
     "details": [
       "Cotton poplin",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/slim-fit-poplin-shirt-ink.jpg",
     "backImage": "/catalog-products/slim-fit-poplin-shirt-ink.jpg",
@@ -791,11 +777,10 @@
     "kind": "shirt",
     "color": "#59654d",
     "tag": "₹1,999",
-    "description": "Linen cotton construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Linen cotton · Regular fit",
     "details": [
       "Linen cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/linen-blend-shirt-moss.jpg",
     "backImage": "/catalog-products/linen-blend-shirt-moss.jpg",
@@ -825,11 +810,10 @@
     "kind": "shirt",
     "color": "#b9b5ad",
     "tag": "₹1,499",
-    "description": "Polyester blend construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester blend · Regular fit",
     "details": [
       "Polyester blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/polyester-easy-iron-shirt-stone.jpg",
     "backImage": "/catalog-products/polyester-easy-iron-shirt-stone.jpg",
@@ -859,11 +843,10 @@
     "kind": "shirt",
     "color": "#283b53",
     "tag": "₹1,899",
-    "description": "Cotton twill construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/cotton-twill-shirt-navy.jpg",
     "backImage": "/catalog-products/cotton-twill-shirt-navy.jpg",
@@ -893,11 +876,10 @@
     "kind": "shirt",
     "color": "#a85e43",
     "tag": "₹1,999",
-    "description": "Cotton flannel construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton flannel · Regular fit",
     "details": [
       "Cotton flannel",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/checks-flannel-shirt-rust.jpg",
     "backImage": "/catalog-products/checks-flannel-shirt-rust.jpg",
@@ -927,11 +909,10 @@
     "kind": "shirt",
     "color": "#ebe5d8",
     "tag": "₹1,699",
-    "description": "Cotton voile construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton voile · Regular fit",
     "details": [
       "Cotton voile",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/camp-collar-shirt-ecru.jpg",
     "backImage": "/catalog-products/camp-collar-shirt-ecru.jpg",
@@ -961,11 +942,10 @@
     "kind": "shirt",
     "color": "#567491",
     "tag": "₹1,899",
-    "description": "Cotton oxford construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton oxford · Regular fit",
     "details": [
       "Cotton oxford",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/oxford-button-down-blue.jpg",
     "backImage": "/catalog-products/oxford-button-down-blue.jpg",
@@ -995,11 +975,10 @@
     "kind": "shirt",
     "color": "#4b4c4d",
     "tag": "₹1,799",
-    "description": "Cotton stretch construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/stretch-slim-shirt-charcoal.jpg",
     "backImage": "/catalog-products/stretch-slim-shirt-charcoal.jpg",
@@ -1029,11 +1008,10 @@
     "kind": "shirt",
     "color": "#7a8063",
     "tag": "₹1,799",
-    "description": "Cotton poplin construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton poplin · Regular fit",
     "details": [
       "Cotton poplin",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/striped-cotton-shirt-olive.jpg",
     "backImage": "/catalog-products/striped-cotton-shirt-olive.jpg",
@@ -1063,11 +1041,10 @@
     "kind": "shirt",
     "color": "#f2f0eb",
     "tag": "₹2,199",
-    "description": "Cotton blend construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/textured-overshirt-white.jpg",
     "backImage": "/catalog-products/textured-overshirt-white.jpg",
@@ -1097,11 +1074,10 @@
     "kind": "shirt",
     "color": "#704348",
     "tag": "₹1,699",
-    "description": "Polyester stretch construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester stretch · Regular fit",
     "details": [
       "Polyester stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/performance-shirt-burgundy.jpg",
     "backImage": "/catalog-products/performance-shirt-burgundy.jpg",
@@ -1131,11 +1107,10 @@
     "kind": "hoodie",
     "color": "#d6c8b3",
     "tag": "₹3,299",
-    "description": "Cotton canvas construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton canvas · Regular fit",
     "details": [
       "Cotton canvas",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/utility-jacket-sand.jpg",
     "backImage": "/catalog-products/utility-jacket-sand.jpg",
@@ -1165,11 +1140,10 @@
     "kind": "hoodie",
     "color": "#252827",
     "tag": "₹3,499",
-    "description": "Polyester twill construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester twill · Regular fit",
     "details": [
       "Polyester twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/lightweight-bomber-ink.jpg",
     "backImage": "/catalog-products/lightweight-bomber-ink.jpg",
@@ -1199,11 +1173,10 @@
     "kind": "hoodie",
     "color": "#59654d",
     "tag": "₹3,799",
-    "description": "Cotton denim construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/denim-jacket-moss.jpg",
     "backImage": "/catalog-products/denim-jacket-moss.jpg",
@@ -1233,11 +1206,10 @@
     "kind": "hoodie",
     "color": "#b9b5ad",
     "tag": "₹2,999",
-    "description": "Recycled polyester construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Recycled polyester · Regular fit",
     "details": [
       "Recycled polyester",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/coach-jacket-stone.jpg",
     "backImage": "/catalog-products/coach-jacket-stone.jpg",
@@ -1267,11 +1239,10 @@
     "kind": "hoodie",
     "color": "#283b53",
     "tag": "₹3,299",
-    "description": "Cotton blend fleece construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend fleece · Regular fit",
     "details": [
       "Cotton blend fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/fleece-zip-jacket-navy.jpg",
     "backImage": "/catalog-products/fleece-zip-jacket-navy.jpg",
@@ -1301,11 +1272,10 @@
     "kind": "hoodie",
     "color": "#a85e43",
     "tag": "₹3,999",
-    "description": "Cotton corduroy construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton corduroy · Regular fit",
     "details": [
       "Cotton corduroy",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/corduroy-jacket-rust.jpg",
     "backImage": "/catalog-products/corduroy-jacket-rust.jpg",
@@ -1335,11 +1305,10 @@
     "kind": "hoodie",
     "color": "#ebe5d8",
     "tag": "₹3,699",
-    "description": "Polyester fill construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester fill · Regular fit",
     "details": [
       "Polyester fill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/quilted-liner-jacket-ecru.jpg",
     "backImage": "/catalog-products/quilted-liner-jacket-ecru.jpg",
@@ -1369,11 +1338,10 @@
     "kind": "hoodie",
     "color": "#567491",
     "tag": "₹2,799",
-    "description": "Polyester ripstop construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester ripstop · Regular fit",
     "details": [
       "Polyester ripstop",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/windbreaker-blue.jpg",
     "backImage": "/catalog-products/windbreaker-blue.jpg",
@@ -1403,11 +1371,10 @@
     "kind": "hoodie",
     "color": "#4b4c4d",
     "tag": "₹3,499",
-    "description": "Cotton canvas construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton canvas · Regular fit",
     "details": [
       "Cotton canvas",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/chore-jacket-charcoal.jpg",
     "backImage": "/catalog-products/chore-jacket-charcoal.jpg",
@@ -1437,11 +1404,10 @@
     "kind": "hoodie",
     "color": "#7a8063",
     "tag": "₹3,999",
-    "description": "Cotton blend construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/harrington-jacket-olive.jpg",
     "backImage": "/catalog-products/harrington-jacket-olive.jpg",
@@ -1471,11 +1437,10 @@
     "kind": "hoodie",
     "color": "#f2f0eb",
     "tag": "₹2,999",
-    "description": "Cotton twill construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/overshirt-jacket-white.jpg",
     "backImage": "/catalog-products/overshirt-jacket-white.jpg",
@@ -1505,11 +1470,10 @@
     "kind": "hoodie",
     "color": "#704348",
     "tag": "₹3,299",
-    "description": "Recycled polyester construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Recycled polyester · Regular fit",
     "details": [
       "Recycled polyester",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/puffer-vest-burgundy.jpg",
     "backImage": "/catalog-products/puffer-vest-burgundy.jpg",
@@ -1539,11 +1503,10 @@
     "kind": "hoodie",
     "color": "#d6c8b3",
     "tag": "₹1,799",
-    "description": "Cotton fleece construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/everyday-pullover-hoodie-sand.jpg",
     "backImage": "/catalog-products/everyday-pullover-hoodie-sand.jpg",
@@ -1573,11 +1536,10 @@
     "kind": "hoodie",
     "color": "#252827",
     "tag": "₹1,999",
-    "description": "Cotton fleece construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/zip-front-hoodie-ink.jpg",
     "backImage": "/catalog-products/zip-front-hoodie-ink.jpg",
@@ -1607,11 +1569,10 @@
     "kind": "hoodie",
     "color": "#59654d",
     "tag": "₹2,199",
-    "description": "Heavyweight fleece construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Heavyweight fleece · Regular fit",
     "details": [
       "Heavyweight fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/oversized-hoodie-moss.jpg",
     "backImage": "/catalog-products/oversized-hoodie-moss.jpg",
@@ -1641,11 +1602,10 @@
     "kind": "hoodie",
     "color": "#b9b5ad",
     "tag": "₹1,899",
-    "description": "Cotton terry construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton terry · Regular fit",
     "details": [
       "Cotton terry",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/french-terry-hoodie-stone.jpg",
     "backImage": "/catalog-products/french-terry-hoodie-stone.jpg",
@@ -1675,11 +1635,10 @@
     "kind": "hoodie",
     "color": "#283b53",
     "tag": "₹1,799",
-    "description": "Cotton blend construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/minimal-logo-hoodie-navy.jpg",
     "backImage": "/catalog-products/minimal-logo-hoodie-navy.jpg",
@@ -1709,11 +1668,10 @@
     "kind": "hoodie",
     "color": "#a85e43",
     "tag": "₹1,999",
-    "description": "Cotton fleece construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/color-block-hoodie-rust.jpg",
     "backImage": "/catalog-products/color-block-hoodie-rust.jpg",
@@ -1743,11 +1701,10 @@
     "kind": "hoodie",
     "color": "#ebe5d8",
     "tag": "₹1,699",
-    "description": "Polyester blend construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester blend · Regular fit",
     "details": [
       "Polyester blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/performance-hoodie-ecru.jpg",
     "backImage": "/catalog-products/performance-hoodie-ecru.jpg",
@@ -1777,11 +1734,10 @@
     "kind": "hoodie",
     "color": "#567491",
     "tag": "₹2,099",
-    "description": "Cotton fleece construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/washed-fleece-hoodie-blue.jpg",
     "backImage": "/catalog-products/washed-fleece-hoodie-blue.jpg",
@@ -1811,11 +1767,10 @@
     "kind": "hoodie",
     "color": "#4b4c4d",
     "tag": "₹1,799",
-    "description": "Cotton fleece construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/essential-hooded-sweatshirt-charcoal.jpg",
     "backImage": "/catalog-products/essential-hooded-sweatshirt-charcoal.jpg",
@@ -1845,11 +1800,10 @@
     "kind": "hoodie",
     "color": "#7a8063",
     "tag": "₹2,199",
-    "description": "Cotton blend construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/half-zip-hoodie-olive.jpg",
     "backImage": "/catalog-products/half-zip-hoodie-olive.jpg",
@@ -1879,11 +1833,10 @@
     "kind": "hoodie",
     "color": "#f2f0eb",
     "tag": "₹1,499",
-    "description": "Cotton jersey construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton jersey · Regular fit",
     "details": [
       "Cotton jersey",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/lightweight-hoodie-white.jpg",
     "backImage": "/catalog-products/lightweight-hoodie-white.jpg",
@@ -1913,11 +1866,10 @@
     "kind": "hoodie",
     "color": "#704348",
     "tag": "₹2,099",
-    "description": "Cotton fleece construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/graphic-back-hoodie-burgundy.jpg",
     "backImage": "/catalog-products/graphic-back-hoodie-burgundy.jpg",
@@ -1947,11 +1899,10 @@
     "kind": "tee",
     "color": "#d6c8b3",
     "tag": "₹399",
-    "description": "Cotton rib construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton rib · Regular fit",
     "details": [
       "Cotton rib",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/cotton-banyan-vest-sand.jpg",
     "backImage": "/catalog-products/cotton-banyan-vest-sand.jpg",
@@ -1981,11 +1932,10 @@
     "kind": "tee",
     "color": "#252827",
     "tag": "₹349",
-    "description": "Cotton stretch construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/everyday-trunk-ink.jpg",
     "backImage": "/catalog-products/everyday-trunk-ink.jpg",
@@ -2015,11 +1965,10 @@
     "kind": "tee",
     "color": "#59654d",
     "tag": "₹399",
-    "description": "Cotton stretch construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/classic-boxer-brief-moss.jpg",
     "backImage": "/catalog-products/classic-boxer-brief-moss.jpg",
@@ -2049,11 +1998,10 @@
     "kind": "tee",
     "color": "#b9b5ad",
     "tag": "₹449",
-    "description": "Modal blend construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Modal blend · Regular fit",
     "details": [
       "Modal blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/performance-trunk-stone.jpg",
     "backImage": "/catalog-products/performance-trunk-stone.jpg",
@@ -2083,11 +2031,10 @@
     "kind": "tee",
     "color": "#283b53",
     "tag": "₹449",
-    "description": "Cotton rib construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton rib · Regular fit",
     "details": [
       "Cotton rib",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/ribbed-banyan-navy.jpg",
     "backImage": "/catalog-products/ribbed-banyan-navy.jpg",
@@ -2117,11 +2064,10 @@
     "kind": "tee",
     "color": "#a85e43",
     "tag": "₹449",
-    "description": "Microfiber construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Microfiber · Regular fit",
     "details": [
       "Microfiber",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/seamless-trunk-rust.jpg",
     "backImage": "/catalog-products/seamless-trunk-rust.jpg",
@@ -2151,11 +2097,10 @@
     "kind": "tee",
     "color": "#ebe5d8",
     "tag": "₹499",
-    "description": "Cotton poplin construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton poplin · Regular fit",
     "details": [
       "Cotton poplin",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/printed-boxer-ecru.jpg",
     "backImage": "/catalog-products/printed-boxer-ecru.jpg",
@@ -2185,11 +2130,10 @@
     "kind": "tee",
     "color": "#567491",
     "tag": "₹399",
-    "description": "Cotton mesh construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton mesh · Regular fit",
     "details": [
       "Cotton mesh",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/air-knit-vest-blue.jpg",
     "backImage": "/catalog-products/air-knit-vest-blue.jpg",
@@ -2219,11 +2163,10 @@
     "kind": "tee",
     "color": "#4b4c4d",
     "tag": "₹449",
-    "description": "Cotton stretch construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/long-leg-trunk-charcoal.jpg",
     "backImage": "/catalog-products/long-leg-trunk-charcoal.jpg",
@@ -2253,11 +2196,10 @@
     "kind": "tee",
     "color": "#7a8063",
     "tag": "₹699",
-    "description": "Cotton rib construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton rib · Regular fit",
     "details": [
       "Cotton rib",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/essentials-vest-2-pack-olive.jpg",
     "backImage": "/catalog-products/essentials-vest-2-pack-olive.jpg",
@@ -2287,11 +2229,10 @@
     "kind": "tee",
     "color": "#f2f0eb",
     "tag": "₹649",
-    "description": "Cotton stretch construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/trunk-2-pack-white.jpg",
     "backImage": "/catalog-products/trunk-2-pack-white.jpg",
@@ -2321,11 +2262,10 @@
     "kind": "tee",
     "color": "#704348",
     "tag": "₹449",
-    "description": "Modal cotton construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Modal cotton · Regular fit",
     "details": [
       "Modal cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/comfort-boxer-brief-burgundy.jpg",
     "backImage": "/catalog-products/comfort-boxer-brief-burgundy.jpg",
@@ -2355,11 +2295,10 @@
     "kind": "trouser",
     "color": "#d6c8b3",
     "tag": "₹1,299",
-    "description": "Cotton blend construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/tapered-track-pant-sand.jpg",
     "backImage": "/catalog-products/tapered-track-pant-sand.jpg",
@@ -2389,11 +2328,10 @@
     "kind": "trouser",
     "color": "#252827",
     "tag": "₹1,499",
-    "description": "Cotton fleece construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/relaxed-jogger-ink.jpg",
     "backImage": "/catalog-products/relaxed-jogger-ink.jpg",
@@ -2423,11 +2361,10 @@
     "kind": "trouser",
     "color": "#59654d",
     "tag": "₹1,399",
-    "description": "Polyester stretch construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester stretch · Regular fit",
     "details": [
       "Polyester stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/performance-track-pant-moss.jpg",
     "backImage": "/catalog-products/performance-track-pant-moss.jpg",
@@ -2457,11 +2394,10 @@
     "kind": "trouser",
     "color": "#b9b5ad",
     "tag": "₹1,499",
-    "description": "Cotton terry construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton terry · Regular fit",
     "details": [
       "Cotton terry",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/straight-leg-jogger-stone.jpg",
     "backImage": "/catalog-products/straight-leg-jogger-stone.jpg",
@@ -2491,11 +2427,10 @@
     "kind": "trouser",
     "color": "#283b53",
     "tag": "₹1,499",
-    "description": "Polyester blend construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester blend · Regular fit",
     "details": [
       "Polyester blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/zip-cuff-track-pant-navy.jpg",
     "backImage": "/catalog-products/zip-cuff-track-pant-navy.jpg",
@@ -2525,11 +2460,10 @@
     "kind": "trouser",
     "color": "#a85e43",
     "tag": "₹1,599",
-    "description": "Cotton terry construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton terry · Regular fit",
     "details": [
       "Cotton terry",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/french-terry-jogger-rust.jpg",
     "backImage": "/catalog-products/french-terry-jogger-rust.jpg",
@@ -2559,11 +2493,10 @@
     "kind": "trouser",
     "color": "#ebe5d8",
     "tag": "₹1,199",
-    "description": "Polyester construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester · Regular fit",
     "details": [
       "Polyester",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/lightweight-training-pant-ecru.jpg",
     "backImage": "/catalog-products/lightweight-training-pant-ecru.jpg",
@@ -2593,11 +2526,10 @@
     "kind": "trouser",
     "color": "#567491",
     "tag": "₹1,699",
-    "description": "Cotton blend construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/cargo-jogger-blue.jpg",
     "backImage": "/catalog-products/cargo-jogger-blue.jpg",
@@ -2627,11 +2559,10 @@
     "kind": "trouser",
     "color": "#4b4c4d",
     "tag": "₹1,399",
-    "description": "Polyester stretch construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester stretch · Regular fit",
     "details": [
       "Polyester stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/slim-track-pant-charcoal.jpg",
     "backImage": "/catalog-products/slim-track-pant-charcoal.jpg",
@@ -2661,11 +2592,10 @@
     "kind": "trouser",
     "color": "#7a8063",
     "tag": "₹1,399",
-    "description": "Cotton fleece construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton fleece · Regular fit",
     "details": [
       "Cotton fleece",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/everyday-sweatpant-olive.jpg",
     "backImage": "/catalog-products/everyday-sweatpant-olive.jpg",
@@ -2695,11 +2625,10 @@
     "kind": "trouser",
     "color": "#f2f0eb",
     "tag": "₹1,499",
-    "description": "Polyester construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester · Regular fit",
     "details": [
       "Polyester",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/panel-track-pant-white.jpg",
     "backImage": "/catalog-products/panel-track-pant-white.jpg",
@@ -2729,11 +2658,10 @@
     "kind": "trouser",
     "color": "#704348",
     "tag": "₹1,299",
-    "description": "Cotton modal construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton modal · Regular fit",
     "details": [
       "Cotton modal",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/tapered-lounge-pant-burgundy.jpg",
     "backImage": "/catalog-products/tapered-lounge-pant-burgundy.jpg",
@@ -2763,11 +2691,10 @@
     "kind": "trouser",
     "color": "#d6c8b3",
     "tag": "₹2,299",
-    "description": "Cotton denim construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/relaxed-straight-jeans-sand.jpg",
     "backImage": "/catalog-products/relaxed-straight-jeans-sand.jpg",
@@ -2797,11 +2724,10 @@
     "kind": "trouser",
     "color": "#252827",
     "tag": "₹2,499",
-    "description": "Cotton denim construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/baggy-fit-jeans-ink.jpg",
     "backImage": "/catalog-products/baggy-fit-jeans-ink.jpg",
@@ -2831,11 +2757,10 @@
     "kind": "trouser",
     "color": "#59654d",
     "tag": "₹2,299",
-    "description": "Stretch denim construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Stretch denim · Regular fit",
     "details": [
       "Stretch denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/slim-tapered-jeans-moss.jpg",
     "backImage": "/catalog-products/slim-tapered-jeans-moss.jpg",
@@ -2865,11 +2790,10 @@
     "kind": "trouser",
     "color": "#b9b5ad",
     "tag": "₹2,199",
-    "description": "Cotton denim construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/straight-indigo-jeans-stone.jpg",
     "backImage": "/catalog-products/straight-indigo-jeans-stone.jpg",
@@ -2899,11 +2823,10 @@
     "kind": "trouser",
     "color": "#283b53",
     "tag": "₹2,399",
-    "description": "Cotton denim construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/washed-black-jeans-navy.jpg",
     "backImage": "/catalog-products/washed-black-jeans-navy.jpg",
@@ -2933,11 +2856,10 @@
     "kind": "trouser",
     "color": "#a85e43",
     "tag": "₹2,499",
-    "description": "Cotton denim construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/light-wash-baggy-jeans-rust.jpg",
     "backImage": "/catalog-products/light-wash-baggy-jeans-rust.jpg",
@@ -2967,11 +2889,10 @@
     "kind": "trouser",
     "color": "#ebe5d8",
     "tag": "₹2,299",
-    "description": "Stretch denim construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Stretch denim · Regular fit",
     "details": [
       "Stretch denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/tapered-fit-jeans-ecru.jpg",
     "backImage": "/catalog-products/tapered-fit-jeans-ecru.jpg",
@@ -3001,11 +2922,10 @@
     "kind": "trouser",
     "color": "#567491",
     "tag": "₹2,599",
-    "description": "Cotton denim construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/vintage-wash-jeans-blue.jpg",
     "backImage": "/catalog-products/vintage-wash-jeans-blue.jpg",
@@ -3035,11 +2955,10 @@
     "kind": "trouser",
     "color": "#4b4c4d",
     "tag": "₹2,399",
-    "description": "Cotton denim construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/relaxed-black-jeans-charcoal.jpg",
     "backImage": "/catalog-products/relaxed-black-jeans-charcoal.jpg",
@@ -3069,11 +2988,10 @@
     "kind": "trouser",
     "color": "#7a8063",
     "tag": "₹2,499",
-    "description": "Cotton denim construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/raw-hem-jeans-olive.jpg",
     "backImage": "/catalog-products/raw-hem-jeans-olive.jpg",
@@ -3103,11 +3021,10 @@
     "kind": "trouser",
     "color": "#f2f0eb",
     "tag": "₹2,199",
-    "description": "Stretch denim construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Stretch denim · Regular fit",
     "details": [
       "Stretch denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/comfort-stretch-jeans-white.jpg",
     "backImage": "/catalog-products/comfort-stretch-jeans-white.jpg",
@@ -3137,11 +3054,10 @@
     "kind": "trouser",
     "color": "#704348",
     "tag": "₹2,299",
-    "description": "Cotton denim construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton denim · Regular fit",
     "details": [
       "Cotton denim",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/classic-five-pocket-jeans-burgundy.jpg",
     "backImage": "/catalog-products/classic-five-pocket-jeans-burgundy.jpg",
@@ -3171,11 +3087,10 @@
     "kind": "trouser",
     "color": "#d6c8b3",
     "tag": "₹1,999",
-    "description": "Cotton twill construction in a versatile sand shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/tailored-straight-trouser-sand.jpg",
     "backImage": "/catalog-products/tailored-straight-trouser-sand.jpg",
@@ -3205,11 +3120,10 @@
     "kind": "trouser",
     "color": "#252827",
     "tag": "₹2,199",
-    "description": "Cotton blend construction in a versatile ink shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/pleated-relaxed-trouser-ink.jpg",
     "backImage": "/catalog-products/pleated-relaxed-trouser-ink.jpg",
@@ -3239,11 +3153,10 @@
     "kind": "trouser",
     "color": "#59654d",
     "tag": "₹1,899",
-    "description": "Cotton stretch construction in a versatile moss shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/slim-chino-moss.jpg",
     "backImage": "/catalog-products/slim-chino-moss.jpg",
@@ -3273,11 +3186,10 @@
     "kind": "trouser",
     "color": "#b9b5ad",
     "tag": "₹1,999",
-    "description": "Polyester stretch construction in a versatile stone shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Polyester stretch · Regular fit",
     "details": [
       "Polyester stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/tapered-travel-trouser-stone.jpg",
     "backImage": "/catalog-products/tapered-travel-trouser-stone.jpg",
@@ -3307,11 +3219,10 @@
     "kind": "trouser",
     "color": "#283b53",
     "tag": "₹2,199",
-    "description": "Linen cotton construction in a versatile navy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Linen cotton · Regular fit",
     "details": [
       "Linen cotton",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/linen-blend-trouser-navy.jpg",
     "backImage": "/catalog-products/linen-blend-trouser-navy.jpg",
@@ -3341,11 +3252,10 @@
     "kind": "trouser",
     "color": "#a85e43",
     "tag": "₹1,799",
-    "description": "Cotton modal construction in a versatile rust shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton modal · Regular fit",
     "details": [
       "Cotton modal",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/drawstring-trouser-rust.jpg",
     "backImage": "/catalog-products/drawstring-trouser-rust.jpg",
@@ -3375,11 +3285,10 @@
     "kind": "trouser",
     "color": "#ebe5d8",
     "tag": "₹1,899",
-    "description": "Poly-viscose construction in a versatile ecru shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Poly-viscose · Regular fit",
     "details": [
       "Poly-viscose",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/classic-black-trouser-ecru.jpg",
     "backImage": "/catalog-products/classic-black-trouser-ecru.jpg",
@@ -3409,11 +3318,10 @@
     "kind": "trouser",
     "color": "#567491",
     "tag": "₹2,199",
-    "description": "Cotton twill construction in a versatile blue shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/relaxed-cargo-trouser-blue.jpg",
     "backImage": "/catalog-products/relaxed-cargo-trouser-blue.jpg",
@@ -3443,11 +3351,10 @@
     "kind": "trouser",
     "color": "#4b4c4d",
     "tag": "₹1,999",
-    "description": "Cotton stretch construction in a versatile charcoal shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton stretch · Regular fit",
     "details": [
       "Cotton stretch",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/smart-ankle-trouser-charcoal.jpg",
     "backImage": "/catalog-products/smart-ankle-trouser-charcoal.jpg",
@@ -3477,11 +3384,10 @@
     "kind": "trouser",
     "color": "#7a8063",
     "tag": "₹1,999",
-    "description": "Cotton blend construction in a versatile olive shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton blend · Regular fit",
     "details": [
       "Cotton blend",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/textured-easy-trouser-olive.jpg",
     "backImage": "/catalog-products/textured-easy-trouser-olive.jpg",
@@ -3511,11 +3417,10 @@
     "kind": "trouser",
     "color": "#f2f0eb",
     "tag": "₹2,199",
-    "description": "Cotton twill construction in a versatile white shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/wide-leg-trouser-white.jpg",
     "backImage": "/catalog-products/wide-leg-trouser-white.jpg",
@@ -3545,11 +3450,10 @@
     "kind": "trouser",
     "color": "#704348",
     "tag": "₹1,799",
-    "description": "Cotton twill construction in a versatile burgundy shade. Designed for everyday comfort with a considered modern fit.",
+    "description": "Cotton twill · Regular fit",
     "details": [
       "Cotton twill",
-      "Everyday fit",
-      "Easy-care finish"
+      "Regular fit"
     ],
     "image": "/catalog-products/everyday-chino-burgundy.jpg",
     "backImage": "/catalog-products/everyday-chino-burgundy.jpg",

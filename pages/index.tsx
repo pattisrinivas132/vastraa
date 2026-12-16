@@ -5,13 +5,13 @@ import Head from "next/head";
 import { Campaign } from "@/components/Edit";
 import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
-import { BrandStory, CommunityEdit, Departments, EverydayEdits, NewArrivals, SaleEdits, ServiceNote } from "@/components/HomeSections";
+import { Departments, EverydayEdits, NewArrivals, SaleEdits } from "@/components/HomeSections";
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
     const jump = () => {
       const h = location.hash.slice(1);
-      if (h === "contact") void router.replace("/contact/");
+      if (h === "contact") void router.replace("/policies/");
       else if (labels.some((l) => l.slug === h))
         void router.replace("/labels/" + h + "/");
     };
@@ -46,8 +46,8 @@ export default function Home() {
         />
       </Head>
       <Seo
-        title="Everyday, Considered"
-        description="Explore the Vastraa collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
+        title="Everyday clothing"
+        description="Explore the Vastraa collection of clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
       <Rail />
@@ -55,9 +55,6 @@ export default function Home() {
       <SaleEdits />
       <EverydayEdits />
       <Departments />
-      <CommunityEdit />
-      <BrandStory />
-      <ServiceNote />
     </>
   );
 }

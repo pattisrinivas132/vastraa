@@ -8,11 +8,10 @@ const paths = [
   "/",
   "/rail/",
   "/shop/",
-  "/contact/",
+  "/policies/",
   "/lookbook/",
   "/lookbook/soft-structure/",
   "/lookbook/after-hours/",
-  ...["nicobar", "okhai", "suta"].map((slug) => "/labels/" + slug + "/"),
   ...products.map((p) => "/pieces/" + p.id + "/"),
 ];
 writeFileSync(

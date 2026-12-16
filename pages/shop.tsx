@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { labels } from "@/lib/labels";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
 import { products, arrivals, discountPercent, type Product } from "@/lib/catalog";
@@ -85,11 +84,7 @@ export default function Shop() {
         path="/shop/"
       />
       <div className="page-heading">
-        <p className="kicker">
-          <span />The Vastraa edit
-        </p>
         <h1>{category !== "All pieces" ? category : deal ? (maxDeal < 100 ? deal + "–" + maxDeal + "% off" : deal + "% off or more") : sort === "recent" ? "New drop" : <>Shop <em>all</em></>}</h1>
-        <p>Easy layers, everyday favourites, and a little room to move. {items.length} pieces in this edit.</p>
       </div>
       <div className="filterbar">
         <div className="tabs" aria-label="Product category">
@@ -114,9 +109,9 @@ export default function Shop() {
               value={sort}
               onChange={(event) => setSort(event.target.value)}
             >
-              <option value="featured">Featured</option>
+              <option value="featured">Default</option>
               <option value="recent">New arrivals</option>
-              <option value="popular">Best sellers</option>
+              <option value="popular">Featured</option>
               <option value="deals">Biggest savings</option>
               <option value="low">Price, low to high</option>
               <option value="high">Price, high to low</option>
@@ -135,20 +130,6 @@ export default function Shop() {
           </button>
         </div>
       )}
-      <div className="label-edits">
-        <h2>Label edits</h2>
-        <nav aria-label="Label edits">
-          {labels.map((label) => (
-            <Link
-              key={label.slug}
-              className="textlink"
-              href={"/labels/" + label.slug + "/"}
-            >
-              {label.name}
-            </Link>
-          ))}
-        </nav>
-      </div>
       <FilterPanel
         open={filterOpen}
         onClose={() => setFilterOpen(false)}

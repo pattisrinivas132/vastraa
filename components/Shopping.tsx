@@ -5,7 +5,6 @@ import {
   useState,
   useRef,
   ReactNode,
-  FormEvent,
 } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -237,29 +236,9 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
   return (
     <>
       <details ref={shopMenu} className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link onClick={closeMenu} prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link onClick={closeMenu} key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
-      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Best sellers</Link><Link onClick={closeMenu} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/rail/">The interactive rail</Link></div></details>}
+      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Featured</Link><Link onClick={closeMenu} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/rail/">The interactive rail</Link></div></details>}
       {!mobile && <><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=recent">New drop</Link><Link onClick={closeMenu} prefetch={false} href="/shop/?deal=25">Price drop</Link><Link onClick={closeMenu} prefetch={false} href="/lookbook/">Campaign</Link></>}
     </>
-  );
-}
-export function Footer() {
-  const [subscribed,setSubscribed]=useState(false);
-  const subscribe=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();const field=event.currentTarget.elements.namedItem("email") as HTMLInputElement;try{const list=JSON.parse(localStorage.getItem("vastra.newsletter.preview")||"[]");if(!list.includes(field.value))localStorage.setItem("vastra.newsletter.preview",JSON.stringify([...list,field.value]));}catch{}setSubscribed(true);field.value="";};
-  return (
-    <footer className="footer">
-      <div className="foot-main">
-        <div className="foot-brand">
-          <Wordmark />
-          <p>Clothes for the days that make up a life.</p>
-          <small>Thoughtfully chosen menswear, designed to find its way into your regular rotation.</small>
-        </div>
-        <div className="foot-links"><nav aria-label="Shop departments"><b>Shop</b>{catalogCategories.map((category)=><Link key={category} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</nav><nav aria-label="Vastra information"><b>Vastraa</b><Link href="/lookbook/">Our lookbook</Link><Link href="/rail/">The clothing rail</Link><Link href="/contact/">Contact the studio</Link><Link href="/saved/">Saved pieces</Link><Link href="/admin/">Studio admin</Link></nav><div className="foot-news"><b>A note from the wardrobe</b><p>New arrivals, considered edits and a little inspiration. Infrequent, always intentional.</p><form onSubmit={subscribe}><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Your email address"/><button type="submit">Join the list</button></form><span className="newsletter-state" aria-live="polite">{subscribed?"Signed up for this preview. No email was sent.":""}</span></div></div>
-      </div>
-      <div className="foot-base">
-        <span>© Vastraa &nbsp; · &nbsp; India</span>
-        <span>Preview store · No payment is collected &nbsp; / &nbsp; INR ₹</span>
-      </div>
-    </footer>
   );
 }
 export function Favorite({ id }: { id: string }) {
@@ -430,7 +409,7 @@ function Panels() {
                   <span>Bag total</span>
                   <b>{money(discounted)}</b>
                 </div>
-                <p>Delivery is calculated at checkout.</p>
+                <p>Checkout estimates delivery costs. No payment or shipping.</p>
                 <Link
                   href="/checkout/"
                   onClick={() => open(null)}

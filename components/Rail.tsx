@@ -46,16 +46,11 @@ export function Rail({ standalone = false }: { standalone?: boolean }) {
   return (
     <section id="rail" className="rail-room" ref={ref}>
       <div className="rail-title">
-        <p className="kicker">
-          <span />
-          Interactive wardrobe
-        </p>
         <Heading>
           The clothing <em>rail.</em>
         </Heading>
         <p>
-          Brush past a hanger or tap a piece. Lift it from the rail to turn it
-          around.
+          Select a piece to see both sides and shop your size.
         </p>
       </div>
       <div className="rail-mount">
@@ -65,7 +60,7 @@ export function Rail({ standalone = false }: { standalone?: boolean }) {
             hanger="none"
             heading=""
             eyebrow=""
-            caption="Choose a piece to see it up close."
+            caption=""
             autoplay={playing}
             onTourStop={stop}
             interval={3000}

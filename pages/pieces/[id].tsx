@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { useRouter } from "next/router";
 import Link from "next/link";
 import {
   products,
@@ -22,7 +21,6 @@ export function getStaticProps({ params }: { params: { id: string } }) {
   return { props: { id: params.id } };
 }
 export default function Piece({ id }: { id: string }) {
-  const router = useRouter();
   const p = getProduct(id)!;
   const { add } = useShop(),
     [face, setFace] = useState(0),
@@ -30,7 +28,7 @@ export default function Piece({ id }: { id: string }) {
     [missing, setMissing] = useState(false),
     [quantity, setQuantity] = useState(1),
     [copied, setCopied] = useState(false),
-    [reviewMessage, setReviewMessage] = useState("");
+    [shareUrl, setShareUrl] = useState("");
   const zoom = useRef<HTMLDialogElement>(null),
     guide = useRef<HTMLDialogElement>(null),
     firstSize = useRef<HTMLButtonElement>(null);
@@ -70,11 +68,7 @@ export default function Piece({ id }: { id: string }) {
     }
     add(id, size, quantity);
   };
-  const previewCheckout = () => {
-    if (!size) { setMissing(true); firstSize.current?.focus(); return; }
-    add(id, size, quantity);
-    void router.push("/checkout/");
-  };
+  const hasChestGuide = ["T-shirts", "Shirts", "Jackets", "Layers", "Hoodies"].includes(p.category);
   return (
     <div className="wrap pdp">
       <Seo
@@ -128,7 +122,6 @@ export default function Piece({ id }: { id: string }) {
             <Favorite id={id} />
           </div>
           <div className="pdp-price-line">{p.compareAtPrice && p.compareAtPrice>p.price&&<del>₹{p.compareAtPrice.toLocaleString("en-IN")}</del>}<p className="pdp-price">{p.tag}</p>{p.compareAtPrice&&p.compareAtPrice>p.price&&<span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}</div>
-          <p className="pdp-tax-note">Tax included. Shipping calculated at preview checkout.</p>
           <p className="pdp-desc">{p.description}</p>
           <p className="swatch">
             <i style={{ background: p.color }} />
@@ -152,13 +145,11 @@ export default function Piece({ id }: { id: string }) {
               ))}
             </div>
           </fieldset>
-          <button
-            className="textlink size-guide"
-            onClick={() => guide.current?.showModal()}
-          >
-            Size guide
-          </button>
-          <div className="fit-guide"><div><span>Fit guide</span><b>{p.fit || "Regular fit"}</b></div><div className="fit-meter" aria-label="Fit runs true to size"><i/><i className="active"/><i/><i/><i/></div><div className="fit-scale"><span>Snug</span><span>True to size</span><span>Relaxed</span></div></div>
+          {hasChestGuide && (
+            <button className="textlink size-guide" onClick={() => guide.current?.showModal()}>
+              Size guide
+            </button>
+          )}
           {missing && (
             <p className="form-error" role="alert">
               Choose a size to add this piece.
@@ -186,30 +177,34 @@ export default function Piece({ id }: { id: string }) {
               </button>
             </div>
           </div>
-          <div className="pdp-actions"><button className="btn dark buy" onClick={submit}>Add to bag <Icon name="bag" size={18} /></button><button className="btn preview-buy" onClick={previewCheckout}>Preview checkout&nbsp; →</button></div>
-          <div className="product-guarantees"><span><i>✳</i>Quality checked</span><span><i>↺</i>Easy exchanges</span><span><i>⌁</i>Pan India delivery</span></div>
-          <details className="accordion" open>
-            <summary>
-              Product details <Icon name="plus" size={17} />
-            </summary>
-            <p className="product-description">{p.description}</p><ul>
-              {p.details.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </details>
-          <details className="accordion">
-            <summary>
-              Shipping &amp; returns <Icon name="plus" size={17} />
-            </summary>
-            <p>
-              Delivery options and charges appear in preview checkout. This storefront is a demonstration: sample orders are not paid or dispatched. Real-store delivery and return policies can be configured in the product studio.
-            </p>
-          </details>
-          <div className="pdp-share"><span>Share this piece</span><button className="textlink" onClick={async()=>{try{await navigator.clipboard.writeText(window.location.href);setCopied(true);setTimeout(()=>setCopied(false),1800);}catch{setCopied(false);}}}>{copied?"Link copied":"Copy link"}</button></div>
+          <div className="pdp-actions">
+            <button className="btn dark buy" onClick={submit}>
+              Add to bag <Icon name="bag" size={18} />
+            </button>
+          </div>
+          {p.featured && (
+            <details className="accordion">
+              <summary>Product details <Icon name="plus" size={17} /></summary>
+              <ul>{p.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+            </details>
+          )}
+          <Link href="/policies/#shipping" className="textlink">Shipping &amp; returns</Link>
+          <div className="pdp-share">
+            <span>Share this piece</span>
+            <button className="textlink" onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(window.location.href);
+                setShareUrl("");
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              } catch {
+                setShareUrl(window.location.href);
+              }
+            }}>{copied ? "Link copied" : "Copy link"}</button>
+          </div>
+          {shareUrl && <input aria-label="Product link" readOnly value={shareUrl} onFocus={event => event.target.select()} />}
         </div>
       </div>
-      <section className="review-preview" aria-labelledby="review-title"><div><p className="kicker"><span/>YOUR THOUGHTS</p><h2 id="review-title">Customer reviews</h2><p>Be the first to share how this piece fits.</p></div><details className="review-form"><summary className="textlink">Write a review&nbsp; ›</summary><form onSubmit={(event)=>{event.preventDefault();const fd=new FormData(event.currentTarget);try{const key="vastra.preview.reviews."+id;const rows=JSON.parse(localStorage.getItem(key)||"[]");rows.push({rating:fd.get("rating"),title:fd.get("title"),review:fd.get("review"),createdAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(rows));setReviewMessage("Thank you. Your review is saved in this preview.");event.currentTarget.reset();}catch{setReviewMessage("Your review could not be saved in this browser.");}}}><label>Rating<select name="rating" defaultValue="5"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label><label>Review title<input name="title" required maxLength={80}/></label><label>Your review<textarea name="review" required minLength={8} maxLength={1000}/></label><button className="btn dark" type="submit">Submit review</button><p aria-live="polite">{reviewMessage}</p></form></details></section>
       <section className="section">
         <div className="section-head">
           <h2>You may also <em>like</em></h2>
@@ -225,7 +220,7 @@ export default function Piece({ id }: { id: string }) {
         <p className="kicker">Fit notes</p>
         <h2 id="guide-title">Size guide</h2>
         <p>
-          Body chest measurements in centimetres for this preview collection.
+          Measure around the fullest part of your chest.
           For a roomier fit, choose the larger size.
         </p>
         <table>
@@ -236,7 +231,7 @@ export default function Piece({ id }: { id: string }) {
             </tr>
           </thead>
           <tbody>
-            {["81–86", "87–92", "93–98", "99–104", "105–110"].map((v, i) => (
+            {["81–86", "87–92", "93–98", "99–104", "105–110"].map((v, i) => p.sizes.includes(sizes[i]) && (
               <tr key={v}>
                 <td>{sizes[i]}</td>
                 <td>{v}</td>
@@ -244,6 +239,7 @@ export default function Piece({ id }: { id: string }) {
             ))}
           </tbody>
         </table>
+        {p.sizes.includes("XXL") && <p>XXL measurements are unavailable.</p>}
       </dialog>
       <dialog
         ref={zoom}

@@ -5,23 +5,10 @@ import { Seo } from "@/components/Seo";
 import { bundleOffer } from "@/lib/bundles";
 import { useShop } from "@/components/Shopping";
 import { getProduct, totalOf, deliveryFee, money, nameOf } from "@/lib/catalog";
-const sample = {
-  name: "Aanya Shah",
-  address: "24 Sample Lane",
-  city: "Pune",
-  pin: "411001",
-};
-const fields = [
-  ["name", "Full name", "name"],
-  ["address", "Street address", "street-address"],
-  ["city", "City", "address-level2"],
-  ["pin", "PIN code", "postal-code"],
-] as const;
 export default function Checkout() {
-  const { lines, ready, clear, open } = useShop(),
+  const { lines, ready, open } = useShop(),
     router = useRouter(),
     [delivery, setDelivery] = useState("standard"),
-    [form, setForm] = useState({ name: "", address: "", city: "", pin: "" }),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     submitting = useRef(false),
@@ -62,7 +49,6 @@ export default function Checkout() {
       if (!res.ok)
         throw new Error(data.error || "Please try your order again.");
       await router.push({ pathname: "/receipt/", query: { id: data.id } });
-      clear();
       try {
         sessionStorage.removeItem("vastra.pending");
       } catch {}
@@ -81,17 +67,13 @@ export default function Checkout() {
     <div className="wrap checkout-page">
       <Seo
         title="Checkout"
-        description="Review your bag and place a preview order."
+        description="Review your bag and estimated delivery costs."
         path="/checkout/"
         privatePage
       />
       <div className="page-heading">
-        <p className="kicker">
-          <span />
-          Guest checkout
-        </p>
         <h1>
-          Check<em>out.</em>
+          Checkout
         </h1>
       </div>
       {!ready || !lines.length ? (
@@ -105,48 +87,10 @@ export default function Checkout() {
         <div className="checkout-grid">
           <form onSubmit={submit}>
             <div className="note">
-              <strong>Showcase checkout</strong>
-              <p>
-                Use the sample address to try the full order flow. Address
-                fields stay in this tab. No payment is collected and no items
-                are shipped.
-              </p>
-            </div>
-            <div className="form-head">
-              <h2>Delivery address</h2>
-              <button
-                type="button"
-                className="textlink"
-                onClick={() => setForm(sample)}
-              >
-                Use sample address
-              </button>
-            </div>
-            <div className="form-fields">
-              {fields.map(([key, label, auto]) => (
-                <label key={key}>
-                  {label}
-                  <input
-                    value={form[key]}
-                    onChange={(e) =>
-                      setForm((v) => ({ ...v, [key]: e.target.value }))
-                    }
-                    autoComplete={auto}
-                    required
-                    pattern={key === "pin" ? "[1-9][0-9]{5}" : ".*\\S.*"}
-                    maxLength={key === "pin" ? 6 : 120}
-                    inputMode={key === "pin" ? "numeric" : "text"}
-                    title={
-                      key === "pin"
-                        ? "Enter a six-digit Indian PIN code"
-                        : undefined
-                    }
-                  />
-                </label>
-              ))}
+              <p>Review the estimated total. Saving a summary won’t charge you or arrange delivery.</p>
             </div>
             <fieldset className="delivery">
-              <legend>Delivery method</legend>
+              <legend>Delivery estimate</legend>
               {["standard", "express"].map((d) => (
                 <label key={d}>
                   <input
@@ -172,7 +116,7 @@ export default function Checkout() {
               {error}
             </p>
             <button className="btn dark buy" disabled={busy}>
-              {busy ? "Placing preview order…" : "Place preview order"}
+              {busy ? "Saving…" : "Save order summary"}
             </button>
           </form>
           <aside className="summary">

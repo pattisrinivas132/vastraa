@@ -34,34 +34,34 @@ export default function Confirmation() {
     <div className="receipt wrap">
       <Seo
         title="Order Receipt"
-        description="Your preview order confirmation."
+        description="Your saved order summary."
         path="/receipt/"
         privatePage
       />
       <p className="kicker">
         <span />
-        Preview order
+        Order estimate
       </p>
       <h1>
         {data ? (
           <>
-            Order <em>confirmed.</em>
+            Summary <em>saved.</em>
           </>
         ) : (
           <>
-            Order <em>receipt.</em>
+            Order <em>summary</em>
           </>
         )}
       </h1>
       {data ? (
         <>
           <p>
-            Order VC–{data.id.slice(0, 8).toUpperCase()} ·{" "}
+            Summary VC–{data.id.slice(0, 8).toUpperCase()} ·{" "}
             {new Date(data.date).toLocaleDateString("en-IN", {
               dateStyle: "medium",
             })}
           </p>
-          <p>Your preview order is saved. No payment or shipment is due.</p>
+          <p>No payment was taken and no items will ship.</p>
           <div className="summary">
             {data.lines.map((l) => (
               <div className="receipt-line" key={l.id + l.size}>
@@ -95,7 +95,7 @@ export default function Confirmation() {
           </div>
         </>
       ) : (
-        <p role="status">{error || "Retrieving your receipt…"}</p>
+        <p role="status">{error || "Loading your summary…"}</p>
       )}
       <Link className="btn dark" href="/shop/">
         Back to collection
