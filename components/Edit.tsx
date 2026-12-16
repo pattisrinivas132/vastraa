@@ -41,8 +41,22 @@ export function Campaign() {
   const root = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    const timer = window.setTimeout(() => setIndex((index + 1) % slides.length), 3000);
-    return () => window.clearTimeout(timer);
+    const photo = root.current?.querySelector<HTMLImageElement>('.hero-plane[aria-hidden="false"] img');
+    if (!photo) return;
+    let timer: number;
+    const start = () => {
+      timer = window.setTimeout(() => setIndex((index + 1) % slides.length), 3000);
+    };
+    if (photo.complete) start();
+    else {
+      photo.addEventListener("load", start, { once: true });
+      photo.addEventListener("error", start, { once: true });
+    }
+    return () => {
+      window.clearTimeout(timer);
+      photo.removeEventListener("load", start);
+      photo.removeEventListener("error", start);
+    };
   }, [index]);
   useEffect(() => {
     const el = root.current;

@@ -1919,7 +1919,7 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 @media (max-width: 760px) {
   body .mast .mast-inner .wordmark { font-size: 1.0625rem; }
   .mast .iconbtn { width: 40px; }
-  .campaign .campaign-content { top: 5.75rem; }
+  .campaign .campaign-content { top: auto; bottom: 6%; }
 
   .tones-product-section .section-head { flex-wrap: wrap; gap: .65rem; }
   .tones-product-section .section-head .textlink { font-size: .9375rem; }
