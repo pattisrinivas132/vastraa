@@ -3,8 +3,8 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
-import { products, arrivals, discountPercent, type Product } from "@/lib/catalog";
-import { FilterPanel, type Filters } from "@/components/Filters";
+import { products, arrivals, discountPercent } from "@/lib/catalog";
+import { FilterPanel, filterProducts, type Filters } from "@/components/Filters";
 import { Icon } from "@/components/Icon";
 
 const categories = ["All pieces", "T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
@@ -31,31 +31,15 @@ export default function Shop() {
   }, [router.asPath]);
   const deal = typeof router.query.deal === "string" ? Number(router.query.deal) : 0;
   const maxDeal = typeof router.query.maxDeal === "string" ? Number(router.query.maxDeal) : 100;
+  const collection = useMemo(() => products.filter(product => {
+    const matchesCategory = category === "All pieces" || product.category === category ||
+      (category === "Jackets" && product.category === "Layers");
+    const discount = discountPercent(product);
+    return matchesCategory && discount >= deal && discount <= maxDeal;
+  }), [category, deal, maxDeal]);
+
   const items = useMemo(() => {
-    return products
-      .filter((product: Product) => {
-        const categoryMatches =
-          category === "All pieces" || product.category === category || (category === "Jackets" && product.category === "Layers");
-        const sizeMatches =
-          !filters.sizes.length ||
-          filters.sizes.some((size) => product.sizes.includes(size));
-        const colorMatches =
-          !filters.colors.length || filters.colors.includes(product.shade);
-        const stockMatches =
-          !filters.availableOnly || product.availability === "in-stock";
-        const priceMatches =
-          (!filters.min || product.price >= Number(filters.min)) &&
-          (!filters.max || product.price <= Number(filters.max));
-        const discount = discountPercent(product);
-        const dealMatches = discount >= deal && discount <= maxDeal;
-        return (
-          categoryMatches &&
-          sizeMatches &&
-          colorMatches &&
-          stockMatches &&
-          priceMatches && dealMatches
-        );
-      })
+    return filterProducts(collection, filters)
       .sort((a, b) =>
         sort === "low"
           ? a.price - b.price
@@ -69,7 +53,7 @@ export default function Shop() {
                   ? discountPercent(b) - discountPercent(a)
             : products.indexOf(a) - products.indexOf(b),
       );
-  }, [category, sort, filters, deal, maxDeal]);
+  }, [collection, sort, filters]);
   const activeFilterCount =
     filters.sizes.length +
     filters.colors.length +
@@ -119,7 +103,7 @@ export default function Shop() {
           </label>
         </div>
       </div>
-      <p className="result-count" aria-live="polite">{items.length} products</p>
+      <p className="result-count" aria-live="polite">{items.length} {items.length === 1 ? "product" : "products"}</p>
       {items.length ? (
         <Grid items={items} />
       ) : (
@@ -131,6 +115,7 @@ export default function Shop() {
         </div>
       )}
       <FilterPanel
+        products={collection}
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
         value={filters}

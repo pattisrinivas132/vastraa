@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { products, sizes } from "@/lib/catalog";
+import { type Product, sizes } from "@/lib/catalog";
 import { Icon } from "./Icon";
 export type Filters = {
   sizes: string[];
@@ -8,12 +8,24 @@ export type Filters = {
   min: string;
   max: string;
 };
+export function filterProducts(products: Product[], filters: Filters) {
+  return products.filter(product =>
+    (!filters.sizes.length || filters.sizes.some(size => product.sizes.includes(size))) &&
+    (!filters.colors.length || filters.colors.includes(product.shade)) &&
+    (!filters.availableOnly || product.availability === "in-stock") &&
+    (!filters.min || product.price >= Number(filters.min)) &&
+    (!filters.max || product.price <= Number(filters.max))
+  );
+}
+
 export function FilterPanel({
+  products,
   open,
   onClose,
   value,
   onChange,
 }: {
+  products: Product[];
   open: boolean;
   onClose: () => void;
   value: Filters;
@@ -41,14 +53,7 @@ export function FilterPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
   if (!open) return null;
-  const count = products.filter(
-    (p) =>
-      (!draft.sizes.length || draft.sizes.some((s) => p.sizes.includes(s))) &&
-      (!draft.colors.length || draft.colors.includes(p.shade)) &&
-      (!draft.availableOnly || p.availability === "in-stock") &&
-      (!draft.min || p.price >= +draft.min) &&
-      (!draft.max || p.price <= +draft.max),
-  ).length;
+  const count = filterProducts(products, draft).length;
   return (
     <div
       className="filter-layer"
@@ -64,7 +69,7 @@ export function FilterPanel({
         aria-labelledby="filter-heading"
       >
         <div className="filter-head">
-          <h2 id="filter-heading">Refine the edit</h2>
+          <h2 id="filter-heading">Filters</h2>
           <button
             className="iconbtn"
             aria-label="Close filters"
@@ -176,7 +181,7 @@ export function FilterPanel({
               onClose();
             }}
           >
-            Show {count} pieces
+            Show {count} {count === 1 ? "product" : "products"}
           </button>
         </div>
       </section>
