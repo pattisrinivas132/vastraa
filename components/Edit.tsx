@@ -120,10 +120,10 @@ export function Campaign() {
             <span>{edit.first}</span> <em>{edit.last}</em>
           </h1>
         </div>
+        <Link href="/shop/?deal=25" className="btn lightbtn hero-offers">
+          Shop offers
+        </Link>
       </div>
-      <Link href="/shop/?deal=25" className="btn lightbtn hero-offers">
-        Shop offers
-      </Link>
     </section>
   );
 }
