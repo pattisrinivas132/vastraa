@@ -50,12 +50,12 @@ export default function Home() {
         description="Explore the Vastraa collection of thoughtfully made everyday clothing, from cotton T-shirts and shirts to layers, denim and trousers."
       />
       <Campaign />
-      <Departments />
       <NewArrivals />
       <SaleEdits />
-      <Rail />
-      <CommunityEdit />
       <EverydayEdits />
+      <Rail />
+      <Departments />
+      <CommunityEdit />
       <BrandStory />
       <ServiceNote />
     </>

@@ -123,9 +123,7 @@ export function Campaign() {
           >
             Shop the edit
           </Link>
-          <Link className="hero-link" prefetch={false} href="/rail/">
-            Experience the rail
-          </Link>
+          <a className="hero-link" href="#rail">Explore the rail ↓</a>
         </div>
       </div>
       <div className="slide-nav">

@@ -1926,5 +1926,62 @@ body:has(.campaign) .announce{display:none} body:has(.campaign) .mast{position:a
 @media(max-width:1000px){.combo-product{grid-template-rows:auto minmax(2.7em,2.7em) auto 32px}.tones-combo-card{flex-basis:70%;max-width:70%}}
 @media(max-width:650px){.combo-product{grid-template-rows:auto minmax(2.7em,2.7em) auto 32px}.combo-product>a{height:clamp(110px,35vw,180px)}}
 @media(prefers-reduced-motion:reduce){.tones-combo-card,.product-card,.combo-product>a img{transition:none!important;scroll-behavior:auto!important}.tones-combo-card:hover,.product-card:hover{transform:none}}
-@media(min-width:651px){.mobile-menu{display:none!important}}
+@media(min-width:1051px){.mobile-menu{display:none!important}}
+
+.mast-inner { height: 86px; }
+.mast .desktop-nav { gap: clamp(1rem, 1.8vw, 2rem); }
+.mast .desktop-nav > a, .desktop-nav summary { font-size: clamp(1rem, 1.1vw, 1.125rem); }
+.mast .desktop-nav .nav-category-menu a, .mobile-links .nav-category-menu a { font-size: 1rem; }
+.mobile-links summary { font-size: 1.125rem; }
+body .mast .mast-inner .wordmark { font-size: 1.35rem; }
+.mast .iconbtn { width: 46px; height: 46px; }
+.mast .iconbtn svg { width: 23px; height: 23px; }
+.campaign .campaign-content { top: max(6.75rem, 11vh); }
+.campaign .hero-actions { display: flex; gap: 1.5rem; bottom: max(88px, 11vh); white-space: nowrap; }
+.hero-actions .hero-link { display: inline-block; font-size: 1rem; color: white; text-shadow: 0 1px 4px #0009; }
+.campaign .hero-actions .btn { font-size: .9375rem; min-height: 48px; }
+.campaign .slide-nav button, .home-rail-controls button { width: 44px; height: 44px; font-size: 1.25rem; }
+.campaign .slide-nav > span { font-size: 1rem; }
+.kicker, .tones-footer .foot-links nav > b, .tones-footer .foot-news > b { font-size: .8125rem; }
+.tones-product-section + .tones-product-section { border-top: 1px solid #eee; }
+.tones-product-section .section-head .textlink, .section-head > .textlink,
+.rail-title > p:last-child, .card-info, .tabs button, .collection-tools select { font-size: 1rem; }
+.card-info small, .product-prices del, .tones-footer .foot-links nav,
+.rail-toggle, .rail-carousel-position, .result-count { font-size: .875rem; }
+.card-info > span.product-prices { font-size: .9375rem; flex-wrap: wrap; }
+.product-card .sale-badge { font-size: .75rem; }
+.rail-mount [id$="-caption"] p { font-size: 1rem; }
+.rail-mount [id$="-caption"] p:first-child { font-size: 1.125rem; }
+.rail-toggle { min-height: 44px; }
+@media (min-width: 761px) {
+  .tones-product-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem 1.5rem;
+    align-items: end;
+  }
+  .tones-product-section .section-head, .home-rail-controls { margin: 0; }
+  .home-product-rail { grid-column: 1 / -1; min-width: 0; }
+}
+@media (max-width: 1050px) {
+  .mast .desktop-nav { display: none; }
+  .mast .mobile-menu { display: inline-flex; }
+  .mast-inner { height: 74px; }
+  .mobile-links .nav-departments { display: block; }
+  .mobile-links .nav-category-menu {
+    position: static; width: 100%; box-shadow: none; border: 0; padding: .5rem 0;
+  }
+}
+@media (max-width: 760px) {
+  body .mast .mast-inner .wordmark { font-size: 1.0625rem; }
+  .mast .iconbtn { width: 40px; }
+  .campaign .campaign-content { top: 5.75rem; }
+  .campaign .hero-actions { gap: .875rem; }
+  .campaign .hero-actions .btn { padding-inline: .875rem; }
+  .campaign .hero-actions .btn, .hero-actions .hero-link { font-size: .875rem; }
+  .tones-product-section .section-head { flex-wrap: wrap; gap: .65rem; }
+  .tones-product-section .section-head .textlink { font-size: .9375rem; }
+  .card-info { font-size: .9375rem; }
+  .product-card .sale-badge { font-size: .6875rem; }
+}
 :root{--color-background:#fff;--color-foreground:#171717;--color-muted-foreground:#6c6c6c;--color-border:#e7e7e7;--color-card:#fff;--color-card-foreground:#171717;--color-ring:#222}
