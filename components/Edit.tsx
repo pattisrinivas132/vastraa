@@ -2,12 +2,17 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Product, edits, productPath, nameOf } from "@/lib/catalog";
 import { Favorite } from "./Shopping";
-import { Icon } from "./Icon";
+const slides = [
+  ...edits,
+  { slug: "city-denim", first: "City", last: "Denim", alt: "Indigo denim jacket over a white tee on a rooftop" },
+  { slug: "natural-linen", first: "Natural", last: "Linen", alt: "Ivory linen shirt and tailored trousers in afternoon light" },
+  { slug: "forest-polo", first: "Forest", last: "Polo", alt: "Dark green polo styled with sand trousers on stone steps" },
+];
 export function Photo({
   edit,
   priority = false,
 }: {
-  edit: (typeof edits)[number];
+  edit: { slug: string; alt: string };
   priority?: boolean;
 }) {
   const base = "/campaign/" + edit.slug;
@@ -32,21 +37,13 @@ export function Photo({
   );
 }
 export function Campaign() {
-  const [index, setIndex] = useState(0),
-    [previous, setPrevious] = useState<number | null>(null);
-  const root = useRef<HTMLElement>(null),
-    touch = useRef<{ x: number; y: number } | null>(null);
-  const select = (i: number) => {
-    if (i !== index) {
-      setPrevious(index);
-      setIndex(i);
-    }
-  };
+  const [index, setIndex] = useState(0);
+  const root = useRef<HTMLElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    if (previous === null) return;
-    const t = setTimeout(() => setPrevious(null), 800);
-    return () => clearTimeout(t);
-  }, [index, previous]);
+    const timer = window.setTimeout(() => setIndex((index + 1) % slides.length), 3000);
+    return () => window.clearTimeout(timer);
+  }, [index]);
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -72,7 +69,7 @@ export function Campaign() {
       m.removeEventListener("change", scroll);
     };
   }, []);
-  const edit = edits[index];
+  const edit = slides[index];
   return (
     <section
       className="campaign"
@@ -88,21 +85,15 @@ export function Campaign() {
         const dx = e.changedTouches[0].clientX - start.x,
           dy = e.changedTouches[0].clientY - start.y;
         if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4)
-          select(1 - index);
+          setIndex((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
       }}
     >
       <div className="hero-media">
-        {previous !== null && (
-          <div className="hero-plane" key={"old" + previous}>
-            <Photo edit={edits[previous]} priority />
+        {slides.map((slide, i) => (
+          <div className="hero-plane" key={slide.slug} aria-hidden={i !== index}>
+            <Photo edit={slide} priority={i === 0} />
           </div>
-        )}
-        <div
-          className={"hero-plane " + (previous !== null ? "unveil" : "")}
-          key={edit.slug}
-        >
-          <Photo edit={edit} priority />
-        </div>
+        ))}
       </div>
       <div className="hero-shade" />
       <div className="campaign-content">
@@ -115,33 +106,10 @@ export function Campaign() {
             <span>{edit.first}</span> <em>{edit.last}</em>
           </h1>
         </div>
-        <div className="hero-actions">
-          <Link
-            prefetch={false}
-            className="btn lightbtn"
-            href={"/lookbook/" + edit.slug + "/"}
-          >
-            Shop the edit
-          </Link>
-          <a className="hero-link" href="#rail">Explore the rail ↓</a>
-        </div>
       </div>
-      <div className="slide-nav">
-        <span aria-live="polite" aria-label={"Look " + (index + 1) + " of 2"}>
-          0{index + 1}
-          <i />
-          02
-        </span>
-        <button
-          aria-label="Previous campaign"
-          onClick={() => select(1 - index)}
-        >
-          <Icon name="left" size={16} />
-        </button>
-        <button aria-label="Next campaign" onClick={() => select(1 - index)}>
-          <Icon name="right" size={16} />
-        </button>
-      </div>
+      <Link href="/shop/?deal=25" className="btn lightbtn hero-offers">
+        Shop offers
+      </Link>
     </section>
   );
 }
