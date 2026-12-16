@@ -8,6 +8,7 @@ import {
   nameOf,
 } from "@/lib/catalog";
 import { Favorite, useShop } from "@/components/Shopping";
+import { MarketplaceDetails } from "@/components/MarketplaceDetails";
 import { Grid } from "@/components/Edit";
 import { Seo, origin } from "@/components/Seo";
 import { Icon } from "@/components/Icon";
@@ -33,9 +34,9 @@ export default function Piece({ id }: { id: string }) {
     guide = useRef<HTMLDialogElement>(null),
     firstSize = useRef<HTMLButtonElement>(null);
   const gallery = [
-    { src: p.image, label: "Front" },
-    { src: p.backImage, label: "Back" },
-    { src: p.sideImage, label: "Side" },
+    { src: p.image, label: p.market ? "View 1" : "Front" },
+    { src: p.backImage, label: p.market ? "View 2" : "Back" },
+    { src: p.sideImage, label: p.market ? "View 3" : "Side" },
   ].reduce<{ src: string; label: string }[]>((views, view) => {
     if (view.src && !views.some((existing) => existing.src === view.src))
       views.push(view);
@@ -43,16 +44,17 @@ export default function Piece({ id }: { id: string }) {
   }, []);
   const image = gallery[face] ?? gallery[0];
   const related = [...products]
-    .filter((o) => o.id !== id)
+    .filter((o) => o.id !== id && Boolean(o.market) === Boolean(p.market))
     .sort(
       (a, b) =>
         Number(b.category === p.category) - Number(a.category === p.category),
     )
     .slice(0, 4);
+  const title = p.market ? p.brand + " " + p.name : p.name;
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: p.name,
+    name: title,
     image: gallery.map((view) => origin + view.src),
     description: p.description,
     sku: p.id,
@@ -70,16 +72,16 @@ export default function Piece({ id }: { id: string }) {
   };
   const hasChestGuide = ["T-shirts", "Shirts", "Jackets", "Layers", "Hoodies"].includes(p.category);
   return (
-    <div className="wrap pdp">
+    <div className={p.market ? "wrap pdp offer-page" : "wrap pdp"}>
       <Seo
-        title={p.name}
+        title={title}
         path={productPath(p)}
         description={p.description}
         photo={p.image}
         schema={schema}
       />
       <nav className="crumb" aria-label="Breadcrumb">
-        <Link href="/shop/">Collection</Link> / {p.name}
+        <Link href="/shop/">Collection</Link> / {title}
       </nav>
       <div className="pdp-grid">
         <div>
@@ -107,7 +109,7 @@ export default function Piece({ id }: { id: string }) {
                 aria-pressed={i === face}
                 onClick={() => setFace(i)}
               >
-                {label}
+                {p.market ? <img src={gallery[i].src} alt={label} width="48" height="62" /> : label}
               </button>
             ))}
           </div>}
@@ -115,80 +117,84 @@ export default function Piece({ id }: { id: string }) {
         <div className="pdp-copy">
           <p className="kicker">
             <span />
-            {p.category}
+            {p.market ? p.brand : p.category}
           </p>
           <div className="pdp-name">
             <h1>{nameOf(p)}</h1>
             <Favorite id={id} />
           </div>
-          <div className="pdp-price-line">{p.compareAtPrice && p.compareAtPrice>p.price&&<del>₹{p.compareAtPrice.toLocaleString("en-IN")}</del>}<p className="pdp-price">{p.tag}</p>{p.compareAtPrice&&p.compareAtPrice>p.price&&<span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}</div>
-          <p className="pdp-desc">{p.description}</p>
-          <p className="swatch">
-            <i style={{ background: p.color }} />
-            {p.shade}
-          </p>
-          <fieldset>
-            <legend>Choose a size</legend>
-            <div className="size-options">
-              {p.sizes.map((s, i) => (
-                <button
-                  key={s}
-                  ref={i === 0 ? firstSize : undefined}
-                  aria-pressed={s === size}
-                  onClick={() => {
-                    setSize(s);
-                    setMissing(false);
-                  }}
-                >
-                  {s}
+          {p.market ? <MarketplaceDetails product={p} /> : (
+            <>
+              <div className="pdp-price-line">{p.compareAtPrice && p.compareAtPrice>p.price&&<del>₹{p.compareAtPrice.toLocaleString("en-IN")}</del>}<p className="pdp-price">{p.tag}</p>{p.compareAtPrice&&p.compareAtPrice>p.price&&<span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}</div>
+              <p className="pdp-desc">{p.description}</p>
+              <p className="swatch">
+                <i style={{ background: p.color }} />
+                {p.shade}
+              </p>
+              <fieldset>
+                <legend>Choose a size</legend>
+                <div className="size-options">
+                  {p.sizes.map((s, i) => (
+                    <button
+                      key={s}
+                      ref={i === 0 ? firstSize : undefined}
+                      aria-pressed={s === size}
+                      onClick={() => {
+                        setSize(s);
+                        setMissing(false);
+                      }}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              {hasChestGuide && (
+                <button className="textlink size-guide" onClick={() => guide.current?.showModal()}>
+                  Size guide
                 </button>
-              ))}
-            </div>
-          </fieldset>
-          {hasChestGuide && (
-            <button className="textlink size-guide" onClick={() => guide.current?.showModal()}>
-              Size guide
-            </button>
+              )}
+              {missing && (
+                <p className="form-error" role="alert">
+                  Choose a size to add this piece.
+                </p>
+              )}
+              <div className="quantity-control">
+                <span>Quantity</span>
+                <div>
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    disabled={quantity === 1}
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  >
+                    −
+                  </button>
+                  <span aria-live="polite">{quantity}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    disabled={quantity === 10}
+                    onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <div className="pdp-actions">
+                <button className="btn dark buy" onClick={submit}>
+                  Add to bag <Icon name="bag" size={18} />
+                </button>
+              </div>
+              {p.featured && (
+                <details className="accordion">
+                  <summary>Product details <Icon name="plus" size={17} /></summary>
+                  <ul>{p.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+                </details>
+              )}
+              <Link href="/policies/#shipping" className="textlink">Shipping &amp; returns</Link>
+            </>
           )}
-          {missing && (
-            <p className="form-error" role="alert">
-              Choose a size to add this piece.
-            </p>
-          )}
-          <div className="quantity-control">
-            <span>Quantity</span>
-            <div>
-              <button
-                type="button"
-                aria-label="Decrease quantity"
-                disabled={quantity === 1}
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              >
-                −
-              </button>
-              <span aria-live="polite">{quantity}</span>
-              <button
-                type="button"
-                aria-label="Increase quantity"
-                disabled={quantity === 10}
-                onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-              >
-                +
-              </button>
-            </div>
-          </div>
-          <div className="pdp-actions">
-            <button className="btn dark buy" onClick={submit}>
-              Add to bag <Icon name="bag" size={18} />
-            </button>
-          </div>
-          {p.featured && (
-            <details className="accordion">
-              <summary>Product details <Icon name="plus" size={17} /></summary>
-              <ul>{p.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-            </details>
-          )}
-          <Link href="/policies/#shipping" className="textlink">Shipping &amp; returns</Link>
           <div className="pdp-share">
             <span>Share this piece</span>
             <button className="textlink" onClick={async () => {

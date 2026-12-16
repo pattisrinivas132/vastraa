@@ -21,7 +21,7 @@ export default function Admin() {
   useEffect(() => {
     let custom: AdminProduct[] = [];
     try { custom = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch {}
-    const existing = products.map((p) => ({ id: p.id, name: p.name, category: p.category, price: p.price, shade: p.shade, material: p.material || p.details[0], fit: p.fit || p.details[1], sku: p.sku || `VC-${p.id.toUpperCase()}`, stock: p.stock ?? 24, image: p.image, sizes: p.sizes, description: p.description, status: "Active" as const }));
+    const existing = products.map((p) => ({ id: p.id, name: p.name, category: p.category, price: p.price, shade: p.shade, material: p.material || p.details[0], fit: p.fit || p.details[1], sku: p.sku || `VC-${p.id.toUpperCase()}`, stock: p.market ? 0 : 24, image: p.image, sizes: p.sizes, description: p.description, status: "Active" as const }));
     const byId = new Map<string, AdminProduct>(existing.map((p) => [p.id, p]));
     custom.forEach((p) => { if (p.status === "Removed") byId.delete(p.id); else byId.set(p.id, p); });
     setItems([...byId.values()]);
@@ -30,7 +30,7 @@ export default function Admin() {
   const active = items.filter((p) => p.status === "Active").length;
   const persist = (next: AdminProduct[]) => {
     setItems(next);
-    try { localStorage.setItem(KEY, JSON.stringify([...next, ...products.filter((p) => !next.some((n) => n.id === p.id)).map((p) => ({ id: p.id, name: p.name, category: p.category, price: p.price, shade: p.shade, material: p.material || p.details[0], fit: p.fit || p.details[1], sku: p.sku || `VC-${p.id.toUpperCase()}`, stock: p.stock ?? 24, image: p.image, sizes: p.sizes, description: p.description, status: "Removed" as const }))])); } catch {}
+    try { localStorage.setItem(KEY, JSON.stringify([...next, ...products.filter((p) => !next.some((n) => n.id === p.id)).map((p) => ({ id: p.id, name: p.name, category: p.category, price: p.price, shade: p.shade, material: p.material || p.details[0], fit: p.fit || p.details[1], sku: p.sku || `VC-${p.id.toUpperCase()}`, stock: p.market ? 0 : 24, image: p.image, sizes: p.sizes, description: p.description, status: "Removed" as const }))])); } catch {}
     setSaved(true); window.setTimeout(() => setSaved(false), 1800);
   };
   const openNew = () => { setDraft({ ...empty, id: "", sku: `VC-${Date.now().toString().slice(-6)}` }); setEditing(false); setFormOpen(true); };

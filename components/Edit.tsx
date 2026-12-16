@@ -120,7 +120,7 @@ export function Campaign() {
             <span>{edit.first}</span> <em>{edit.last}</em>
           </h1>
         </div>
-        <Link href="/shop/?deal=25" className="btn lightbtn hero-offers">
+        <Link href="/shop/?sort=deals" className="btn lightbtn hero-offers">
           Shop offers
         </Link>
       </div>
@@ -140,7 +140,7 @@ export function Card({
   const [backReady, setBackReady] = useState(false);
   const extended = p as Product & { thumb?: string; featured?: boolean };
   const frontImage = extended.thumb || (extended.featured === false ? p.image : "/thumbs/" + p.id + "-front.webp");
-  const backImage = extended.featured === false ? p.image : "/thumbs/" + p.id + "-back.webp";
+  const backImage = extended.featured === false ? p.backImage : "/thumbs/" + p.id + "-back.webp";
   useEffect(() => {
     if (near || !field.current) return;
     const observer = new IntersectionObserver(
@@ -156,7 +156,7 @@ export function Card({
     return () => observer.disconnect();
   }, [near]);
   return (
-    <article className="product-card">
+    <article className={p.market ? "product-card offer-card" : "product-card"}>
       <div
         ref={field}
         data-back-ready={backReady}
@@ -176,7 +176,7 @@ export function Card({
             <img
               className="card-front"
               src={frontImage}
-              alt={p.name + " on a hanger"}
+              alt={p.brand + " " + p.name + " in " + p.shade}
               loading="lazy"
               width="330"
               height="385"
@@ -192,7 +192,7 @@ export function Card({
               />
             </noscript>
           )}
-          {inspect && (
+          {inspect && backImage && backImage !== frontImage && (
             <img
               className="card-back"
               onLoad={() => setBackReady(true)}
@@ -204,19 +204,30 @@ export function Card({
             />
           )}
         </Link>
+        {p.market && (
+          <Link className="rating-chip" href={productPath(p) + "#reviews"} prefetch={false}
+            aria-label={p.market.rating + " out of 5 from " + p.market.votes + " ratings"}>
+            {p.market.rating.toFixed(1)} <span>★</span> <small>{p.market.votes.toLocaleString("en-IN")}</small>
+          </Link>
+        )}
         <Favorite id={p.id} />
       </div>
       <div className="card-info">
         <div>
           <Link href={productPath(p)} prefetch={false}>
+            {p.market && <strong>{p.brand}</strong>}
             {nameOf(p)}
           </Link>
-          <small>
+          {!p.market && <small>
             <i style={{ background: p.color }} />
             {p.shade}
-          </small>
+          </small>}
         </div>
-          <span className="product-prices">{p.compareAtPrice && p.compareAtPrice > p.price && <del>{"₹"+p.compareAtPrice.toLocaleString("en-IN")}</del>}<b>{p.tag}</b></span>
+        <span className="product-prices">
+          <b>{p.tag}</b>
+          {p.compareAtPrice && p.compareAtPrice > p.price && <del>₹{p.compareAtPrice.toLocaleString("en-IN")}</del>}
+        </span>
+        {p.market && <small className="market-name">{p.market.store}{p.market.source && " via Price History"}</small>}
       </div>
     </article>
   );

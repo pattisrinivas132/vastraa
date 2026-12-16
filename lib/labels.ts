@@ -1,8 +1,8 @@
 export const labels = [
   {
-    name: "Cotton & fleece",
+    name: "Cotton tees",
     slug: "nicobar",
-    ids: ["bone-tee", "sweat-lilac"],
+    ids: ["bone-tee", "breton"],
   },
   {
     name: "Prints & polos",

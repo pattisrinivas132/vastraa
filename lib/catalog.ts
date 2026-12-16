@@ -1,14 +1,15 @@
 import catalog from "./catalog.json";
-export type Product = (typeof catalog)[number];
-export const products = catalog;
-export const catalogCategories = ["T-shirts", "Shirts", "Jackets", "Hoodies", "Innerwear", "Track pants", "Jeans", "Trousers"];
+type Entry = (typeof catalog)[number];
+export type Product = Omit<Entry, "sizes"> & { sizes: string[] };
+export const products: Product[] = catalog;
+export const offers = products.filter(p => p.market);
+export const byRating = (a: Product, b: Product) =>
+  (b.market?.rating ?? 0) - (a.market?.rating ?? 0) ||
+  (b.market?.votes ?? 0) - (a.market?.votes ?? 0);
+export const catalogCategories = ["Shirts", "T-shirts", "Jeans", "Trousers", "Jackets", "Hoodies", "Track pants", "Shorts"];
 export function discountPercent(product: Product) {
   return product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
 }
-
-export const arrivals = catalogCategories.flatMap(category =>
-  products.filter(product => product.category === category && !product.featured).slice(0, 1)
-);
 
 export const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 export const edits = [
@@ -18,10 +19,10 @@ export const edits = [
     first: "Soft",
     last: "Structure",
     season: "Winter 2026",
-    ids: ["oxford-sky", "cardigan-olive", "bone-tee", "breton"],
+    ids: ["oxford-sky", "polo-forest", "bone-tee", "breton"],
     alt: "Two models in soft cotton and knit layers in a sunlit colonnade",
     description:
-      "Sky blue oxford, olive knit and bone cotton. Four pieces for the space between seasons.",
+      "Sky blue oxford, forest piqué and bone cotton. Four pieces for the space between seasons.",
   },
   {
     slug: "after-hours",
@@ -49,7 +50,7 @@ export function validLine(value: unknown): value is Line {
   if (!value || typeof value !== "object") return false;
   const line = value as Line;
   return (
-    !!getProduct(line.id) &&
+    getProduct(line.id)?.availability === "in-stock" &&
     sizes.some((s) => s === line.size) &&
     Number.isInteger(line.qty) &&
     line.qty > 0 &&

@@ -93,37 +93,6 @@
     "fit": "Relaxed fit"
   },
   {
-    "id": "cardigan-olive",
-    "name": "Knit cardigan · Olive",
-    "kind": "knit",
-    "color": "#758151",
-    "tag": "₹7,999",
-    "description": "Chunky olive wool cardigan with wooden buttons and ribbed trims.",
-    "details": [
-      "Lambswool",
-      "Wooden buttons",
-      "V-neck"
-    ],
-    "image": "/garments/cardigan-olive-front.webp",
-    "backImage": "/garments/cardigan-olive-back.webp",
-    "sideImage": "/garments/cardigan-olive-side.webp",
-    "price": 7999,
-    "shade": "Olive",
-    "category": "Layers",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "availability": "in-stock",
-    "featured": true,
-    "brand": "Vastraa",
-    "material": "Premium cotton blend",
-    "fit": "Relaxed fit"
-  },
-  {
     "id": "hoodie-heather",
     "name": "Hoodie · Heather",
     "kind": "hoodie",
@@ -140,37 +109,6 @@
     "sideImage": "/garments/hoodie-heather-side.webp",
     "price": 7299,
     "shade": "Heather",
-    "category": "Layers",
-    "sizes": [
-      "XS",
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "availability": "in-stock",
-    "featured": true,
-    "brand": "Vastraa",
-    "material": "Premium cotton blend",
-    "fit": "Relaxed fit"
-  },
-  {
-    "id": "sweat-lilac",
-    "name": "Crewneck sweatshirt · Lilac",
-    "kind": "knit",
-    "color": "#CCB2E0",
-    "tag": "₹6,499",
-    "description": "Muted lilac fleece crewneck with a raised puff print.",
-    "details": [
-      "400 gsm fleece",
-      "Ribbed trims",
-      "Puff print"
-    ],
-    "image": "/garments/sweat-lilac-front.webp",
-    "backImage": "/garments/sweat-lilac-back.webp",
-    "sideImage": "/garments/sweat-lilac-side.webp",
-    "price": 6499,
-    "shade": "Lilac",
     "category": "Layers",
     "sizes": [
       "XS",
@@ -310,2003 +248,398 @@
     "fit": "Relaxed fit"
   },
   {
-    "id": "t-shirt-sand",
-    "name": "T-shirt · Sand",
+    "id": "roadster-teal-shirt",
+    "name": "Slim-fit casual shirt",
+    "brand": "Roadster",
+    "category": "Shirts",
     "kind": "tee",
-    "color": "#d6c8b3",
-    "tag": "₹899",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/t-shirt-sand.jpg",
-    "backImage": "/catalog-products/t-shirt-sand.jpg",
-    "sideImage": "/catalog-products/t-shirt-sand.jpg",
-    "price": 899,
-    "compareAtPrice": 1499,
-    "shade": "Sand",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-001",
-    "stock": 18
-  },
-  {
-    "id": "graphic-tee-ink",
-    "name": "Graphic tee · Ink",
-    "kind": "tee",
-    "color": "#252827",
-    "tag": "₹1,099",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/graphic-tee-ink.jpg",
-    "backImage": "/catalog-products/graphic-tee-ink.jpg",
-    "sideImage": "/catalog-products/graphic-tee-ink.jpg",
-    "price": 1099,
-    "compareAtPrice": 1799,
-    "shade": "Ink",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-002",
-    "stock": 19
-  },
-  {
-    "id": "oversized-tee-moss",
-    "name": "Oversized tee · Moss",
-    "kind": "tee",
-    "color": "#59654d",
-    "tag": "₹1,299",
-    "description": "Heavyweight cotton · Regular fit",
-    "details": [
-      "Heavyweight cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/oversized-tee-moss.jpg",
-    "backImage": "/catalog-products/oversized-tee-moss.jpg",
-    "sideImage": "/catalog-products/oversized-tee-moss.jpg",
-    "price": 1299,
-    "compareAtPrice": 1999,
-    "shade": "Moss",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Heavyweight cotton",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-003",
-    "stock": 20
-  },
-  {
-    "id": "polo-tee-stone",
-    "name": "Polo tee · Stone",
-    "kind": "tee",
-    "color": "#b9b5ad",
-    "tag": "₹1,299",
-    "description": "Cotton piqué · Regular fit",
-    "details": [
-      "Cotton piqué",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/polo-tee-stone.jpg",
-    "backImage": "/catalog-products/polo-tee-stone.jpg",
-    "sideImage": "/catalog-products/polo-tee-stone.jpg",
-    "price": 1299,
-    "compareAtPrice": 1999,
-    "shade": "Stone",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton piqué",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-004",
-    "stock": 21
-  },
-  {
-    "id": "henley-tee-navy",
-    "name": "Henley tee · Navy",
-    "kind": "tee",
-    "color": "#283b53",
-    "tag": "₹1,199",
-    "description": "Cotton slub · Regular fit",
-    "details": [
-      "Cotton slub",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/henley-tee-navy.jpg",
-    "backImage": "/catalog-products/henley-tee-navy.jpg",
-    "sideImage": "/catalog-products/henley-tee-navy.jpg",
-    "price": 1199,
-    "compareAtPrice": 1799,
-    "shade": "Navy",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton slub",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-005",
-    "stock": 22
-  },
-  {
-    "id": "ringer-tee-rust",
-    "name": "Ringer tee · Rust",
-    "kind": "tee",
-    "color": "#a85e43",
-    "tag": "₹999",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/ringer-tee-rust.jpg",
-    "backImage": "/catalog-products/ringer-tee-rust.jpg",
-    "sideImage": "/catalog-products/ringer-tee-rust.jpg",
-    "price": 999,
+    "shade": "Teal",
+    "color": "#226672",
+    "price": 644,
     "compareAtPrice": 1599,
-    "shade": "Rust",
+    "tag": "₹644",
+    "description": "98% cotton, 2% elastane · Slim fit · Teal",
+    "details": [
+      "98% cotton, 2% elastane",
+      "Slim fit",
+      "Teal"
+    ],
+    "material": "98% cotton, 2% elastane",
+    "fit": "Slim fit",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "availability": "external",
+    "image": "/offers/roadster-teal-shirt-0.webp",
+    "backImage": "/offers/roadster-teal-shirt-0.webp",
+    "sideImage": "/offers/roadster-teal-shirt-0.webp",
+    "featured": false,
+    "sku": "roadster-teal-shirt",
+    "market": {
+      "store": "Myntra",
+      "url": "https://www.myntra.com/shirts/roadster/roadster-men-teal-blue-slim-fit-solid-casual-shirt/14641446/buy",
+      "rating": 4.2,
+      "votes": 34847,
+      "reviewCount": 5357,
+      "distribution": [
+        2394,
+        1167,
+        3068,
+        7975,
+        20243
+      ],
+      "feedback": "70% of respondents found the fit just right and 78% said the length was right.",
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "symbol-b081bcrby4",
+    "name": "Polo T-shirt",
+    "brand": "Symbol",
     "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-006",
-    "stock": 23
-  },
-  {
-    "id": "stripe-tee-ecru",
-    "name": "Stripe tee · Ecru",
     "kind": "tee",
-    "color": "#ebe5d8",
-    "tag": "₹1,099",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/stripe-tee-ecru.jpg",
-    "backImage": "/catalog-products/stripe-tee-ecru.jpg",
-    "sideImage": "/catalog-products/stripe-tee-ecru.jpg",
-    "price": 1099,
-    "compareAtPrice": 1699,
-    "shade": "Ecru",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-007",
-    "stock": 24
-  },
-  {
-    "id": "performance-tee-blue",
-    "name": "Performance tee · Blue",
-    "kind": "tee",
-    "color": "#567491",
-    "tag": "₹999",
-    "description": "Polyester blend · Regular fit",
-    "details": [
-      "Polyester blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/performance-tee-blue.jpg",
-    "backImage": "/catalog-products/performance-tee-blue.jpg",
-    "sideImage": "/catalog-products/performance-tee-blue.jpg",
-    "price": 999,
-    "compareAtPrice": 1499,
-    "shade": "Blue",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester blend",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-008",
-    "stock": 25
-  },
-  {
-    "id": "essential-crew-tee-charcoal",
-    "name": "Essential crew tee · Charcoal",
-    "kind": "tee",
-    "color": "#4b4c4d",
-    "tag": "₹799",
-    "description": "Combed cotton · Regular fit",
-    "details": [
-      "Combed cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/essential-crew-tee-charcoal.jpg",
-    "backImage": "/catalog-products/essential-crew-tee-charcoal.jpg",
-    "sideImage": "/catalog-products/essential-crew-tee-charcoal.jpg",
-    "price": 799,
-    "compareAtPrice": 1299,
-    "shade": "Charcoal",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Combed cotton",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-009",
-    "stock": 26
-  },
-  {
-    "id": "long-sleeve-tee-olive",
-    "name": "Long sleeve tee · Olive",
-    "kind": "tee",
-    "color": "#7a8063",
-    "tag": "₹1,199",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/long-sleeve-tee-olive.jpg",
-    "backImage": "/catalog-products/long-sleeve-tee-olive.jpg",
-    "sideImage": "/catalog-products/long-sleeve-tee-olive.jpg",
-    "price": 1199,
-    "compareAtPrice": 1799,
-    "shade": "Olive",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-010",
-    "stock": 27
-  },
-  {
-    "id": "washed-tee-white",
-    "name": "Washed tee · White",
-    "kind": "tee",
-    "color": "#f2f0eb",
-    "tag": "₹1,099",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/washed-tee-white.jpg",
-    "backImage": "/catalog-products/washed-tee-white.jpg",
-    "sideImage": "/catalog-products/washed-tee-white.jpg",
-    "price": 1099,
-    "compareAtPrice": 1699,
-    "shade": "White",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-011",
-    "stock": 28
-  },
-  {
-    "id": "pocket-tee-burgundy",
-    "name": "Pocket tee · Burgundy",
-    "kind": "tee",
-    "color": "#704348",
-    "tag": "₹999",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/pocket-tee-burgundy.jpg",
-    "backImage": "/catalog-products/pocket-tee-burgundy.jpg",
-    "sideImage": "/catalog-products/pocket-tee-burgundy.jpg",
-    "price": 999,
-    "compareAtPrice": 1599,
-    "shade": "Burgundy",
-    "category": "T-shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-T-S-012",
-    "stock": 29
-  },
-  {
-    "id": "cotton-oxford-shirt-sand",
-    "name": "Cotton oxford shirt · Sand",
-    "kind": "shirt",
-    "color": "#d6c8b3",
-    "tag": "₹1,899",
-    "description": "100% cotton · Regular fit",
-    "details": [
-      "100% cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/cotton-oxford-shirt-sand.jpg",
-    "backImage": "/catalog-products/cotton-oxford-shirt-sand.jpg",
-    "sideImage": "/catalog-products/cotton-oxford-shirt-sand.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Sand",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "100% cotton",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-001",
-    "stock": 18
-  },
-  {
-    "id": "slim-fit-poplin-shirt-ink",
-    "name": "Slim-fit poplin shirt · Ink",
-    "kind": "shirt",
-    "color": "#252827",
-    "tag": "₹1,799",
-    "description": "Cotton poplin · Regular fit",
-    "details": [
-      "Cotton poplin",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/slim-fit-poplin-shirt-ink.jpg",
-    "backImage": "/catalog-products/slim-fit-poplin-shirt-ink.jpg",
-    "sideImage": "/catalog-products/slim-fit-poplin-shirt-ink.jpg",
-    "price": 1799,
-    "compareAtPrice": 2599,
-    "shade": "Ink",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton poplin",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-002",
-    "stock": 19
-  },
-  {
-    "id": "linen-blend-shirt-moss",
-    "name": "Linen-blend shirt · Moss",
-    "kind": "shirt",
-    "color": "#59654d",
-    "tag": "₹1,999",
-    "description": "Linen cotton · Regular fit",
-    "details": [
-      "Linen cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/linen-blend-shirt-moss.jpg",
-    "backImage": "/catalog-products/linen-blend-shirt-moss.jpg",
-    "sideImage": "/catalog-products/linen-blend-shirt-moss.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Moss",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Linen cotton",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-003",
-    "stock": 20
-  },
-  {
-    "id": "polyester-easy-iron-shirt-stone",
-    "name": "Polyester easy-iron shirt · Stone",
-    "kind": "shirt",
-    "color": "#b9b5ad",
-    "tag": "₹1,499",
-    "description": "Polyester blend · Regular fit",
-    "details": [
-      "Polyester blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/polyester-easy-iron-shirt-stone.jpg",
-    "backImage": "/catalog-products/polyester-easy-iron-shirt-stone.jpg",
-    "sideImage": "/catalog-products/polyester-easy-iron-shirt-stone.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "Stone",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester blend",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-004",
-    "stock": 21
-  },
-  {
-    "id": "cotton-twill-shirt-navy",
-    "name": "Cotton twill shirt · Navy",
-    "kind": "shirt",
-    "color": "#283b53",
-    "tag": "₹1,899",
-    "description": "Cotton twill · Regular fit",
-    "details": [
-      "Cotton twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/cotton-twill-shirt-navy.jpg",
-    "backImage": "/catalog-products/cotton-twill-shirt-navy.jpg",
-    "sideImage": "/catalog-products/cotton-twill-shirt-navy.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Navy",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-005",
-    "stock": 22
-  },
-  {
-    "id": "checks-flannel-shirt-rust",
-    "name": "Checks flannel shirt · Rust",
-    "kind": "shirt",
-    "color": "#a85e43",
-    "tag": "₹1,999",
-    "description": "Cotton flannel · Regular fit",
-    "details": [
-      "Cotton flannel",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/checks-flannel-shirt-rust.jpg",
-    "backImage": "/catalog-products/checks-flannel-shirt-rust.jpg",
-    "sideImage": "/catalog-products/checks-flannel-shirt-rust.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Rust",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton flannel",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-006",
-    "stock": 23
-  },
-  {
-    "id": "camp-collar-shirt-ecru",
-    "name": "Camp-collar shirt · Ecru",
-    "kind": "shirt",
-    "color": "#ebe5d8",
-    "tag": "₹1,699",
-    "description": "Cotton voile · Regular fit",
-    "details": [
-      "Cotton voile",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/camp-collar-shirt-ecru.jpg",
-    "backImage": "/catalog-products/camp-collar-shirt-ecru.jpg",
-    "sideImage": "/catalog-products/camp-collar-shirt-ecru.jpg",
-    "price": 1699,
-    "compareAtPrice": 2499,
-    "shade": "Ecru",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton voile",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-007",
-    "stock": 24
-  },
-  {
-    "id": "oxford-button-down-blue",
-    "name": "Oxford button-down · Blue",
-    "kind": "shirt",
-    "color": "#567491",
-    "tag": "₹1,899",
-    "description": "Cotton oxford · Regular fit",
-    "details": [
-      "Cotton oxford",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/oxford-button-down-blue.jpg",
-    "backImage": "/catalog-products/oxford-button-down-blue.jpg",
-    "sideImage": "/catalog-products/oxford-button-down-blue.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Blue",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton oxford",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-008",
-    "stock": 25
-  },
-  {
-    "id": "stretch-slim-shirt-charcoal",
-    "name": "Stretch slim shirt · Charcoal",
-    "kind": "shirt",
-    "color": "#4b4c4d",
-    "tag": "₹1,799",
-    "description": "Cotton stretch · Regular fit",
-    "details": [
-      "Cotton stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/stretch-slim-shirt-charcoal.jpg",
-    "backImage": "/catalog-products/stretch-slim-shirt-charcoal.jpg",
-    "sideImage": "/catalog-products/stretch-slim-shirt-charcoal.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Charcoal",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-009",
-    "stock": 26
-  },
-  {
-    "id": "striped-cotton-shirt-olive",
-    "name": "Striped cotton shirt · Olive",
-    "kind": "shirt",
-    "color": "#7a8063",
-    "tag": "₹1,799",
-    "description": "Cotton poplin · Regular fit",
-    "details": [
-      "Cotton poplin",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/striped-cotton-shirt-olive.jpg",
-    "backImage": "/catalog-products/striped-cotton-shirt-olive.jpg",
-    "sideImage": "/catalog-products/striped-cotton-shirt-olive.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Olive",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton poplin",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-010",
-    "stock": 27
-  },
-  {
-    "id": "textured-overshirt-white",
-    "name": "Textured overshirt · White",
-    "kind": "shirt",
-    "color": "#f2f0eb",
-    "tag": "₹2,199",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/textured-overshirt-white.jpg",
-    "backImage": "/catalog-products/textured-overshirt-white.jpg",
-    "sideImage": "/catalog-products/textured-overshirt-white.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "White",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-011",
-    "stock": 28
-  },
-  {
-    "id": "performance-shirt-burgundy",
-    "name": "Performance shirt · Burgundy",
-    "kind": "shirt",
-    "color": "#704348",
-    "tag": "₹1,699",
-    "description": "Polyester stretch · Regular fit",
-    "details": [
-      "Polyester stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/performance-shirt-burgundy.jpg",
-    "backImage": "/catalog-products/performance-shirt-burgundy.jpg",
-    "sideImage": "/catalog-products/performance-shirt-burgundy.jpg",
-    "price": 1699,
-    "compareAtPrice": 2499,
-    "shade": "Burgundy",
-    "category": "Shirts",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester stretch",
-    "fit": "Regular fit",
-    "sku": "VC-SHI-012",
-    "stock": 29
-  },
-  {
-    "id": "utility-jacket-sand",
-    "name": "Utility jacket · Sand",
-    "kind": "hoodie",
-    "color": "#d6c8b3",
-    "tag": "₹3,299",
-    "description": "Cotton canvas · Regular fit",
-    "details": [
-      "Cotton canvas",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/utility-jacket-sand.jpg",
-    "backImage": "/catalog-products/utility-jacket-sand.jpg",
-    "sideImage": "/catalog-products/utility-jacket-sand.jpg",
-    "price": 3299,
-    "compareAtPrice": 4699,
-    "shade": "Sand",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton canvas",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-001",
-    "stock": 18
-  },
-  {
-    "id": "lightweight-bomber-ink",
-    "name": "Lightweight bomber · Ink",
-    "kind": "hoodie",
-    "color": "#252827",
-    "tag": "₹3,499",
-    "description": "Polyester twill · Regular fit",
-    "details": [
-      "Polyester twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/lightweight-bomber-ink.jpg",
-    "backImage": "/catalog-products/lightweight-bomber-ink.jpg",
-    "sideImage": "/catalog-products/lightweight-bomber-ink.jpg",
-    "price": 3499,
-    "compareAtPrice": 4999,
-    "shade": "Ink",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester twill",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-002",
-    "stock": 19
-  },
-  {
-    "id": "denim-jacket-moss",
-    "name": "Denim jacket · Moss",
-    "kind": "hoodie",
-    "color": "#59654d",
-    "tag": "₹3,799",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/denim-jacket-moss.jpg",
-    "backImage": "/catalog-products/denim-jacket-moss.jpg",
-    "sideImage": "/catalog-products/denim-jacket-moss.jpg",
-    "price": 3799,
-    "compareAtPrice": 5499,
-    "shade": "Moss",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-003",
-    "stock": 20
-  },
-  {
-    "id": "coach-jacket-stone",
-    "name": "Coach jacket · Stone",
-    "kind": "hoodie",
-    "color": "#b9b5ad",
-    "tag": "₹2,999",
-    "description": "Recycled polyester · Regular fit",
-    "details": [
-      "Recycled polyester",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/coach-jacket-stone.jpg",
-    "backImage": "/catalog-products/coach-jacket-stone.jpg",
-    "sideImage": "/catalog-products/coach-jacket-stone.jpg",
-    "price": 2999,
-    "compareAtPrice": 4299,
-    "shade": "Stone",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Recycled polyester",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-004",
-    "stock": 21
-  },
-  {
-    "id": "fleece-zip-jacket-navy",
-    "name": "Fleece zip jacket · Navy",
-    "kind": "hoodie",
-    "color": "#283b53",
-    "tag": "₹3,299",
-    "description": "Cotton blend fleece · Regular fit",
-    "details": [
-      "Cotton blend fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/fleece-zip-jacket-navy.jpg",
-    "backImage": "/catalog-products/fleece-zip-jacket-navy.jpg",
-    "sideImage": "/catalog-products/fleece-zip-jacket-navy.jpg",
-    "price": 3299,
-    "compareAtPrice": 4799,
-    "shade": "Navy",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend fleece",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-005",
-    "stock": 22
-  },
-  {
-    "id": "corduroy-jacket-rust",
-    "name": "Corduroy jacket · Rust",
-    "kind": "hoodie",
-    "color": "#a85e43",
-    "tag": "₹3,999",
-    "description": "Cotton corduroy · Regular fit",
-    "details": [
-      "Cotton corduroy",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/corduroy-jacket-rust.jpg",
-    "backImage": "/catalog-products/corduroy-jacket-rust.jpg",
-    "sideImage": "/catalog-products/corduroy-jacket-rust.jpg",
-    "price": 3999,
-    "compareAtPrice": 5799,
-    "shade": "Rust",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton corduroy",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-006",
-    "stock": 23
-  },
-  {
-    "id": "quilted-liner-jacket-ecru",
-    "name": "Quilted liner jacket · Ecru",
-    "kind": "hoodie",
-    "color": "#ebe5d8",
-    "tag": "₹3,699",
-    "description": "Polyester fill · Regular fit",
-    "details": [
-      "Polyester fill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/quilted-liner-jacket-ecru.jpg",
-    "backImage": "/catalog-products/quilted-liner-jacket-ecru.jpg",
-    "sideImage": "/catalog-products/quilted-liner-jacket-ecru.jpg",
-    "price": 3699,
-    "compareAtPrice": 5299,
-    "shade": "Ecru",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester fill",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-007",
-    "stock": 24
-  },
-  {
-    "id": "windbreaker-blue",
-    "name": "Windbreaker · Blue",
-    "kind": "hoodie",
-    "color": "#567491",
-    "tag": "₹2,799",
-    "description": "Polyester ripstop · Regular fit",
-    "details": [
-      "Polyester ripstop",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/windbreaker-blue.jpg",
-    "backImage": "/catalog-products/windbreaker-blue.jpg",
-    "sideImage": "/catalog-products/windbreaker-blue.jpg",
-    "price": 2799,
-    "compareAtPrice": 3999,
-    "shade": "Blue",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester ripstop",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-008",
-    "stock": 25
-  },
-  {
-    "id": "chore-jacket-charcoal",
-    "name": "Chore jacket · Charcoal",
-    "kind": "hoodie",
-    "color": "#4b4c4d",
-    "tag": "₹3,499",
-    "description": "Cotton canvas · Regular fit",
-    "details": [
-      "Cotton canvas",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/chore-jacket-charcoal.jpg",
-    "backImage": "/catalog-products/chore-jacket-charcoal.jpg",
-    "sideImage": "/catalog-products/chore-jacket-charcoal.jpg",
-    "price": 3499,
-    "compareAtPrice": 4999,
-    "shade": "Charcoal",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton canvas",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-009",
-    "stock": 26
-  },
-  {
-    "id": "harrington-jacket-olive",
-    "name": "Harrington jacket · Olive",
-    "kind": "hoodie",
-    "color": "#7a8063",
-    "tag": "₹3,999",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/harrington-jacket-olive.jpg",
-    "backImage": "/catalog-products/harrington-jacket-olive.jpg",
-    "sideImage": "/catalog-products/harrington-jacket-olive.jpg",
-    "price": 3999,
-    "compareAtPrice": 5799,
-    "shade": "Olive",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-010",
-    "stock": 27
-  },
-  {
-    "id": "overshirt-jacket-white",
-    "name": "Overshirt jacket · White",
-    "kind": "hoodie",
-    "color": "#f2f0eb",
-    "tag": "₹2,999",
-    "description": "Cotton twill · Regular fit",
-    "details": [
-      "Cotton twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/overshirt-jacket-white.jpg",
-    "backImage": "/catalog-products/overshirt-jacket-white.jpg",
-    "sideImage": "/catalog-products/overshirt-jacket-white.jpg",
-    "price": 2999,
-    "compareAtPrice": 4299,
-    "shade": "White",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-011",
-    "stock": 28
-  },
-  {
-    "id": "puffer-vest-burgundy",
-    "name": "Puffer vest · Burgundy",
-    "kind": "hoodie",
-    "color": "#704348",
-    "tag": "₹3,299",
-    "description": "Recycled polyester · Regular fit",
-    "details": [
-      "Recycled polyester",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/puffer-vest-burgundy.jpg",
-    "backImage": "/catalog-products/puffer-vest-burgundy.jpg",
-    "sideImage": "/catalog-products/puffer-vest-burgundy.jpg",
-    "price": 3299,
-    "compareAtPrice": 4799,
-    "shade": "Burgundy",
-    "category": "Jackets",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Recycled polyester",
-    "fit": "Regular fit",
-    "sku": "VC-JAC-012",
-    "stock": 29
-  },
-  {
-    "id": "everyday-pullover-hoodie-sand",
-    "name": "Everyday pullover hoodie · Sand",
-    "kind": "hoodie",
-    "color": "#d6c8b3",
-    "tag": "₹1,799",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/everyday-pullover-hoodie-sand.jpg",
-    "backImage": "/catalog-products/everyday-pullover-hoodie-sand.jpg",
-    "sideImage": "/catalog-products/everyday-pullover-hoodie-sand.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Sand",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-001",
-    "stock": 18
-  },
-  {
-    "id": "zip-front-hoodie-ink",
-    "name": "Zip-front hoodie · Ink",
-    "kind": "hoodie",
-    "color": "#252827",
-    "tag": "₹1,999",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/zip-front-hoodie-ink.jpg",
-    "backImage": "/catalog-products/zip-front-hoodie-ink.jpg",
-    "sideImage": "/catalog-products/zip-front-hoodie-ink.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Ink",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-002",
-    "stock": 19
-  },
-  {
-    "id": "oversized-hoodie-moss",
-    "name": "Oversized hoodie · Moss",
-    "kind": "hoodie",
-    "color": "#59654d",
-    "tag": "₹2,199",
-    "description": "Heavyweight fleece · Regular fit",
-    "details": [
-      "Heavyweight fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/oversized-hoodie-moss.jpg",
-    "backImage": "/catalog-products/oversized-hoodie-moss.jpg",
-    "sideImage": "/catalog-products/oversized-hoodie-moss.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Moss",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Heavyweight fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-003",
-    "stock": 20
-  },
-  {
-    "id": "french-terry-hoodie-stone",
-    "name": "French terry hoodie · Stone",
-    "kind": "hoodie",
-    "color": "#b9b5ad",
-    "tag": "₹1,899",
-    "description": "Cotton terry · Regular fit",
-    "details": [
-      "Cotton terry",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/french-terry-hoodie-stone.jpg",
-    "backImage": "/catalog-products/french-terry-hoodie-stone.jpg",
-    "sideImage": "/catalog-products/french-terry-hoodie-stone.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Stone",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton terry",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-004",
-    "stock": 21
-  },
-  {
-    "id": "minimal-logo-hoodie-navy",
-    "name": "Minimal logo hoodie · Navy",
-    "kind": "hoodie",
-    "color": "#283b53",
-    "tag": "₹1,799",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/minimal-logo-hoodie-navy.jpg",
-    "backImage": "/catalog-products/minimal-logo-hoodie-navy.jpg",
-    "sideImage": "/catalog-products/minimal-logo-hoodie-navy.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Navy",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-005",
-    "stock": 22
-  },
-  {
-    "id": "color-block-hoodie-rust",
-    "name": "Color-block hoodie · Rust",
-    "kind": "hoodie",
-    "color": "#a85e43",
-    "tag": "₹1,999",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/color-block-hoodie-rust.jpg",
-    "backImage": "/catalog-products/color-block-hoodie-rust.jpg",
-    "sideImage": "/catalog-products/color-block-hoodie-rust.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Rust",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-006",
-    "stock": 23
-  },
-  {
-    "id": "performance-hoodie-ecru",
-    "name": "Performance hoodie · Ecru",
-    "kind": "hoodie",
-    "color": "#ebe5d8",
-    "tag": "₹1,699",
-    "description": "Polyester blend · Regular fit",
-    "details": [
-      "Polyester blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/performance-hoodie-ecru.jpg",
-    "backImage": "/catalog-products/performance-hoodie-ecru.jpg",
-    "sideImage": "/catalog-products/performance-hoodie-ecru.jpg",
-    "price": 1699,
-    "compareAtPrice": 2499,
-    "shade": "Ecru",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester blend",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-007",
-    "stock": 24
-  },
-  {
-    "id": "washed-fleece-hoodie-blue",
-    "name": "Washed fleece hoodie · Blue",
-    "kind": "hoodie",
-    "color": "#567491",
-    "tag": "₹2,099",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/washed-fleece-hoodie-blue.jpg",
-    "backImage": "/catalog-products/washed-fleece-hoodie-blue.jpg",
-    "sideImage": "/catalog-products/washed-fleece-hoodie-blue.jpg",
-    "price": 2099,
-    "compareAtPrice": 3099,
-    "shade": "Blue",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-008",
-    "stock": 25
-  },
-  {
-    "id": "essential-hooded-sweatshirt-charcoal",
-    "name": "Essential hooded sweatshirt · Charcoal",
-    "kind": "hoodie",
-    "color": "#4b4c4d",
-    "tag": "₹1,799",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/essential-hooded-sweatshirt-charcoal.jpg",
-    "backImage": "/catalog-products/essential-hooded-sweatshirt-charcoal.jpg",
-    "sideImage": "/catalog-products/essential-hooded-sweatshirt-charcoal.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Charcoal",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-009",
-    "stock": 26
-  },
-  {
-    "id": "half-zip-hoodie-olive",
-    "name": "Half-zip hoodie · Olive",
-    "kind": "hoodie",
-    "color": "#7a8063",
-    "tag": "₹2,199",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/half-zip-hoodie-olive.jpg",
-    "backImage": "/catalog-products/half-zip-hoodie-olive.jpg",
-    "sideImage": "/catalog-products/half-zip-hoodie-olive.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Olive",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-010",
-    "stock": 27
-  },
-  {
-    "id": "lightweight-hoodie-white",
-    "name": "Lightweight hoodie · White",
-    "kind": "hoodie",
-    "color": "#f2f0eb",
-    "tag": "₹1,499",
-    "description": "Cotton jersey · Regular fit",
-    "details": [
-      "Cotton jersey",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/lightweight-hoodie-white.jpg",
-    "backImage": "/catalog-products/lightweight-hoodie-white.jpg",
-    "sideImage": "/catalog-products/lightweight-hoodie-white.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "White",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton jersey",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-011",
-    "stock": 28
-  },
-  {
-    "id": "graphic-back-hoodie-burgundy",
-    "name": "Graphic back hoodie · Burgundy",
-    "kind": "hoodie",
-    "color": "#704348",
-    "tag": "₹2,099",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/graphic-back-hoodie-burgundy.jpg",
-    "backImage": "/catalog-products/graphic-back-hoodie-burgundy.jpg",
-    "sideImage": "/catalog-products/graphic-back-hoodie-burgundy.jpg",
-    "price": 2099,
-    "compareAtPrice": 3099,
-    "shade": "Burgundy",
-    "category": "Hoodies",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-HOO-012",
-    "stock": 29
-  },
-  {
-    "id": "cotton-banyan-vest-sand",
-    "name": "Cotton banyan vest · Sand",
-    "kind": "tee",
-    "color": "#d6c8b3",
-    "tag": "₹399",
-    "description": "Cotton rib · Regular fit",
-    "details": [
-      "Cotton rib",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/cotton-banyan-vest-sand.jpg",
-    "backImage": "/catalog-products/cotton-banyan-vest-sand.jpg",
-    "sideImage": "/catalog-products/cotton-banyan-vest-sand.jpg",
+    "shade": "Orange",
+    "color": "#ed9225",
     "price": 399,
-    "compareAtPrice": 699,
-    "shade": "Sand",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton rib",
-    "fit": "Regular fit",
-    "sku": "VC-INN-001",
-    "stock": 18
-  },
-  {
-    "id": "everyday-trunk-ink",
-    "name": "Everyday trunk · Ink",
-    "kind": "tee",
-    "color": "#252827",
-    "tag": "₹349",
-    "description": "Cotton stretch · Regular fit",
-    "details": [
-      "Cotton stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/everyday-trunk-ink.jpg",
-    "backImage": "/catalog-products/everyday-trunk-ink.jpg",
-    "sideImage": "/catalog-products/everyday-trunk-ink.jpg",
-    "price": 349,
-    "compareAtPrice": 599,
-    "shade": "Ink",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-INN-002",
-    "stock": 19
-  },
-  {
-    "id": "classic-boxer-brief-moss",
-    "name": "Classic boxer brief · Moss",
-    "kind": "tee",
-    "color": "#59654d",
-    "tag": "₹399",
-    "description": "Cotton stretch · Regular fit",
-    "details": [
-      "Cotton stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/classic-boxer-brief-moss.jpg",
-    "backImage": "/catalog-products/classic-boxer-brief-moss.jpg",
-    "sideImage": "/catalog-products/classic-boxer-brief-moss.jpg",
-    "price": 399,
-    "compareAtPrice": 699,
-    "shade": "Moss",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-INN-003",
-    "stock": 20
-  },
-  {
-    "id": "performance-trunk-stone",
-    "name": "Performance trunk · Stone",
-    "kind": "tee",
-    "color": "#b9b5ad",
-    "tag": "₹449",
-    "description": "Modal blend · Regular fit",
-    "details": [
-      "Modal blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/performance-trunk-stone.jpg",
-    "backImage": "/catalog-products/performance-trunk-stone.jpg",
-    "sideImage": "/catalog-products/performance-trunk-stone.jpg",
-    "price": 449,
-    "compareAtPrice": 749,
-    "shade": "Stone",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Modal blend",
-    "fit": "Regular fit",
-    "sku": "VC-INN-004",
-    "stock": 21
-  },
-  {
-    "id": "ribbed-banyan-navy",
-    "name": "Ribbed banyan · Navy",
-    "kind": "tee",
-    "color": "#283b53",
-    "tag": "₹449",
-    "description": "Cotton rib · Regular fit",
-    "details": [
-      "Cotton rib",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/ribbed-banyan-navy.jpg",
-    "backImage": "/catalog-products/ribbed-banyan-navy.jpg",
-    "sideImage": "/catalog-products/ribbed-banyan-navy.jpg",
-    "price": 449,
-    "compareAtPrice": 749,
-    "shade": "Navy",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton rib",
-    "fit": "Regular fit",
-    "sku": "VC-INN-005",
-    "stock": 22
-  },
-  {
-    "id": "seamless-trunk-rust",
-    "name": "Seamless trunk · Rust",
-    "kind": "tee",
-    "color": "#a85e43",
-    "tag": "₹449",
-    "description": "Microfiber · Regular fit",
-    "details": [
-      "Microfiber",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/seamless-trunk-rust.jpg",
-    "backImage": "/catalog-products/seamless-trunk-rust.jpg",
-    "sideImage": "/catalog-products/seamless-trunk-rust.jpg",
-    "price": 449,
-    "compareAtPrice": 749,
-    "shade": "Rust",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Microfiber",
-    "fit": "Regular fit",
-    "sku": "VC-INN-006",
-    "stock": 23
-  },
-  {
-    "id": "printed-boxer-ecru",
-    "name": "Printed boxer · Ecru",
-    "kind": "tee",
-    "color": "#ebe5d8",
-    "tag": "₹499",
-    "description": "Cotton poplin · Regular fit",
-    "details": [
-      "Cotton poplin",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/printed-boxer-ecru.jpg",
-    "backImage": "/catalog-products/printed-boxer-ecru.jpg",
-    "sideImage": "/catalog-products/printed-boxer-ecru.jpg",
-    "price": 499,
     "compareAtPrice": 799,
-    "shade": "Ecru",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton poplin",
-    "fit": "Regular fit",
-    "sku": "VC-INN-007",
-    "stock": 24
-  },
-  {
-    "id": "air-knit-vest-blue",
-    "name": "Air-knit vest · Blue",
-    "kind": "tee",
-    "color": "#567491",
     "tag": "₹399",
-    "description": "Cotton mesh · Regular fit",
+    "description": "Cotton rich · Regular fit · Orange",
     "details": [
-      "Cotton mesh",
-      "Regular fit"
+      "Cotton rich",
+      "Regular fit",
+      "Orange"
     ],
-    "image": "/catalog-products/air-knit-vest-blue.jpg",
-    "backImage": "/catalog-products/air-knit-vest-blue.jpg",
-    "sideImage": "/catalog-products/air-knit-vest-blue.jpg",
-    "price": 399,
-    "compareAtPrice": 699,
-    "shade": "Blue",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton mesh",
+    "material": "Cotton rich",
     "fit": "Regular fit",
-    "sku": "VC-INN-008",
-    "stock": 25
+    "sizes": [],
+    "availability": "external",
+    "image": "/offers/symbol-b081bcrby4-0.webp",
+    "backImage": "/offers/symbol-b081bcrby4-1.webp",
+    "sideImage": "/offers/symbol-b081bcrby4-2.webp",
+    "featured": false,
+    "sku": "symbol-b081bcrby4",
+    "market": {
+      "store": "Amazon",
+      "url": "https://www.amazon.in/dp/B081BCRBY4",
+      "source": "https://pricehistory.app/p/amazon-brand-symbol-mens-solid-cotton-rich-ZwZvQvyp",
+      "rating": 3.8,
+      "votes": 1783,
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "long-leg-trunk-charcoal",
-    "name": "Long-leg trunk · Charcoal",
+    "id": "rare-rabbit-solid-casual-shirt-dey5b7",
+    "name": "Solid casual shirt",
+    "brand": "RARE RABBIT",
+    "category": "Shirts",
     "kind": "tee",
-    "color": "#4b4c4d",
-    "tag": "₹449",
-    "description": "Cotton stretch · Regular fit",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 999,
+    "compareAtPrice": 2799,
+    "tag": "₹999",
+    "description": "Cotton Blend · Regular fit · Grey",
     "details": [
-      "Cotton stretch",
-      "Regular fit"
+      "Cotton Blend",
+      "Regular fit",
+      "Grey"
     ],
-    "image": "/catalog-products/long-leg-trunk-charcoal.jpg",
-    "backImage": "/catalog-products/long-leg-trunk-charcoal.jpg",
-    "sideImage": "/catalog-products/long-leg-trunk-charcoal.jpg",
-    "price": 449,
-    "compareAtPrice": 749,
-    "shade": "Charcoal",
-    "category": "Innerwear",
+    "material": "Cotton Blend",
+    "fit": "Regular fit",
     "sizes": [
+      "XS",
       "S",
       "M",
       "L",
       "XL",
-      "XXL"
+      "XXL",
+      "3XL",
+      "4XL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/rare-rabbit-solid-casual-shirt-dey5b7-0.webp",
+    "backImage": "/offers/rare-rabbit-solid-casual-shirt-dey5b7-1.webp",
+    "sideImage": "/offers/rare-rabbit-solid-casual-shirt-dey5b7-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-INN-009",
-    "stock": 26
+    "sku": "rare-rabbit-solid-casual-shirt-dey5b7",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/rare-rabbit-men-solid-casual-grey-shirt/p/itm52aa2cc2fb33c?pid=SHTHMAQYYRDEY5B7",
+      "rating": 4.3,
+      "votes": 1023,
+      "reviewCount": 59,
+      "distribution": [
+        57,
+        28,
+        69,
+        276,
+        593
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Excellent super"
+        },
+        {
+          "stars": 5,
+          "text": "Very nice shirt."
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "essentials-vest-2-pack-olive",
-    "name": "Essentials vest 2-pack · Olive",
+    "id": "puma-polo-t-shirt-dznybz",
+    "name": "Polo T-shirt",
+    "brand": "PUMA",
+    "category": "T-shirts",
     "kind": "tee",
-    "color": "#7a8063",
-    "tag": "₹699",
-    "description": "Cotton rib · Regular fit",
-    "details": [
-      "Cotton rib",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/essentials-vest-2-pack-olive.jpg",
-    "backImage": "/catalog-products/essentials-vest-2-pack-olive.jpg",
-    "sideImage": "/catalog-products/essentials-vest-2-pack-olive.jpg",
-    "price": 699,
-    "compareAtPrice": 999,
-    "shade": "Olive",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton rib",
-    "fit": "Regular fit",
-    "sku": "VC-INN-010",
-    "stock": 27
-  },
-  {
-    "id": "trunk-2-pack-white",
-    "name": "Trunk 2-pack · White",
-    "kind": "tee",
-    "color": "#f2f0eb",
-    "tag": "₹649",
-    "description": "Cotton stretch · Regular fit",
-    "details": [
-      "Cotton stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/trunk-2-pack-white.jpg",
-    "backImage": "/catalog-products/trunk-2-pack-white.jpg",
-    "sideImage": "/catalog-products/trunk-2-pack-white.jpg",
-    "price": 649,
-    "compareAtPrice": 999,
-    "shade": "White",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-INN-011",
-    "stock": 28
-  },
-  {
-    "id": "comfort-boxer-brief-burgundy",
-    "name": "Comfort boxer brief · Burgundy",
-    "kind": "tee",
-    "color": "#704348",
-    "tag": "₹449",
-    "description": "Modal cotton · Regular fit",
-    "details": [
-      "Modal cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/comfort-boxer-brief-burgundy.jpg",
-    "backImage": "/catalog-products/comfort-boxer-brief-burgundy.jpg",
-    "sideImage": "/catalog-products/comfort-boxer-brief-burgundy.jpg",
-    "price": 449,
-    "compareAtPrice": 749,
-    "shade": "Burgundy",
-    "category": "Innerwear",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Modal cotton",
-    "fit": "Regular fit",
-    "sku": "VC-INN-012",
-    "stock": 29
-  },
-  {
-    "id": "tapered-track-pant-sand",
-    "name": "Tapered track pant · Sand",
-    "kind": "trouser",
-    "color": "#d6c8b3",
-    "tag": "₹1,299",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/tapered-track-pant-sand.jpg",
-    "backImage": "/catalog-products/tapered-track-pant-sand.jpg",
-    "sideImage": "/catalog-products/tapered-track-pant-sand.jpg",
-    "price": 1299,
+    "shade": "Beige",
+    "color": "#d3c3a6",
+    "price": 765,
     "compareAtPrice": 1999,
-    "shade": "Sand",
-    "category": "Track pants",
+    "tag": "₹765",
+    "description": "Cotton Blend · Slim fit · Beige",
+    "details": [
+      "Cotton Blend",
+      "Slim fit",
+      "Beige"
+    ],
+    "material": "Cotton Blend",
+    "fit": "Slim fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "availability": "external",
+    "image": "/offers/puma-polo-t-shirt-dznybz-0.webp",
+    "backImage": "/offers/puma-polo-t-shirt-dznybz-1.webp",
+    "sideImage": "/offers/puma-polo-t-shirt-dznybz-2.webp",
+    "featured": false,
+    "sku": "puma-polo-t-shirt-dznybz",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/puma-solid-men-polo-neck-beige-t-shirt/p/itm2ee8a85ab6538?pid=TSHHRV2ARTDZNYBZ",
+      "rating": 4.4,
+      "votes": 480,
+      "reviewCount": 23,
+      "distribution": [
+        15,
+        12,
+        34,
+        103,
+        316
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Good t shirt"
+        },
+        {
+          "stars": 5,
+          "text": "Excellent"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "levi-s-tapered-jeans-tkzsgy",
+    "name": "Tapered jeans",
+    "brand": "LEVI'S",
+    "category": "Jeans",
+    "kind": "tee",
+    "shade": "Dark Blue",
+    "color": "#1c2f58",
+    "price": 1078,
+    "compareAtPrice": 2999,
+    "tag": "₹1,078",
+    "description": "Cotton Lycra Blend · Tapered Fit · Dark Blue",
+    "details": [
+      "Cotton Lycra Blend",
+      "Tapered Fit",
+      "Dark Blue"
+    ],
+    "material": "Cotton Lycra Blend",
+    "fit": "Tapered Fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "availability": "external",
+    "image": "/offers/levi-s-tapered-jeans-tkzsgy-0.webp",
+    "backImage": "/offers/levi-s-tapered-jeans-tkzsgy-1.webp",
+    "sideImage": "/offers/levi-s-tapered-jeans-tkzsgy-2.webp",
+    "featured": false,
+    "sku": "levi-s-tapered-jeans-tkzsgy",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/levi-s-tapered-fit-men-dark-blue-jeans/p/itm64cafd2bf0cde?pid=JEAHZGT2DSTKZSGY",
+      "rating": 4.2,
+      "votes": 406,
+      "reviewCount": 14,
+      "distribution": [
+        28,
+        8,
+        41,
+        100,
+        229
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Product is very good excellent"
+        },
+        {
+          "stars": 5,
+          "text": "Excellent"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "kotty-relaxed-trousers-y4ywzx",
+    "name": "Relaxed trousers",
+    "brand": "KOTTY",
+    "category": "Trousers",
+    "kind": "tee",
+    "shade": "Beige",
+    "color": "#d3c3a6",
+    "price": 435,
+    "compareAtPrice": 1999,
+    "tag": "₹435",
+    "description": "Cotton Blend · Relaxed fit · Beige",
+    "details": [
+      "Cotton Blend",
+      "Relaxed fit",
+      "Beige"
+    ],
+    "material": "Cotton Blend",
+    "fit": "Relaxed fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "availability": "external",
+    "image": "/offers/kotty-relaxed-trousers-y4ywzx-0.webp",
+    "backImage": "/offers/kotty-relaxed-trousers-y4ywzx-1.webp",
+    "sideImage": "/offers/kotty-relaxed-trousers-y4ywzx-2.webp",
+    "featured": false,
+    "sku": "kotty-relaxed-trousers-y4ywzx",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/kotty-relaxed-men-beige-trousers/p/itm02e15f4865929?pid=TROHNUGA2UY4YWZX",
+      "rating": 4,
+      "votes": 1486,
+      "reviewCount": 190,
+      "distribution": [
+        152,
+        60,
+        158,
+        371,
+        745
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Good fit"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "cantabil-quilted-jacket-zg2qyy",
+    "name": "Quilted jacket",
+    "brand": "CANTABIL",
+    "category": "Jackets",
+    "kind": "tee",
+    "shade": "Blue",
+    "color": "#5382ad",
+    "price": 1629,
+    "compareAtPrice": 6499,
+    "tag": "₹1,629",
+    "description": "Nylon · Regular fit · Blue",
+    "details": [
+      "Nylon",
+      "Regular fit",
+      "Blue"
+    ],
+    "material": "Nylon",
+    "fit": "Regular fit",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/cantabil-quilted-jacket-zg2qyy-0.webp",
+    "backImage": "/offers/cantabil-quilted-jacket-zg2qyy-1.webp",
+    "sideImage": "/offers/cantabil-quilted-jacket-zg2qyy-2.webp",
+    "featured": false,
+    "sku": "cantabil-quilted-jacket-zg2qyy",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/cantabil-full-sleeve-solid-men-jacket/p/itm476575d8d578f?pid=JCKH4K3AVRZG2QYY",
+      "rating": 4,
+      "votes": 52,
+      "reviewCount": 3,
+      "distribution": [
+        9,
+        1,
+        4,
+        5,
+        33
+      ],
+      "reviews": [
+        {
+          "stars": 1,
+          "text": "Fabric and Stitch Quality is very low."
+        },
+        {
+          "stars": 1,
+          "text": "Poor quality"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "loomzy-solid-hoodie-u4tygj",
+    "name": "Solid hoodie",
+    "brand": "loomzy",
+    "category": "Hoodies",
+    "kind": "tee",
+    "shade": "Black",
+    "color": "#212121",
+    "price": 448,
+    "compareAtPrice": 1999,
+    "tag": "₹448",
+    "description": "Fleece · Black",
+    "details": [
+      "Fleece",
+      "Black"
+    ],
+    "material": "Fleece",
+    "fit": "",
     "sizes": [
       "S",
       "M",
@@ -2314,197 +647,171 @@
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/loomzy-solid-hoodie-u4tygj-0.webp",
+    "backImage": "/offers/loomzy-solid-hoodie-u4tygj-1.webp",
+    "sideImage": "/offers/loomzy-solid-hoodie-u4tygj-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-001",
-    "stock": 18
+    "sku": "loomzy-solid-hoodie-u4tygj",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/loomzy-full-sleeve-solid-men-sweatshirt/p/itm01705499d06f0?pid=SWSHRNJ8JYU4TYGJ",
+      "rating": 4,
+      "votes": 343,
+      "reviewCount": 95,
+      "distribution": [
+        37,
+        24,
+        31,
+        55,
+        196
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "looks decent and fabric is soft and smooth texture and…"
+        },
+        {
+          "stars": 5,
+          "text": "Very good quality hoodies Fabric is very comfortable and very…"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "relaxed-jogger-ink",
-    "name": "Relaxed jogger · Ink",
-    "kind": "trouser",
-    "color": "#252827",
-    "tag": "₹1,499",
-    "description": "Cotton fleece · Regular fit",
-    "details": [
-      "Cotton fleece",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/relaxed-jogger-ink.jpg",
-    "backImage": "/catalog-products/relaxed-jogger-ink.jpg",
-    "sideImage": "/catalog-products/relaxed-jogger-ink.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "Ink",
+    "id": "reebok-track-pants-dm5s9s",
+    "name": "Track pants",
+    "brand": "REEBOK",
     "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-002",
-    "stock": 19
-  },
-  {
-    "id": "performance-track-pant-moss",
-    "name": "Performance track pant · Moss",
-    "kind": "trouser",
-    "color": "#59654d",
-    "tag": "₹1,399",
-    "description": "Polyester stretch · Regular fit",
-    "details": [
-      "Polyester stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/performance-track-pant-moss.jpg",
-    "backImage": "/catalog-products/performance-track-pant-moss.jpg",
-    "sideImage": "/catalog-products/performance-track-pant-moss.jpg",
-    "price": 1399,
-    "compareAtPrice": 2099,
-    "shade": "Moss",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester stretch",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-003",
-    "stock": 20
-  },
-  {
-    "id": "straight-leg-jogger-stone",
-    "name": "Straight-leg jogger · Stone",
-    "kind": "trouser",
-    "color": "#b9b5ad",
-    "tag": "₹1,499",
-    "description": "Cotton terry · Regular fit",
-    "details": [
-      "Cotton terry",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/straight-leg-jogger-stone.jpg",
-    "backImage": "/catalog-products/straight-leg-jogger-stone.jpg",
-    "sideImage": "/catalog-products/straight-leg-jogger-stone.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "Stone",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton terry",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-004",
-    "stock": 21
-  },
-  {
-    "id": "zip-cuff-track-pant-navy",
-    "name": "Zip-cuff track pant · Navy",
-    "kind": "trouser",
-    "color": "#283b53",
-    "tag": "₹1,499",
-    "description": "Polyester blend · Regular fit",
-    "details": [
-      "Polyester blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/zip-cuff-track-pant-navy.jpg",
-    "backImage": "/catalog-products/zip-cuff-track-pant-navy.jpg",
-    "sideImage": "/catalog-products/zip-cuff-track-pant-navy.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "Navy",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester blend",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-005",
-    "stock": 22
-  },
-  {
-    "id": "french-terry-jogger-rust",
-    "name": "French terry jogger · Rust",
-    "kind": "trouser",
-    "color": "#a85e43",
-    "tag": "₹1,599",
-    "description": "Cotton terry · Regular fit",
-    "details": [
-      "Cotton terry",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/french-terry-jogger-rust.jpg",
-    "backImage": "/catalog-products/french-terry-jogger-rust.jpg",
-    "sideImage": "/catalog-products/french-terry-jogger-rust.jpg",
-    "price": 1599,
-    "compareAtPrice": 2399,
-    "shade": "Rust",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton terry",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-006",
-    "stock": 23
-  },
-  {
-    "id": "lightweight-training-pant-ecru",
-    "name": "Lightweight training pant · Ecru",
-    "kind": "trouser",
-    "color": "#ebe5d8",
-    "tag": "₹1,199",
-    "description": "Polyester · Regular fit",
-    "details": [
-      "Polyester",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/lightweight-training-pant-ecru.jpg",
-    "backImage": "/catalog-products/lightweight-training-pant-ecru.jpg",
-    "sideImage": "/catalog-products/lightweight-training-pant-ecru.jpg",
+    "kind": "tee",
+    "shade": "Green",
+    "color": "#385d48",
     "price": 1199,
-    "compareAtPrice": 1799,
-    "shade": "Ecru",
-    "category": "Track pants",
+    "compareAtPrice": 1999,
+    "tag": "₹1,199",
+    "description": "Cotton Blend · Green",
+    "details": [
+      "Cotton Blend",
+      "Green"
+    ],
+    "material": "Cotton Blend",
+    "fit": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/reebok-track-pants-dm5s9s-0.webp",
+    "backImage": "/offers/reebok-track-pants-dm5s9s-1.webp",
+    "sideImage": "/offers/reebok-track-pants-dm5s9s-2.webp",
+    "featured": false,
+    "sku": "reebok-track-pants-dm5s9s",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/reebok-solid-men-green-track-pants/p/itm192be83531d47?pid=TKPHZFNEUYDM5S9S",
+      "rating": 4.3,
+      "votes": 12,
+      "reviewCount": 1,
+      "distribution": [
+        0,
+        0,
+        2,
+        4,
+        6
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Decent Product"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "bellstone-cargo-shorts-myy4us",
+    "name": "Cargo shorts",
+    "brand": "BELLSTONE",
+    "category": "Shorts",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 403,
+    "compareAtPrice": 1499,
+    "tag": "₹403",
+    "description": "Pure Cotton · Loose fit · Grey",
+    "details": [
+      "Pure Cotton",
+      "Loose fit",
+      "Grey"
+    ],
+    "material": "Pure Cotton",
+    "fit": "Loose fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "availability": "external",
+    "image": "/offers/bellstone-cargo-shorts-myy4us-0.webp",
+    "backImage": "/offers/bellstone-cargo-shorts-myy4us-1.webp",
+    "sideImage": "/offers/bellstone-cargo-shorts-myy4us-2.webp",
+    "featured": false,
+    "sku": "bellstone-cargo-shorts-myy4us",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/bellstone-solid-men-grey-cargo-shorts/p/itm2b833c359ca61?pid=SRTHHFUMMPMYY4US",
+      "rating": 3.8,
+      "votes": 1115,
+      "reviewCount": 96,
+      "distribution": [
+        149,
+        60,
+        149,
+        247,
+        510
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Nice"
+        },
+        {
+          "stars": 1,
+          "text": "Not comfort"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "vdlooks-striped-casual-shirt-6drmwz",
+    "name": "Striped casual shirt",
+    "brand": "vdlooks",
+    "category": "Shirts",
+    "kind": "tee",
+    "shade": "Multicolor",
+    "color": "#94858c",
+    "price": 298,
+    "compareAtPrice": 1999,
+    "tag": "₹298",
+    "description": "Cotton Blend · Regular fit · Multicolor",
+    "details": [
+      "Cotton Blend",
+      "Regular fit",
+      "Multicolor"
+    ],
+    "material": "Cotton Blend",
+    "fit": "Regular fit",
     "sizes": [
       "S",
       "M",
@@ -2512,98 +819,224 @@
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/vdlooks-striped-casual-shirt-6drmwz-0.webp",
+    "backImage": "/offers/vdlooks-striped-casual-shirt-6drmwz-1.webp",
+    "sideImage": "/offers/vdlooks-striped-casual-shirt-6drmwz-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-007",
-    "stock": 24
+    "sku": "vdlooks-striped-casual-shirt-6drmwz",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/vdlooks-men-striped-casual-multicolor-shirt/p/itm5ff17013ff7e3?pid=SHTHNHGUUA6DRMWZ",
+      "rating": 3.9,
+      "votes": 2443,
+      "reviewCount": 186,
+      "distribution": [
+        328,
+        141,
+        286,
+        456,
+        1232
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Great quality product...💗💗"
+        },
+        {
+          "stars": 3,
+          "text": "Not a embroidery pls check and buy"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "cargo-jogger-blue",
-    "name": "Cargo jogger · Blue",
-    "kind": "trouser",
-    "color": "#567491",
-    "tag": "₹1,699",
-    "description": "Cotton blend · Regular fit",
+    "id": "arete-fashions-graphic-crew-neck-t-shirt-t8mwz3",
+    "name": "Graphic crew-neck T-shirt",
+    "brand": "ARETE Fashions",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "White",
+    "color": "#f5f4f2",
+    "price": 603,
+    "compareAtPrice": 899,
+    "tag": "₹603",
+    "description": "Pure Cotton · Oversized fit · White",
     "details": [
-      "Cotton blend",
-      "Regular fit"
+      "Pure Cotton",
+      "Oversized fit",
+      "White"
     ],
-    "image": "/catalog-products/cargo-jogger-blue.jpg",
-    "backImage": "/catalog-products/cargo-jogger-blue.jpg",
-    "sideImage": "/catalog-products/cargo-jogger-blue.jpg",
-    "price": 1699,
-    "compareAtPrice": 2599,
+    "material": "Pure Cotton",
+    "fit": "Oversized fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/arete-fashions-graphic-crew-neck-t-shirt-t8mwz3-0.webp",
+    "backImage": "/offers/arete-fashions-graphic-crew-neck-t-shirt-t8mwz3-1.webp",
+    "sideImage": "/offers/arete-fashions-graphic-crew-neck-t-shirt-t8mwz3-2.webp",
+    "featured": false,
+    "sku": "arete-fashions-graphic-crew-neck-t-shirt-t8mwz3",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/arete-fashions-graphic-print-men-crew-neck-white-t-shirt/p/itm9a8db74375c43?pid=TSHHSTRHEZT8MWZ3",
+      "rating": 4.6,
+      "votes": 32,
+      "reviewCount": 3,
+      "distribution": [
+        2,
+        0,
+        0,
+        6,
+        24
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Best for this price"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "the-indian-garage-co-straight-jeans-pgtdxh",
+    "name": "Straight jeans",
+    "brand": "The Indian Garage Co.",
+    "category": "Jeans",
+    "kind": "tee",
     "shade": "Blue",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-008",
-    "stock": 25
-  },
-  {
-    "id": "slim-track-pant-charcoal",
-    "name": "Slim track pant · Charcoal",
-    "kind": "trouser",
-    "color": "#4b4c4d",
-    "tag": "₹1,399",
-    "description": "Polyester stretch · Regular fit",
+    "color": "#5382ad",
+    "price": 623,
+    "compareAtPrice": 2449,
+    "tag": "₹623",
+    "description": "Cotton Lycra Blend · Straight Fit · Blue",
     "details": [
-      "Polyester stretch",
-      "Regular fit"
+      "Cotton Lycra Blend",
+      "Straight Fit",
+      "Blue"
     ],
-    "image": "/catalog-products/slim-track-pant-charcoal.jpg",
-    "backImage": "/catalog-products/slim-track-pant-charcoal.jpg",
-    "sideImage": "/catalog-products/slim-track-pant-charcoal.jpg",
-    "price": 1399,
-    "compareAtPrice": 2099,
-    "shade": "Charcoal",
-    "category": "Track pants",
+    "material": "Cotton Lycra Blend",
+    "fit": "Straight Fit",
     "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/the-indian-garage-co-straight-jeans-pgtdxh-0.webp",
+    "backImage": "/offers/the-indian-garage-co-straight-jeans-pgtdxh-1.webp",
+    "sideImage": "/offers/the-indian-garage-co-straight-jeans-pgtdxh-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester stretch",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-009",
-    "stock": 26
+    "sku": "the-indian-garage-co-straight-jeans-pgtdxh",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/indian-garage-co-straight-fit-men-blue-jeans/p/itm76b3ba4be5c62?pid=JEAHF8BXPYPGTDXH",
+      "rating": 4.1,
+      "votes": 149,
+      "reviewCount": 5,
+      "distribution": [
+        8,
+        6,
+        15,
+        47,
+        73
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "everyday-sweatpant-olive",
-    "name": "Everyday sweatpant · Olive",
-    "kind": "trouser",
-    "color": "#7a8063",
-    "tag": "₹1,399",
-    "description": "Cotton fleece · Regular fit",
+    "id": "el-cielo-regular-trousers-ehudhx",
+    "name": "Regular trousers",
+    "brand": "El Cielo",
+    "category": "Trousers",
+    "kind": "tee",
+    "shade": "Beige",
+    "color": "#d3c3a6",
+    "price": 497,
+    "compareAtPrice": 1299,
+    "tag": "₹497",
+    "description": "Cotton Blend · Regular Fit · Beige",
     "details": [
-      "Cotton fleece",
-      "Regular fit"
+      "Cotton Blend",
+      "Regular Fit",
+      "Beige"
     ],
-    "image": "/catalog-products/everyday-sweatpant-olive.jpg",
-    "backImage": "/catalog-products/everyday-sweatpant-olive.jpg",
-    "sideImage": "/catalog-products/everyday-sweatpant-olive.jpg",
-    "price": 1399,
-    "compareAtPrice": 2099,
-    "shade": "Olive",
-    "category": "Track pants",
+    "material": "Cotton Blend",
+    "fit": "Regular Fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36",
+      "38"
+    ],
+    "availability": "external",
+    "image": "/offers/el-cielo-regular-trousers-ehudhx-0.webp",
+    "backImage": "/offers/el-cielo-regular-trousers-ehudhx-1.webp",
+    "sideImage": "/offers/el-cielo-regular-trousers-ehudhx-2.webp",
+    "featured": false,
+    "sku": "el-cielo-regular-trousers-ehudhx",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/el-cielo-regular-fit-men-beige-trousers/p/itm9089d81cb80d5?pid=TROGEJJ6WZEHUDHX",
+      "rating": 3.8,
+      "votes": 148550,
+      "reviewCount": 8149,
+      "distribution": [
+        18992,
+        9179,
+        18783,
+        32302,
+        69294
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Quality is good and nice product"
+        },
+        {
+          "stars": 5,
+          "text": "Size and quantity will be good at this price"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "plus91-colour-block-jacket-jkfktq",
+    "name": "Colour-block jacket",
+    "brand": "Plus91",
+    "category": "Jackets",
+    "kind": "tee",
+    "shade": "Multicolor",
+    "color": "#94858c",
+    "price": 483,
+    "compareAtPrice": 2999,
+    "tag": "₹483",
+    "description": "Nylon · Multicolor",
+    "details": [
+      "Nylon",
+      "Multicolor"
+    ],
+    "material": "Nylon",
+    "fit": "",
     "sizes": [
       "S",
       "M",
@@ -2611,65 +1044,574 @@
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/plus91-colour-block-jacket-jkfktq-0.webp",
+    "backImage": "/offers/plus91-colour-block-jacket-jkfktq-1.webp",
+    "sideImage": "/offers/plus91-colour-block-jacket-jkfktq-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton fleece",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-010",
-    "stock": 27
+    "sku": "plus91-colour-block-jacket-jkfktq",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/plus91-full-sleeve-colorblock-men-jacket/p/itm744221be4e11a?pid=JCKHPXYWZNJKFKTQ",
+      "rating": 3.7,
+      "votes": 7474,
+      "reviewCount": 401,
+      "distribution": [
+        1398,
+        547,
+        803,
+        1000,
+        3726
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Good product 💯"
+        },
+        {
+          "stars": 5,
+          "text": "Nice product."
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "panel-track-pant-white",
-    "name": "Panel track pant · White",
-    "kind": "trouser",
-    "color": "#f2f0eb",
-    "tag": "₹1,499",
-    "description": "Polyester · Regular fit",
+    "id": "tripr-graphic-hoodie-kegpnq",
+    "name": "Graphic hoodie",
+    "brand": "TRIPR",
+    "category": "Hoodies",
+    "kind": "tee",
+    "shade": "Dark Green",
+    "color": "#253d2d",
+    "price": 828,
+    "compareAtPrice": 1999,
+    "tag": "₹828",
+    "description": "Cotton Blend · Dark Green",
+    "details": [
+      "Cotton Blend",
+      "Dark Green"
+    ],
+    "material": "Cotton Blend",
+    "fit": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/tripr-graphic-hoodie-kegpnq-0.webp",
+    "backImage": "/offers/tripr-graphic-hoodie-kegpnq-1.webp",
+    "sideImage": "/offers/tripr-graphic-hoodie-kegpnq-2.webp",
+    "featured": false,
+    "sku": "tripr-graphic-hoodie-kegpnq",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/tripr-full-sleeve-graphic-print-men-sweatshirt/p/itm84e3780acac49?pid=SWSHSHMGQWKEGPNQ",
+      "rating": 4,
+      "votes": 2827,
+      "reviewCount": 197,
+      "distribution": [
+        323,
+        161,
+        287,
+        478,
+        1578
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Thanks Flipkart.... 💙✨"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "keesun-striped-track-pants-n5uvnj",
+    "name": "Striped track pants",
+    "brand": "KEESUN",
+    "category": "Track pants",
+    "kind": "tee",
+    "shade": "Beige",
+    "color": "#d3c3a6",
+    "price": 326,
+    "compareAtPrice": 1999,
+    "tag": "₹326",
+    "description": "Acrylic Blend · Beige",
+    "details": [
+      "Acrylic Blend",
+      "Beige"
+    ],
+    "material": "Acrylic Blend",
+    "fit": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/keesun-striped-track-pants-n5uvnj-0.webp",
+    "backImage": "/offers/keesun-striped-track-pants-n5uvnj-1.webp",
+    "sideImage": "/offers/keesun-striped-track-pants-n5uvnj-2.webp",
+    "featured": false,
+    "sku": "keesun-striped-track-pants-n5uvnj",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/keesun-striped-men-beige-track-pants/p/itmf106531cde0ea?pid=TKPHM2EGE4N5UVNJ",
+      "rating": 4,
+      "votes": 2447,
+      "reviewCount": 160,
+      "distribution": [
+        239,
+        94,
+        301,
+        677,
+        1136
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "the quality is nice but the size is smaller to…"
+        },
+        {
+          "stars": 5,
+          "text": "Low material"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "coastal-clothier-cargo-shorts-pack-of-2-phgpju",
+    "name": "Cargo shorts – Pack of 2",
+    "brand": "coastal clothier",
+    "category": "Shorts",
+    "kind": "tee",
+    "shade": "Black, Grey",
+    "color": "#212121",
+    "price": 489,
+    "compareAtPrice": 1499,
+    "tag": "₹489",
+    "description": "Polyester · Regular fit · Black, Grey",
     "details": [
       "Polyester",
-      "Regular fit"
+      "Regular fit",
+      "Black, Grey"
     ],
-    "image": "/catalog-products/panel-track-pant-white.jpg",
-    "backImage": "/catalog-products/panel-track-pant-white.jpg",
-    "sideImage": "/catalog-products/panel-track-pant-white.jpg",
-    "price": 1499,
-    "compareAtPrice": 2299,
-    "shade": "White",
-    "category": "Track pants",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
     "material": "Polyester",
     "fit": "Regular fit",
-    "sku": "VC-TRA-011",
-    "stock": 28
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/coastal-clothier-cargo-shorts-pack-of-2-phgpju-0.webp",
+    "backImage": "/offers/coastal-clothier-cargo-shorts-pack-of-2-phgpju-1.webp",
+    "sideImage": "/offers/coastal-clothier-cargo-shorts-pack-of-2-phgpju-2.webp",
+    "featured": false,
+    "sku": "coastal-clothier-cargo-shorts-pack-of-2-phgpju",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/coastal-clothier-solid-men-black-grey-cargo-shorts/p/itmc38bf2789f55f?pid=SRTHPQKQZAPHGPJU",
+      "rating": 3.9,
+      "votes": 229,
+      "reviewCount": 10,
+      "distribution": [
+        25,
+        11,
+        29,
+        54,
+        110
+      ],
+      "reviews": [
+        {
+          "stars": 1,
+          "text": "Cloth quality very bad"
+        },
+        {
+          "stars": 5,
+          "text": "good go for it"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "tapered-lounge-pant-burgundy",
-    "name": "Tapered lounge pant · Burgundy",
-    "kind": "trouser",
-    "color": "#704348",
-    "tag": "₹1,299",
-    "description": "Cotton modal · Regular fit",
+    "id": "spoque-textured-casual-shirt-ymzztn",
+    "name": "Textured casual shirt",
+    "brand": "SPOQUE",
+    "category": "Shirts",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 328,
+    "compareAtPrice": 1499,
+    "tag": "₹328",
+    "description": "Polycotton · Regular fit · Grey",
     "details": [
-      "Cotton modal",
-      "Regular fit"
+      "Polycotton",
+      "Regular fit",
+      "Grey"
     ],
-    "image": "/catalog-products/tapered-lounge-pant-burgundy.jpg",
-    "backImage": "/catalog-products/tapered-lounge-pant-burgundy.jpg",
-    "sideImage": "/catalog-products/tapered-lounge-pant-burgundy.jpg",
-    "price": 1299,
-    "compareAtPrice": 1999,
-    "shade": "Burgundy",
+    "material": "Polycotton",
+    "fit": "Regular fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "availability": "external",
+    "image": "/offers/spoque-textured-casual-shirt-ymzztn-0.webp",
+    "backImage": "/offers/spoque-textured-casual-shirt-ymzztn-1.webp",
+    "sideImage": "/offers/spoque-textured-casual-shirt-ymzztn-2.webp",
+    "featured": false,
+    "sku": "spoque-textured-casual-shirt-ymzztn",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/spoque-men-self-design-casual-grey-shirt/p/itm6654713c76d6f?pid=SHTHGGF7CZYMZZTN",
+      "rating": 4.1,
+      "votes": 5836,
+      "reviewCount": 334,
+      "distribution": [
+        459,
+        231,
+        618,
+        1336,
+        3192
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Good Quality"
+        },
+        {
+          "stars": 5,
+          "text": "Value for money"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "aachipan-colour-block-polo-jm6frx",
+    "name": "Colour-block polo",
+    "brand": "AACHIPAN",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "Dark Blue",
+    "color": "#1c2f58",
+    "price": 310,
+    "compareAtPrice": 699,
+    "tag": "₹310",
+    "description": "Pure Cotton · Regular fit · Dark Blue",
+    "details": [
+      "Pure Cotton",
+      "Regular fit",
+      "Dark Blue"
+    ],
+    "material": "Pure Cotton",
+    "fit": "Regular fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/aachipan-colour-block-polo-jm6frx-0.webp",
+    "backImage": "/offers/aachipan-colour-block-polo-jm6frx-1.webp",
+    "sideImage": "/offers/aachipan-colour-block-polo-jm6frx-2.webp",
+    "featured": false,
+    "sku": "aachipan-colour-block-polo-jm6frx",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/aachipan-colorblock-men-polo-neck-dark-blue-t-shirt/p/itm0054fcd5a5182?pid=TSHHR5AYYKJM6FRX",
+      "rating": 3.9,
+      "votes": 274,
+      "reviewCount": 12,
+      "distribution": [
+        30,
+        15,
+        32,
+        62,
+        135
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Nice product colour"
+        },
+        {
+          "stars": 5,
+          "text": "Good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "high-denim-straight-jeans-kr2sxh",
+    "name": "Straight jeans",
+    "brand": "HIGH DENIM",
+    "category": "Jeans",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 469,
+    "compareAtPrice": 2499,
+    "tag": "₹469",
+    "description": "Denim · Straight Fit · Grey",
+    "details": [
+      "Denim",
+      "Straight Fit",
+      "Grey"
+    ],
+    "material": "Denim",
+    "fit": "Straight Fit",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "availability": "external",
+    "image": "/offers/high-denim-straight-jeans-kr2sxh-0.webp",
+    "backImage": "/offers/high-denim-straight-jeans-kr2sxh-1.webp",
+    "sideImage": "/offers/high-denim-straight-jeans-kr2sxh-2.webp",
+    "featured": false,
+    "sku": "high-denim-straight-jeans-kr2sxh",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/high-denim-straight-fit-men-grey-jeans/p/itmf776184d6cd39?pid=JEAHJT3639KR2SXH",
+      "rating": 3.8,
+      "votes": 6533,
+      "reviewCount": 380,
+      "distribution": [
+        855,
+        376,
+        861,
+        1384,
+        3057
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Super ⚡"
+        },
+        {
+          "stars": 3,
+          "text": "Perfect"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "hustlewell-loose-trousers-ddznuq",
+    "name": "Loose trousers",
+    "brand": "HUSTLEWELL",
+    "category": "Trousers",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 286,
+    "compareAtPrice": 2799,
+    "tag": "₹286",
+    "description": "Cotton Blend · Loose Fit · Grey",
+    "details": [
+      "Cotton Blend",
+      "Loose Fit",
+      "Grey"
+    ],
+    "material": "Cotton Blend",
+    "fit": "Loose Fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "availability": "external",
+    "image": "/offers/hustlewell-loose-trousers-ddznuq-0.webp",
+    "backImage": "/offers/hustlewell-loose-trousers-ddznuq-1.webp",
+    "sideImage": "/offers/hustlewell-loose-trousers-ddznuq-2.webp",
+    "featured": false,
+    "sku": "hustlewell-loose-trousers-ddznuq",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/hustlewell-loose-fit-men-grey-trousers/p/itm6fa51a5f780ed?pid=TROHMP8WYPDDZNUQ",
+      "rating": 3.7,
+      "votes": 2305,
+      "reviewCount": 191,
+      "distribution": [
+        385,
+        134,
+        310,
+        459,
+        1017
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "OVERALL GOOD😊"
+        },
+        {
+          "stars": 4,
+          "text": "This product is very nice but this is for daily…"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "motrex-appliqu-jacket-zk4wx6",
+    "name": "Appliqué jacket",
+    "brand": "motrex",
+    "category": "Jackets",
+    "kind": "tee",
+    "shade": "White, Red",
+    "color": "#f5f4f2",
+    "price": 483,
+    "compareAtPrice": 2599,
+    "tag": "₹483",
+    "description": "Polyester · Regular fit · White, Red",
+    "details": [
+      "Polyester",
+      "Regular fit",
+      "White, Red"
+    ],
+    "material": "Polyester",
+    "fit": "Regular fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL",
+      "5XL"
+    ],
+    "availability": "external",
+    "image": "/offers/motrex-appliqu-jacket-zk4wx6-0.webp",
+    "backImage": "/offers/motrex-appliqu-jacket-zk4wx6-1.webp",
+    "sideImage": "/offers/motrex-appliqu-jacket-zk4wx6-2.webp",
+    "featured": false,
+    "sku": "motrex-appliqu-jacket-zk4wx6",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/motrex-full-sleeve-applique-men-jacket/p/itm4e806a0bcb999?pid=JCKGUHRKWKZK4WX6",
+      "rating": 3.9,
+      "votes": 52880,
+      "reviewCount": 2570,
+      "distribution": [
+        7082,
+        3110,
+        4958,
+        8311,
+        29419
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Very good jacket 👍"
+        },
+        {
+          "stars": 4,
+          "text": "Good product,👍"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "m2hit-printed-zip-hoodie-xkvayz",
+    "name": "Printed zip hoodie",
+    "brand": "M2HIT",
+    "category": "Hoodies",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 448,
+    "compareAtPrice": 1299,
+    "tag": "₹448",
+    "description": "Cotton Blend · Grey",
+    "details": [
+      "Cotton Blend",
+      "Grey"
+    ],
+    "material": "Cotton Blend",
+    "fit": "",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/m2hit-printed-zip-hoodie-xkvayz-0.webp",
+    "backImage": "/offers/m2hit-printed-zip-hoodie-xkvayz-1.webp",
+    "sideImage": "/offers/m2hit-printed-zip-hoodie-xkvayz-2.webp",
+    "featured": false,
+    "sku": "m2hit-printed-zip-hoodie-xkvayz",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/m2hit-full-sleeve-printed-men-sweatshirt/p/itm96cfa2c61e842?pid=SWSHPTHWG9XKVAYZ",
+      "rating": 3.8,
+      "votes": 627,
+      "reviewCount": 35,
+      "distribution": [
+        80,
+        35,
+        77,
+        144,
+        291
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Very nice 👍"
+        },
+        {
+          "stars": 3,
+          "text": "Not so good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "paralians-striped-track-pants-hhgagx",
+    "name": "Striped track pants",
+    "brand": "Paralians",
     "category": "Track pants",
+    "kind": "tee",
+    "shade": "Black",
+    "color": "#212121",
+    "price": 278,
+    "compareAtPrice": 1299,
+    "tag": "₹278",
+    "description": "Polyester · Black",
+    "details": [
+      "Polyester",
+      "Black"
+    ],
+    "material": "Polyester",
+    "fit": "",
     "sizes": [
       "S",
       "M",
@@ -2677,329 +1619,402 @@
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/paralians-striped-track-pants-hhgagx-0.webp",
+    "backImage": "/offers/paralians-striped-track-pants-hhgagx-1.webp",
+    "sideImage": "/offers/paralians-striped-track-pants-hhgagx-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton modal",
-    "fit": "Regular fit",
-    "sku": "VC-TRA-012",
-    "stock": 29
+    "sku": "paralians-striped-track-pants-hhgagx",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/paralians-striped-men-black-track-pants/p/itm22fbcfdfbd744?pid=TKPHHPKYKJHHGAGX",
+      "rating": 3.8,
+      "votes": 5268,
+      "reviewCount": 300,
+      "distribution": [
+        666,
+        294,
+        699,
+        1145,
+        2464
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "According to the price it's best..."
+        },
+        {
+          "stars": 5,
+          "text": "Everything better"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "relaxed-straight-jeans-sand",
-    "name": "Relaxed straight jeans · Sand",
-    "kind": "trouser",
-    "color": "#d6c8b3",
-    "tag": "₹2,299",
-    "description": "Cotton denim · Regular fit",
+    "id": "adrenex-training-shorts-pack-of-2-vm79ep",
+    "name": "Training shorts – Pack of 2",
+    "brand": "Adrenex",
+    "category": "Shorts",
+    "kind": "tee",
+    "shade": "Black, Orange",
+    "color": "#212121",
+    "price": 278,
+    "compareAtPrice": 1499,
+    "tag": "₹278",
+    "description": "Lycra Blend · Black, Orange",
     "details": [
-      "Cotton denim",
-      "Regular fit"
+      "Lycra Blend",
+      "Black, Orange"
     ],
-    "image": "/catalog-products/relaxed-straight-jeans-sand.jpg",
-    "backImage": "/catalog-products/relaxed-straight-jeans-sand.jpg",
-    "sideImage": "/catalog-products/relaxed-straight-jeans-sand.jpg",
-    "price": 2299,
-    "compareAtPrice": 3499,
-    "shade": "Sand",
+    "material": "Lycra Blend",
+    "fit": "",
+    "sizes": [
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL"
+    ],
+    "availability": "external",
+    "image": "/offers/adrenex-training-shorts-pack-of-2-vm79ep-0.webp",
+    "backImage": "/offers/adrenex-training-shorts-pack-of-2-vm79ep-1.webp",
+    "sideImage": "/offers/adrenex-training-shorts-pack-of-2-vm79ep-2.webp",
+    "featured": false,
+    "sku": "adrenex-training-shorts-pack-of-2-vm79ep",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/adrenex-solid-men-black-orange-basic-shorts/p/itm8f675cd56bbb8?pid=SRTHK3QMBXVM79EP",
+      "rating": 3.7,
+      "votes": 101357,
+      "reviewCount": 5332,
+      "distribution": [
+        12441,
+        7693,
+        15913,
+        23021,
+        42289
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Superb product"
+        },
+        {
+          "stars": 5,
+          "text": "Good quality. 👌👌."
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "nortex-embroidered-shirt-ctuyby",
+    "name": "Embroidered shirt",
+    "brand": "Nortex",
+    "category": "Shirts",
+    "kind": "tee",
+    "shade": "Cream",
+    "color": "#f6ead5",
+    "price": 349,
+    "compareAtPrice": 2999,
+    "tag": "₹349",
+    "description": "Pure Cotton · Regular fit · Cream",
+    "details": [
+      "Pure Cotton",
+      "Regular fit",
+      "Cream"
+    ],
+    "material": "Pure Cotton",
+    "fit": "Regular fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/nortex-embroidered-shirt-ctuyby-0.webp",
+    "backImage": "/offers/nortex-embroidered-shirt-ctuyby-1.webp",
+    "sideImage": "/offers/nortex-embroidered-shirt-ctuyby-1.webp",
+    "featured": false,
+    "sku": "nortex-embroidered-shirt-ctuyby",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/nortex-men-embroidered-casual-cream-shirt/p/itm72f37dc0b24a0?pid=SHTHNZXUNECTUYBY",
+      "rating": 4.1,
+      "votes": 1485,
+      "reviewCount": 660,
+      "distribution": [
+        202,
+        82,
+        117,
+        115,
+        969
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Fitting are good👍🤧"
+        },
+        {
+          "stars": 5,
+          "text": "This is the perfect shirt for dinners or social outings.…"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "trillion-henley-t-shirt-wph3fg",
+    "name": "Henley T-shirt",
+    "brand": "Trillion",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "Black",
+    "color": "#212121",
+    "price": 370,
+    "compareAtPrice": 1599,
+    "tag": "₹370",
+    "description": "Polyester · Regular fit · Black",
+    "details": [
+      "Polyester",
+      "Regular fit",
+      "Black"
+    ],
+    "material": "Polyester",
+    "fit": "Regular fit",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "availability": "external",
+    "image": "/offers/trillion-henley-t-shirt-wph3fg-0.webp",
+    "backImage": "/offers/trillion-henley-t-shirt-wph3fg-1.webp",
+    "sideImage": "/offers/trillion-henley-t-shirt-wph3fg-2.webp",
+    "featured": false,
+    "sku": "trillion-henley-t-shirt-wph3fg",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/trillion-solid-men-henley-neck-black-t-shirt/p/itm4116706c0c981?pid=TSHHHVJZDBWPH3FG",
+      "rating": 4.1,
+      "votes": 578,
+      "reviewCount": 36,
+      "distribution": [
+        51,
+        14,
+        74,
+        143,
+        296
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Great 👍"
+        },
+        {
+          "stars": 4,
+          "text": "Nice fabric and fitting is also good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
+  },
+  {
+    "id": "7-cuts-straight-jeans-xpagnk",
+    "name": "Straight jeans",
+    "brand": "7 CUTS",
     "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 445,
+    "compareAtPrice": 2499,
+    "tag": "₹445",
+    "description": "Denim · Straight Fit · Grey",
+    "details": [
+      "Denim",
+      "Straight Fit",
+      "Grey"
     ],
-    "availability": "in-stock",
+    "material": "Denim",
+    "fit": "Straight Fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "availability": "external",
+    "image": "/offers/7-cuts-straight-jeans-xpagnk-0.webp",
+    "backImage": "/offers/7-cuts-straight-jeans-xpagnk-1.webp",
+    "sideImage": "/offers/7-cuts-straight-jeans-xpagnk-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-001",
-    "stock": 18
+    "sku": "7-cuts-straight-jeans-xpagnk",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/7-cuts-straight-fit-men-grey-jeans/p/itm7387f0e63ee49?pid=JEAHZ2XUCRXPAGNK",
+      "rating": 3.7,
+      "votes": 1949,
+      "reviewCount": 116,
+      "distribution": [
+        315,
+        143,
+        252,
+        365,
+        874
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Good product"
+        },
+        {
+          "stars": 4,
+          "text": "Fitting of the pants was too good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "baggy-fit-jeans-ink",
-    "name": "Baggy fit jeans · Ink",
-    "kind": "trouser",
-    "color": "#252827",
-    "tag": "₹2,499",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/baggy-fit-jeans-ink.jpg",
-    "backImage": "/catalog-products/baggy-fit-jeans-ink.jpg",
-    "sideImage": "/catalog-products/baggy-fit-jeans-ink.jpg",
-    "price": 2499,
-    "compareAtPrice": 3799,
-    "shade": "Ink",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-002",
-    "stock": 19
-  },
-  {
-    "id": "slim-tapered-jeans-moss",
-    "name": "Slim tapered jeans · Moss",
-    "kind": "trouser",
-    "color": "#59654d",
-    "tag": "₹2,299",
-    "description": "Stretch denim · Regular fit",
-    "details": [
-      "Stretch denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/slim-tapered-jeans-moss.jpg",
-    "backImage": "/catalog-products/slim-tapered-jeans-moss.jpg",
-    "sideImage": "/catalog-products/slim-tapered-jeans-moss.jpg",
-    "price": 2299,
-    "compareAtPrice": 3499,
-    "shade": "Moss",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Stretch denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-003",
-    "stock": 20
-  },
-  {
-    "id": "straight-indigo-jeans-stone",
-    "name": "Straight indigo jeans · Stone",
-    "kind": "trouser",
-    "color": "#b9b5ad",
-    "tag": "₹2,199",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/straight-indigo-jeans-stone.jpg",
-    "backImage": "/catalog-products/straight-indigo-jeans-stone.jpg",
-    "sideImage": "/catalog-products/straight-indigo-jeans-stone.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Stone",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-004",
-    "stock": 21
-  },
-  {
-    "id": "washed-black-jeans-navy",
-    "name": "Washed black jeans · Navy",
-    "kind": "trouser",
-    "color": "#283b53",
-    "tag": "₹2,399",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/washed-black-jeans-navy.jpg",
-    "backImage": "/catalog-products/washed-black-jeans-navy.jpg",
-    "sideImage": "/catalog-products/washed-black-jeans-navy.jpg",
-    "price": 2399,
-    "compareAtPrice": 3599,
-    "shade": "Navy",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-005",
-    "stock": 22
-  },
-  {
-    "id": "light-wash-baggy-jeans-rust",
-    "name": "Light wash baggy jeans · Rust",
-    "kind": "trouser",
-    "color": "#a85e43",
-    "tag": "₹2,499",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/light-wash-baggy-jeans-rust.jpg",
-    "backImage": "/catalog-products/light-wash-baggy-jeans-rust.jpg",
-    "sideImage": "/catalog-products/light-wash-baggy-jeans-rust.jpg",
-    "price": 2499,
-    "compareAtPrice": 3799,
-    "shade": "Rust",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-006",
-    "stock": 23
-  },
-  {
-    "id": "tapered-fit-jeans-ecru",
-    "name": "Tapered fit jeans · Ecru",
-    "kind": "trouser",
-    "color": "#ebe5d8",
-    "tag": "₹2,299",
-    "description": "Stretch denim · Regular fit",
-    "details": [
-      "Stretch denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/tapered-fit-jeans-ecru.jpg",
-    "backImage": "/catalog-products/tapered-fit-jeans-ecru.jpg",
-    "sideImage": "/catalog-products/tapered-fit-jeans-ecru.jpg",
-    "price": 2299,
-    "compareAtPrice": 3499,
-    "shade": "Ecru",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Stretch denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-007",
-    "stock": 24
-  },
-  {
-    "id": "vintage-wash-jeans-blue",
-    "name": "Vintage wash jeans · Blue",
-    "kind": "trouser",
-    "color": "#567491",
-    "tag": "₹2,599",
-    "description": "Cotton denim · Regular fit",
-    "details": [
-      "Cotton denim",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/vintage-wash-jeans-blue.jpg",
-    "backImage": "/catalog-products/vintage-wash-jeans-blue.jpg",
-    "sideImage": "/catalog-products/vintage-wash-jeans-blue.jpg",
-    "price": 2599,
-    "compareAtPrice": 3899,
+    "id": "roadster-slim-trousers-2aszmh",
+    "name": "Slim trousers",
+    "brand": "Roadster",
+    "category": "Trousers",
+    "kind": "tee",
     "shade": "Blue",
-    "category": "Jeans",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
+    "color": "#5382ad",
+    "price": 377,
+    "compareAtPrice": 2099,
+    "tag": "₹377",
+    "description": "Pure Cotton · Slim Fit · Blue",
+    "details": [
+      "Pure Cotton",
+      "Slim Fit",
+      "Blue"
     ],
-    "availability": "in-stock",
+    "material": "Pure Cotton",
+    "fit": "Slim Fit",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "availability": "external",
+    "image": "/offers/roadster-slim-trousers-2aszmh-0.webp",
+    "backImage": "/offers/roadster-slim-trousers-2aszmh-1.webp",
+    "sideImage": "/offers/roadster-slim-trousers-2aszmh-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-008",
-    "stock": 25
+    "sku": "roadster-slim-trousers-2aszmh",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/roadster-slim-fit-men-blue-trousers/p/itmcc121a9fb9c63?pid=TROG9EVF3F2ASZMH",
+      "rating": 3.9,
+      "votes": 481,
+      "reviewCount": 52,
+      "distribution": [
+        30,
+        28,
+        83,
+        137,
+        203
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Good"
+        },
+        {
+          "stars": 3,
+          "text": "Satisfied"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "relaxed-black-jeans-charcoal",
-    "name": "Relaxed black jeans · Charcoal",
-    "kind": "trouser",
-    "color": "#4b4c4d",
-    "tag": "₹2,399",
-    "description": "Cotton denim · Regular fit",
+    "id": "clwn-sleeveless-jacket-3ef9bv",
+    "name": "Sleeveless jacket",
+    "brand": "CLWN",
+    "category": "Jackets",
+    "kind": "tee",
+    "shade": "Black",
+    "color": "#212121",
+    "price": 759,
+    "compareAtPrice": 2299,
+    "tag": "₹759",
+    "description": "Faux Leather · Relaxed fit · Black",
     "details": [
-      "Cotton denim",
-      "Regular fit"
+      "Faux Leather",
+      "Relaxed fit",
+      "Black"
     ],
-    "image": "/catalog-products/relaxed-black-jeans-charcoal.jpg",
-    "backImage": "/catalog-products/relaxed-black-jeans-charcoal.jpg",
-    "sideImage": "/catalog-products/relaxed-black-jeans-charcoal.jpg",
-    "price": 2399,
-    "compareAtPrice": 3599,
-    "shade": "Charcoal",
-    "category": "Jeans",
+    "material": "Faux Leather",
+    "fit": "Relaxed fit",
     "sizes": [
       "S",
       "M",
       "L",
-      "XL",
-      "XXL"
+      "XL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/clwn-sleeveless-jacket-3ef9bv-0.webp",
+    "backImage": "/offers/clwn-sleeveless-jacket-3ef9bv-1.webp",
+    "sideImage": "/offers/clwn-sleeveless-jacket-3ef9bv-1.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-009",
-    "stock": 26
+    "sku": "clwn-sleeveless-jacket-3ef9bv",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/clwn-half-sleeve-solid-men-jacket/p/itm907a8c887b9eb?pid=JCKHP8KNHH3EF9BV",
+      "rating": 3.7,
+      "votes": 2393,
+      "reviewCount": 207,
+      "distribution": [
+        400,
+        157,
+        290,
+        513,
+        1033
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Awesome quality 📉"
+        },
+        {
+          "stars": 4,
+          "text": "good product 🫶🏻"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "raw-hem-jeans-olive",
-    "name": "Raw hem jeans · Olive",
-    "kind": "trouser",
-    "color": "#7a8063",
-    "tag": "₹2,499",
-    "description": "Cotton denim · Regular fit",
+    "id": "greensixapparel-fleece-hoodie-aptpwm",
+    "name": "Fleece hoodie",
+    "brand": "GreenSixApparel",
+    "category": "Hoodies",
+    "kind": "tee",
+    "shade": "Grey",
+    "color": "#97989b",
+    "price": 369,
+    "compareAtPrice": 1499,
+    "tag": "₹369",
+    "description": "Cotton Fleece Blend · Grey",
     "details": [
-      "Cotton denim",
-      "Regular fit"
+      "Cotton Fleece Blend",
+      "Grey"
     ],
-    "image": "/catalog-products/raw-hem-jeans-olive.jpg",
-    "backImage": "/catalog-products/raw-hem-jeans-olive.jpg",
-    "sideImage": "/catalog-products/raw-hem-jeans-olive.jpg",
-    "price": 2499,
-    "compareAtPrice": 3799,
-    "shade": "Olive",
-    "category": "Jeans",
+    "material": "Cotton Fleece Blend",
+    "fit": "",
     "sizes": [
       "S",
       "M",
@@ -3007,474 +2022,266 @@
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/greensixapparel-fleece-hoodie-aptpwm-0.webp",
+    "backImage": "/offers/greensixapparel-fleece-hoodie-aptpwm-1.webp",
+    "sideImage": "/offers/greensixapparel-fleece-hoodie-aptpwm-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-010",
-    "stock": 27
+    "sku": "greensixapparel-fleece-hoodie-aptpwm",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/greensixapparel-full-sleeve-solid-men-sweatshirt/p/itmb2727937a49a2?pid=SWSHPSJZZUAPTPWM",
+      "rating": 4.8,
+      "votes": 14,
+      "reviewCount": 2,
+      "distribution": [
+        0,
+        0,
+        0,
+        3,
+        11
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Just a one lil mistake on that is drawstring colour…"
+        },
+        {
+          "stars": 5,
+          "text": "So good"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "comfort-stretch-jeans-white",
-    "name": "Comfort stretch jeans · White",
-    "kind": "trouser",
-    "color": "#f2f0eb",
-    "tag": "₹2,199",
-    "description": "Stretch denim · Regular fit",
+    "id": "joggers-park-colour-block-track-pants-fddgfp",
+    "name": "Colour-block track pants",
+    "brand": "Joggers Park",
+    "category": "Track pants",
+    "kind": "tee",
+    "shade": "Multicolor",
+    "color": "#94858c",
+    "price": 498,
+    "compareAtPrice": 1999,
+    "tag": "₹498",
+    "description": "Polyester · Multicolor",
     "details": [
-      "Stretch denim",
-      "Regular fit"
+      "Polyester",
+      "Multicolor"
     ],
-    "image": "/catalog-products/comfort-stretch-jeans-white.jpg",
-    "backImage": "/catalog-products/comfort-stretch-jeans-white.jpg",
-    "sideImage": "/catalog-products/comfort-stretch-jeans-white.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "White",
-    "category": "Jeans",
+    "material": "Polyester",
+    "fit": "",
     "sizes": [
       "S",
       "M",
       "L",
       "XL",
-      "XXL"
+      "XXL",
+      "3XL",
+      "4XL",
+      "5XL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/joggers-park-colour-block-track-pants-fddgfp-0.webp",
+    "backImage": "/offers/joggers-park-colour-block-track-pants-fddgfp-1.webp",
+    "sideImage": "/offers/joggers-park-colour-block-track-pants-fddgfp-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Stretch denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-011",
-    "stock": 28
+    "sku": "joggers-park-colour-block-track-pants-fddgfp",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/joggers-park-colorblock-men-multicolor-track-pants/p/itmab02ee9408fcb?pid=TKPHJ2EVGPFDDGFP",
+      "rating": 3.9,
+      "votes": 21351,
+      "reviewCount": 968,
+      "distribution": [
+        2387,
+        1309,
+        2565,
+        4516,
+        10574
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "Awesome comfort 👍"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "classic-five-pocket-jeans-burgundy",
-    "name": "Classic five-pocket jeans · Burgundy",
-    "kind": "trouser",
-    "color": "#704348",
-    "tag": "₹2,299",
-    "description": "Cotton denim · Regular fit",
+    "id": "wereko-casual-shorts-pack-of-3-gag6ph",
+    "name": "Casual shorts – Pack of 3",
+    "brand": "WeReKo",
+    "category": "Shorts",
+    "kind": "tee",
+    "shade": "Dark Blue, Silver, Black",
+    "color": "#1c2f58",
+    "price": 386,
+    "compareAtPrice": 1599,
+    "tag": "₹386",
+    "description": "Lycra Blend · Regular fit · Dark Blue, Silver, Black",
     "details": [
-      "Cotton denim",
-      "Regular fit"
+      "Lycra Blend",
+      "Regular fit",
+      "Dark Blue, Silver, Black"
     ],
-    "image": "/catalog-products/classic-five-pocket-jeans-burgundy.jpg",
-    "backImage": "/catalog-products/classic-five-pocket-jeans-burgundy.jpg",
-    "sideImage": "/catalog-products/classic-five-pocket-jeans-burgundy.jpg",
-    "price": 2299,
-    "compareAtPrice": 3499,
-    "shade": "Burgundy",
-    "category": "Jeans",
+    "material": "Lycra Blend",
+    "fit": "Regular fit",
     "sizes": [
-      "S",
       "M",
       "L",
       "XL",
       "XXL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/wereko-casual-shorts-pack-of-3-gag6ph-0.webp",
+    "backImage": "/offers/wereko-casual-shorts-pack-of-3-gag6ph-1.webp",
+    "sideImage": "/offers/wereko-casual-shorts-pack-of-3-gag6ph-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton denim",
-    "fit": "Regular fit",
-    "sku": "VC-JEA-012",
-    "stock": 29
+    "sku": "wereko-casual-shorts-pack-of-3-gag6ph",
+    "market": {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/wereko-self-design-men-dark-blue-silver-black-casual-shorts/p/itmfb86cbc52e2e1?pid=SRTHY2FDZWGAG6PH",
+      "rating": 4,
+      "votes": 19394,
+      "reviewCount": 620,
+      "distribution": [
+        1993,
+        1137,
+        2153,
+        3022,
+        11089
+      ],
+      "reviews": [
+        {
+          "stars": 3,
+          "text": "Comfortable at price"
+        }
+      ],
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "tailored-straight-trouser-sand",
-    "name": "Tailored straight trouser · Sand",
-    "kind": "trouser",
-    "color": "#d6c8b3",
-    "tag": "₹1,999",
-    "description": "Cotton twill · Regular fit",
+    "id": "roadster-black-polo",
+    "name": "Polo T-shirt",
+    "brand": "Roadster",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "Black",
+    "color": "#212121",
+    "price": 1499,
+    "compareAtPrice": 1499,
+    "tag": "₹1,499",
+    "description": "Polyester and cotton · Regular fit · Black",
     "details": [
-      "Cotton twill",
-      "Regular fit"
+      "Polyester and cotton",
+      "Regular fit",
+      "Black"
     ],
-    "image": "/catalog-products/tailored-straight-trouser-sand.jpg",
-    "backImage": "/catalog-products/tailored-straight-trouser-sand.jpg",
-    "sideImage": "/catalog-products/tailored-straight-trouser-sand.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Sand",
-    "category": "Trousers",
+    "material": "Polyester and cotton",
+    "fit": "Regular fit",
     "sizes": [
+      "XS",
       "S",
       "M",
       "L",
       "XL",
-      "XXL"
+      "XXL",
+      "3XL"
     ],
-    "availability": "in-stock",
+    "availability": "external",
+    "image": "/offers/roadster-black-polo-0.webp",
+    "backImage": "/offers/roadster-black-polo-0.webp",
+    "sideImage": "/offers/roadster-black-polo-0.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-001",
-    "stock": 18
+    "sku": "roadster-black-polo",
+    "market": {
+      "store": "Myntra",
+      "url": "https://www.myntra.com/tshirts/roadster/roadster-men-polo-collar-t-shirt/22981744/buy",
+      "rating": 4.1,
+      "votes": 26753,
+      "reviewCount": 4578,
+      "distribution": [
+        2645,
+        1082,
+        2512,
+        5573,
+        14941
+      ],
+      "feedback": "72% of respondents found the fit just right and 74% said the length was right.",
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "pleated-relaxed-trouser-ink",
-    "name": "Pleated relaxed trouser · Ink",
-    "kind": "trouser",
-    "color": "#252827",
-    "tag": "₹2,199",
-    "description": "Cotton blend · Regular fit",
+    "id": "symbol-b081cwx3nw",
+    "name": "Polo T-shirts – Pack of 2",
+    "brand": "Symbol",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "Green, Pink",
+    "color": "#385d48",
+    "price": 609,
+    "compareAtPrice": 2198,
+    "tag": "₹609",
+    "description": "Cotton rich · Regular fit · Green, Pink",
     "details": [
-      "Cotton blend",
-      "Regular fit"
+      "Cotton rich",
+      "Regular fit",
+      "Green, Pink"
     ],
-    "image": "/catalog-products/pleated-relaxed-trouser-ink.jpg",
-    "backImage": "/catalog-products/pleated-relaxed-trouser-ink.jpg",
-    "sideImage": "/catalog-products/pleated-relaxed-trouser-ink.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Ink",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
+    "material": "Cotton rich",
     "fit": "Regular fit",
-    "sku": "VC-TRO-002",
-    "stock": 19
+    "sizes": [],
+    "availability": "external",
+    "image": "/offers/symbol-b081cwx3nw-0.webp",
+    "backImage": "/offers/symbol-b081cwx3nw-1.webp",
+    "sideImage": "/offers/symbol-b081cwx3nw-2.webp",
+    "featured": false,
+    "sku": "symbol-b081cwx3nw",
+    "market": {
+      "store": "Amazon",
+      "url": "https://www.amazon.in/dp/B081CWX3NW",
+      "source": "https://pricehistory.app/p/QUWwyfmb",
+      "rating": 3.8,
+      "votes": 918,
+      "checked": "16 Dec 2026"
+    }
   },
   {
-    "id": "slim-chino-moss",
-    "name": "Slim chino · Moss",
-    "kind": "trouser",
-    "color": "#59654d",
-    "tag": "₹1,899",
-    "description": "Cotton stretch · Regular fit",
+    "id": "symbol-b084bc7m5k",
+    "name": "Polo T-shirts – Pack of 2",
+    "brand": "Symbol",
+    "category": "T-shirts",
+    "kind": "tee",
+    "shade": "Black, White",
+    "color": "#212121",
+    "price": 559,
+    "compareAtPrice": 1399,
+    "tag": "₹559",
+    "description": "Cotton · Regular fit · Black, White",
     "details": [
-      "Cotton stretch",
-      "Regular fit"
+      "Cotton",
+      "Regular fit",
+      "Black, White"
     ],
-    "image": "/catalog-products/slim-chino-moss.jpg",
-    "backImage": "/catalog-products/slim-chino-moss.jpg",
-    "sideImage": "/catalog-products/slim-chino-moss.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Moss",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
+    "material": "Cotton",
     "fit": "Regular fit",
-    "sku": "VC-TRO-003",
-    "stock": 20
-  },
-  {
-    "id": "tapered-travel-trouser-stone",
-    "name": "Tapered travel trouser · Stone",
-    "kind": "trouser",
-    "color": "#b9b5ad",
-    "tag": "₹1,999",
-    "description": "Polyester stretch · Regular fit",
-    "details": [
-      "Polyester stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/tapered-travel-trouser-stone.jpg",
-    "backImage": "/catalog-products/tapered-travel-trouser-stone.jpg",
-    "sideImage": "/catalog-products/tapered-travel-trouser-stone.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Stone",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
+    "sizes": [],
+    "availability": "external",
+    "image": "/offers/symbol-b084bc7m5k-0.webp",
+    "backImage": "/offers/symbol-b084bc7m5k-1.webp",
+    "sideImage": "/offers/symbol-b084bc7m5k-2.webp",
     "featured": false,
-    "brand": "Vastraa",
-    "material": "Polyester stretch",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-004",
-    "stock": 21
-  },
-  {
-    "id": "linen-blend-trouser-navy",
-    "name": "Linen blend trouser · Navy",
-    "kind": "trouser",
-    "color": "#283b53",
-    "tag": "₹2,199",
-    "description": "Linen cotton · Regular fit",
-    "details": [
-      "Linen cotton",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/linen-blend-trouser-navy.jpg",
-    "backImage": "/catalog-products/linen-blend-trouser-navy.jpg",
-    "sideImage": "/catalog-products/linen-blend-trouser-navy.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Navy",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Linen cotton",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-005",
-    "stock": 22
-  },
-  {
-    "id": "drawstring-trouser-rust",
-    "name": "Drawstring trouser · Rust",
-    "kind": "trouser",
-    "color": "#a85e43",
-    "tag": "₹1,799",
-    "description": "Cotton modal · Regular fit",
-    "details": [
-      "Cotton modal",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/drawstring-trouser-rust.jpg",
-    "backImage": "/catalog-products/drawstring-trouser-rust.jpg",
-    "sideImage": "/catalog-products/drawstring-trouser-rust.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Rust",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton modal",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-006",
-    "stock": 23
-  },
-  {
-    "id": "classic-black-trouser-ecru",
-    "name": "Classic black trouser · Ecru",
-    "kind": "trouser",
-    "color": "#ebe5d8",
-    "tag": "₹1,899",
-    "description": "Poly-viscose · Regular fit",
-    "details": [
-      "Poly-viscose",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/classic-black-trouser-ecru.jpg",
-    "backImage": "/catalog-products/classic-black-trouser-ecru.jpg",
-    "sideImage": "/catalog-products/classic-black-trouser-ecru.jpg",
-    "price": 1899,
-    "compareAtPrice": 2799,
-    "shade": "Ecru",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Poly-viscose",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-007",
-    "stock": 24
-  },
-  {
-    "id": "relaxed-cargo-trouser-blue",
-    "name": "Relaxed cargo trouser · Blue",
-    "kind": "trouser",
-    "color": "#567491",
-    "tag": "₹2,199",
-    "description": "Cotton twill · Regular fit",
-    "details": [
-      "Cotton twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/relaxed-cargo-trouser-blue.jpg",
-    "backImage": "/catalog-products/relaxed-cargo-trouser-blue.jpg",
-    "sideImage": "/catalog-products/relaxed-cargo-trouser-blue.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "Blue",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-008",
-    "stock": 25
-  },
-  {
-    "id": "smart-ankle-trouser-charcoal",
-    "name": "Smart ankle trouser · Charcoal",
-    "kind": "trouser",
-    "color": "#4b4c4d",
-    "tag": "₹1,999",
-    "description": "Cotton stretch · Regular fit",
-    "details": [
-      "Cotton stretch",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/smart-ankle-trouser-charcoal.jpg",
-    "backImage": "/catalog-products/smart-ankle-trouser-charcoal.jpg",
-    "sideImage": "/catalog-products/smart-ankle-trouser-charcoal.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Charcoal",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton stretch",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-009",
-    "stock": 26
-  },
-  {
-    "id": "textured-easy-trouser-olive",
-    "name": "Textured easy trouser · Olive",
-    "kind": "trouser",
-    "color": "#7a8063",
-    "tag": "₹1,999",
-    "description": "Cotton blend · Regular fit",
-    "details": [
-      "Cotton blend",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/textured-easy-trouser-olive.jpg",
-    "backImage": "/catalog-products/textured-easy-trouser-olive.jpg",
-    "sideImage": "/catalog-products/textured-easy-trouser-olive.jpg",
-    "price": 1999,
-    "compareAtPrice": 2999,
-    "shade": "Olive",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton blend",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-010",
-    "stock": 27
-  },
-  {
-    "id": "wide-leg-trouser-white",
-    "name": "Wide-leg trouser · White",
-    "kind": "trouser",
-    "color": "#f2f0eb",
-    "tag": "₹2,199",
-    "description": "Cotton twill · Regular fit",
-    "details": [
-      "Cotton twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/wide-leg-trouser-white.jpg",
-    "backImage": "/catalog-products/wide-leg-trouser-white.jpg",
-    "sideImage": "/catalog-products/wide-leg-trouser-white.jpg",
-    "price": 2199,
-    "compareAtPrice": 3299,
-    "shade": "White",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-011",
-    "stock": 28
-  },
-  {
-    "id": "everyday-chino-burgundy",
-    "name": "Everyday chino · Burgundy",
-    "kind": "trouser",
-    "color": "#704348",
-    "tag": "₹1,799",
-    "description": "Cotton twill · Regular fit",
-    "details": [
-      "Cotton twill",
-      "Regular fit"
-    ],
-    "image": "/catalog-products/everyday-chino-burgundy.jpg",
-    "backImage": "/catalog-products/everyday-chino-burgundy.jpg",
-    "sideImage": "/catalog-products/everyday-chino-burgundy.jpg",
-    "price": 1799,
-    "compareAtPrice": 2699,
-    "shade": "Burgundy",
-    "category": "Trousers",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL",
-      "XXL"
-    ],
-    "availability": "in-stock",
-    "featured": false,
-    "brand": "Vastraa",
-    "material": "Cotton twill",
-    "fit": "Regular fit",
-    "sku": "VC-TRO-012",
-    "stock": 29
+    "sku": "symbol-b084bc7m5k",
+    "market": {
+      "store": "Amazon",
+      "url": "https://www.amazon.in/dp/B084BC7M5K",
+      "source": "https://pricehistory.app/p/amazon-brand-symbol-mens-cotton-regular-fit-HjWfPemb",
+      "rating": 4,
+      "votes": 129,
+      "checked": "16 Dec 2026"
+    }
   }
 ]

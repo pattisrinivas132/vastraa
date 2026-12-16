@@ -5,7 +5,7 @@ import Head from "next/head";
 import { Campaign } from "@/components/Edit";
 import { Rail } from "@/components/Rail";
 import { Seo } from "@/components/Seo";
-import { Departments, EverydayEdits, NewArrivals, SaleEdits } from "@/components/HomeSections";
+import { Departments, SaleEdits } from "@/components/HomeSections";
 export default function Home() {
   const router = useRouter();
   useEffect(() => {
@@ -51,9 +51,7 @@ export default function Home() {
       />
       <Campaign />
       <Rail />
-      <NewArrivals />
       <SaleEdits />
-      <EverydayEdits />
       <Departments />
     </>
   );

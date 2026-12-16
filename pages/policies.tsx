@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Seo } from "@/components/Seo";
 
 const policies = [
+  ["Retailer offers", "For Flipkart, Amazon and Myntra items, confirm the price and stock before buying on the retailer’s website. The retailer handles payment, delivery and returns. The Vastraa bag and order summaries apply only to clothing rail pieces."],
   ["Shipping & delivery", "Checkout shows estimated delivery charges. Orders are not currently shipped and no payment is taken."],
   ["Returns & exchanges", "Saved order summaries are not purchases. There is nothing to return or exchange."],
   ["Privacy", "Your bag and saved pieces are stored in this browser. Saving an order summary sends the selected items, sizes, quantities and delivery option to the store."],

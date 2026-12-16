@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
-import { type Product, sizes } from "@/lib/catalog";
+import { type Product } from "@/lib/catalog";
 import { Icon } from "./Icon";
 export type Filters = {
+  stores: string[];
   sizes: string[];
   colors: string[];
-  availableOnly: boolean;
+  ratedOnly: boolean;
   min: string;
   max: string;
 };
 export function filterProducts(products: Product[], filters: Filters) {
   return products.filter(product =>
+    (!filters.stores.length || filters.stores.includes(product.market?.store ?? "")) &&
     (!filters.sizes.length || filters.sizes.some(size => product.sizes.includes(size))) &&
     (!filters.colors.length || filters.colors.includes(product.shade)) &&
-    (!filters.availableOnly || product.availability === "in-stock") &&
+    (!filters.ratedOnly || (product.market?.rating ?? 0) >= 4) &&
     (!filters.min || product.price >= Number(filters.min)) &&
     (!filters.max || product.price <= Number(filters.max))
   );
@@ -35,8 +37,9 @@ export function FilterPanel({
   useEffect(() => {
     if (open) setDraft(value);
   }, [open, value]);
+  const sizes = Array.from(new Set(products.flatMap(p => p.sizes)));
   const colors = Array.from(new Set(products.map((p) => p.shade)));
-  function toggle(key: "sizes" | "colors", item: string) {
+  function toggle(key: "stores" | "sizes" | "colors", item: string) {
     setDraft((d) => ({
       ...d,
       [key]: d[key].includes(item)
@@ -79,7 +82,16 @@ export function FilterPanel({
           </button>
         </div>
         <fieldset className="filter-group">
-          <legend>Available sizes</legend>
+          <legend>Retailer</legend>
+          <div className="filter-pills">
+            {Array.from(new Set(products.map(p => p.market?.store))).map(store => store && (
+              <button type="button" key={store} aria-pressed={draft.stores.includes(store)}
+                onClick={() => toggle("stores", store)}>{store}</button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset className="filter-group">
+          <legend>Listed sizes</legend>
           <div className="filter-pills">
             {sizes.map((s) => (
               <button
@@ -116,12 +128,12 @@ export function FilterPanel({
         <label className="stock-filter">
           <input
             type="checkbox"
-            checked={draft.availableOnly}
+            checked={draft.ratedOnly}
             onChange={(e) =>
-              setDraft((d) => ({ ...d, availableOnly: e.target.checked }))
+              setDraft((d) => ({ ...d, ratedOnly: e.target.checked }))
             }
           />
-          <span>Show available pieces</span>
+          <span>Rated 4 stars or higher</span>
         </label>
         <fieldset className="filter-group">
           <legend>Price in ₹</legend>
@@ -133,7 +145,7 @@ export function FilterPanel({
                 type="number"
                 min="0"
                 max="50000"
-                step="100"
+                step="1"
                 placeholder="₹0"
                 value={draft.min}
                 onChange={(e) =>
@@ -149,7 +161,7 @@ export function FilterPanel({
                 type="number"
                 min="0"
                 max="50000"
-                step="100"
+                step="1"
                 placeholder="No limit"
                 value={draft.max}
                 onChange={(e) =>
@@ -164,9 +176,10 @@ export function FilterPanel({
             className="textlink"
             onClick={() =>
               setDraft({
+                stores: [],
                 sizes: [],
                 colors: [],
-                availableOnly: false,
+                ratedOnly: false,
                 min: "",
                 max: "",
               })
