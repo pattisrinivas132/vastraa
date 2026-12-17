@@ -49,6 +49,7 @@ export async function adminMedia(request: Request, config: Config): Promise<Resp
     response.headers.set("Set-Cookie", `${cookie}=; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=0`);
     return response;
   }
+  if (path === "/api/admin/session" && (!config.ADMIN_PASSWORD || !config.ADMIN_SESSION_SECRET)) return json({ ok: true, preview: true, cloudinaryConfigured: false });
   if (!(await authorized(request, config))) return json({ error: "Sign in to continue." }, 401);
   if (path === "/api/admin/session") return json({ ok: true, cloudinaryConfigured: Boolean(cloudConfig(config)) });
   if (path !== "/api/admin/media") return json({ error: "Not found." }, 404);
