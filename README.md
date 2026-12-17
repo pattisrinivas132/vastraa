@@ -1,23 +1,17 @@
 # Vastraa
 
-An original Next.js menswear storefront mockup built around the Vastraa interactive clothing rail and seasonal campaign. The full catalogue has 106 products across T-shirts, shirts, jackets, hoodies, innerwear, track pants, jeans and trousers. Each department has at least 12 pieces; the shirt edit includes cotton, slim-fit and polyester options.
+Vastraa is a Next.js clothing storefront preview with an interactive rail, product catalogue, saved items, bag, checkout preview, and a local admin workspace.
 
-## Run locally
+## Local development
 
-Use Node.js 22.13 or newer and npm. Run `npm ci`, then `npm run dev`. For a production build, run `npm run build` and `npm start`. `npm run build:sites` creates the static Next.js pages and worker package in `dist/`.
+Use Node.js 22.13 or newer. Run `npm ci` and `npm run dev`. For a Vercel-style production check, run `npm run build` then `npm start`. `npm run build:sites` creates the static pages and worker bundle used by the current Sites preview.
 
-## Shopping preview
+## Storefront and admin
 
-The cart, saved items, search, size selection, filtering, outfit bundles and preview order flow are interactive. Checkout collects no payment details, sends no payment request and creates no shipments. Preview orders are validated and saved as receipts. Complete outfit sets receive a 10% saving.
+Product images are delivered through Cloudinary; local font files remain in `public/fonts/`. The shipped product collection is defined in `lib/catalog.json`. The admin at `/admin/` is an editorial workspace for exploring the collection and drafting local changes. Its edits and uploaded draft photos remain in browser local storage and do not change the published product pages. It has no login or server-side role checks. Do not expose it as a production inventory console.
 
-## Product studio
+Checkout is a preview: it collects no payment details, charges nothing, and creates no shipments. The current order API writes local SQLite receipts in a persistent Sites worker environment; this storage must be replaced before using Vercel Functions for orders. See [PREDEPLOYMENT.md](PREDEPLOYMENT.md).
 
-Open `/admin/` for the catalogue management mockup. It includes product search, department filters, create/edit/remove, price, SKU, material, fit, sizes, stock, image path and listing status. Admin changes persist in browser local storage on that device. This showcase panel is not a secured or multi-user production inventory backend; connect an authenticated inventory service before using it for live operations.
+## Build and SEO
 
-## SEO and performance
-
-Next.js statically renders the product pages and core storefront routes. Product images and font files are served locally. The sitemap and robots file are generated during build. Set `NEXT_PUBLIC_SITE_URL` before building to use another canonical origin.
-
-## Catalogue and assets
-
-Edit `lib/catalog.json` for the shipped catalogue. The 96 expanded department SKUs each have a category-matched, locally served product photo in `public/catalog-products/`; original rail photography is under `public/garments/` and `public/thumbs/`. Campaign images are under `public/campaign/`. `public/fonts/` includes the local font license files.
+`npm run build` runs the Next.js production build and creates sitemap and robots files. Set `NEXT_PUBLIC_SITE_URL` to the canonical domain before building for a new host. The preview deployment currently uses the Sites-specific `npm run build:sites` path.
