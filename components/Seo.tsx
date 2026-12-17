@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Head from "next/head";
 export const origin = (
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -29,7 +30,7 @@ export function Seo({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={origin + path} />
       <meta property="og:type" content="website" />
-      <meta property="og:image" content={origin + photo} />
+      <meta property="og:image" content={new URL(mediaUrl(photo), origin).href} />
       <meta name="twitter:card" content="summary_large_image" />
       {privatePage && <meta name="robots" content="noindex,follow" />}
       {schema && (

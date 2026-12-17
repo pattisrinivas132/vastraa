@@ -74,7 +74,7 @@ function AvailablePiece({ id }: { id: string }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: title,
-    image: gallery.map((view) => origin + view.src),
+    image: gallery.map((view) => new URL(view.src, origin).href),
     description: p.description,
     sku: p.id,
     color: p.shade,

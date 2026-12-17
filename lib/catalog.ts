@@ -1,8 +1,14 @@
+import { mediaUrl } from "@/lib/media";
 import catalog from "./catalog.json";
 type Entry = (typeof catalog)[number];
 export type Product = Omit<Entry, "sizes"> & { sizes: string[] };
 export const retiredIds = ["symbol-b081bcrby4", "symbol-b081cwx3nw", "symbol-b084bc7m5k"];
-export const products: Product[] = catalog;
+export const products: Product[] = catalog.map(p => ({
+  ...p,
+  image: mediaUrl(p.image),
+  backImage: mediaUrl(p.backImage),
+  sideImage: mediaUrl(p.sideImage),
+}));
 export const offers = products.filter(p => p.market);
 export const byRating = (a: Product, b: Product) =>
   (b.market?.rating ?? 0) - (a.market?.rating ?? 0) ||

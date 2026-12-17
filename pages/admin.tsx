@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { catalogCategories, money, products, retiredIds } from "@/lib/catalog";
 import { Seo } from "@/components/Seo";
@@ -9,7 +10,7 @@ type AdminProduct = {
   sizes: string[]; description: string; status: "Active" | "Draft" | "Removed";
 };
 const KEY = "vastra.admin.catalog.v1";
-const empty: AdminProduct = { id: "", name: "", category: "T-shirts", price: 0, shade: "", material: "Cotton", fit: "Regular", sku: "", stock: 0, image: "/thumbs/bone-tee-front.webp", sizes: ["S", "M", "L", "XL"], description: "", status: "Active" };
+const empty: AdminProduct = { id: "", name: "", category: "T-shirts", price: 0, shade: "", material: "Cotton", fit: "Regular", sku: "", stock: 0, image: mediaUrl("/thumbs/bone-tee-front.webp"), sizes: ["S", "M", "L", "XL"], description: "", status: "Active" };
 export default function Admin() {
   const [items, setItems] = useState<AdminProduct[]>([]);
   const [draft, setDraft] = useState<AdminProduct>(empty);

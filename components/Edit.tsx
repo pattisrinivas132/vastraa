@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Product, productPath, nameOf } from "@/lib/catalog";
@@ -22,15 +23,15 @@ function Photo({
       <source
         media="(max-width: 650px)"
         type="image/avif"
-        srcSet={base + "-mobile.avif"}
+        srcSet={mediaUrl(base + "-mobile.avif")}
       />
-      <source media="(max-width: 650px)" srcSet={base + "-mobile.webp"} />
-      <source media="(max-width: 1050px)" srcSet={base + "-960.webp"} />
+      <source media="(max-width: 650px)" srcSet={mediaUrl(base + "-mobile.webp")} />
+      <source media="(max-width: 1050px)" srcSet={mediaUrl(base + "-960.webp")} />
       <img
         alt={edit.alt}
         width="1600"
         height="800"
-        src={base + "-1600.webp"}
+        src={mediaUrl(base + "-1600.webp")}
         fetchPriority={priority ? "high" : "auto"}
         loading={priority ? "eager" : "lazy"}
       />
@@ -136,8 +137,8 @@ export function Card({
   const [inspect, setInspect] = useState(false);
   const [backReady, setBackReady] = useState(false);
   const extended = p as Product & { thumb?: string; featured?: boolean };
-  const frontImage = extended.thumb || (extended.featured === false ? p.image : "/thumbs/" + p.id + "-front.webp");
-  const backImage = extended.featured === false ? p.backImage : "/thumbs/" + p.id + "-back.webp";
+  const frontImage = extended.thumb || (extended.featured === false ? p.image : mediaUrl("/thumbs/" + p.id + "-front.webp"));
+  const backImage = extended.featured === false ? p.backImage : mediaUrl("/thumbs/" + p.id + "-back.webp");
   useEffect(() => {
     if (near || !field.current) return;
     const observer = new IntersectionObserver(

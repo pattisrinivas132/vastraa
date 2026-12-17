@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { labels } from "@/lib/labels";
@@ -27,21 +28,21 @@ export default function Home() {
           as="image"
           type="image/avif"
           media="(max-width: 650px)"
-          href="/hero/soft-structure-mobile.avif"
+          href={mediaUrl("/hero/soft-structure-mobile.avif")}
           fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
           media="(650px < width <= 1050px)"
-          href="/hero/soft-structure-960.webp"
+          href={mediaUrl("/hero/soft-structure-960.webp")}
           fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
           media="(width > 1050px)"
-          href="/hero/soft-structure-1600.webp"
+          href={mediaUrl("/hero/soft-structure-1600.webp")}
           fetchPriority="high"
         />
       </Head>
