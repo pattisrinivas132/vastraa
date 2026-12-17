@@ -46,7 +46,7 @@ export default function Admin() {
   const remove = (id: string) => { if (window.confirm("Remove this product from the admin catalogue?")) persist(items.filter((p) => p.id !== id)); };
   const setSize = (size: string) => setDraft((p) => ({ ...p, sizes: p.sizes.includes(size) ? p.sizes.filter((s) => s !== size) : [...p.sizes, size] }));
   const uploadImage = (file?: File) => {
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5_000_000) return;
     const reader = new FileReader();
     reader.onload = () => {
       const image = new Image();

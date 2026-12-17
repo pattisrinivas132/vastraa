@@ -12,6 +12,14 @@ interface Env {
 }
 export default {
   async fetch(request: Request, env: Env) {
+    const secure = (response: Response) => {
+      const headers = new Headers(response.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+      headers.set("X-Frame-Options", "DENY");
+      headers.set("Strict-Transport-Security", "max-age=31536000");
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    };
     const url = new URL(request.url);
     if (url.pathname.replace(/\/$/, "") === "/api/orders") {
       const store: OrderStore = {
@@ -34,17 +42,18 @@ export default {
         },
       };
       try {
-        return await orders(request, store);
+        return secure(await orders(request, store));
       } catch {
-        return Response.json(
+        return secure(Response.json(
           {
             error:
               "Checkout is temporarily unavailable. Your bag has been kept.",
           },
           { status: 503, headers: { "Cache-Control": "no-store" } },
-        );
+        ));
       }
     }
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    return secure(response);
   },
 };

@@ -24,6 +24,7 @@ export function BrandFooter() {
           <Link href="/policies/#returns">Returns &amp; exchanges</Link>
           <Link href="/policies/#shipping">Shipping &amp; delivery</Link>
           <Link href="/policies/">Help &amp; policies</Link>
+          <Link href="/contact/">Contact</Link>
           <Link href="/saved/">Saved pieces</Link>
         </nav>
         <nav aria-label="Vastraa">

@@ -2043,3 +2043,14 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 .customer-ratings .fit-feedback { line-height: 1.6; }
 .brand-filter summary { cursor: pointer; font-weight: 600; }
 .brand-filter[open] summary { margin-bottom: .85rem; }
+.offer-card .card-info a,
+.offer-card .card-info .market-name,
+.card-info small,
+.offer-date,
+.offer-note,
+.product-prices del {
+  color: #4b4b4b;
+}
+.card-field > .rating-chip { color: #202321; }
+.sale-badge { background: #9c302f; color: #fff; }
+.policy-contact { display: flex; flex-wrap: wrap; gap: 1.5rem; }

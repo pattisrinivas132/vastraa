@@ -12,7 +12,7 @@ export default function Home() {
   useEffect(() => {
     const jump = () => {
       const h = location.hash.slice(1);
-      if (h === "contact") void router.replace("/policies/");
+      if (h === "contact") void router.replace("/contact/");
       else if (labels.some((l) => l.slug === h))
         void router.replace("/labels/" + h + "/");
     };

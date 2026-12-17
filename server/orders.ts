@@ -47,6 +47,8 @@ export async function orders(
   }
   if (request.method !== "POST")
     return reply({ error: "Method unavailable." }, 405);
+  if (request.headers.get("content-length") && Number(request.headers.get("content-length")) > 8192)
+    return reply({ error: "Bag is too large." }, 413);
   if (
     request.headers.get("origin") &&
     request.headers.get("origin") !== url.origin
@@ -59,8 +61,24 @@ export async function orders(
     return reply({ error: "Invalid checkout reference." }, 400);
   let input;
   try {
-    const raw = await request.text();
-    if (raw.length > 8192) return reply({ error: "Bag is too large." }, 413);
+    const reader = request.body?.getReader();
+    if (!reader) return reply({ error: "Invalid order." }, 400);
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 8192) {
+        await reader.cancel();
+        return reply({ error: "Bag is too large." }, 413);
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     input = JSON.parse(raw);
   } catch {
     return reply({ error: "Invalid order." }, 400);
