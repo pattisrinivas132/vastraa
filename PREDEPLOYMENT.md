@@ -22,3 +22,9 @@
 2. Import that repository into Vercel as a Next.js project and set `NEXT_PUBLIC_SITE_URL`.
 3. Create a Vercel preview deployment, verify imagery and all routes, and run desktop/mobile accessibility and browser checks.
 4. Complete the live-commerce requirements above before pointing a production domain or promoting the site as a working shop.
+
+## Cloudinary admin media configuration
+
+The new admin media API requires `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` (a random 32-byte-or-longer secret), `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as server-side environment variables. Never prefix these with `NEXT_PUBLIC_`, commit them, or send their values in chat. Configure the same secrets on the current Sites project and later on Vercel. The admin stays behind a sign-in screen when the admin secrets are absent; the media library returns a configuration error until the Cloudinary secrets are present.
+
+Media uploads, replacements, metadata edits, and deletion of newly uploaded images use Cloudinary's authenticated API. Existing images referenced by the shipped catalogue are protected from deletion because doing so would break product pages. Product records, prices, and stock remain in the shipped catalogue or browser-local drafts; Cloudinary is the image library, not the inventory database. A durable product database and live storefront queries are still required for real product add, edit, and delete actions.

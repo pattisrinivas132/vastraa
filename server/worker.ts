@@ -1,9 +1,15 @@
 import { orders, type OrderStore, type Stored } from "./orders";
+import { adminMedia } from "./admin-media";
 interface Statement {
   bind(...a: string[]): Statement;
   first<T>(): Promise<T | null>;
 }
 interface Env {
+  ADMIN_PASSWORD?: string;
+  ADMIN_SESSION_SECRET?: string;
+  CLOUDINARY_CLOUD_NAME?: string;
+  CLOUDINARY_API_KEY?: string;
+  CLOUDINARY_API_SECRET?: string;
   DB: {
     prepare: (sql: string) => Statement;
     batch: (statements: Statement[]) => Promise<{ results: Stored[] }[]>;
@@ -21,6 +27,7 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     };
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/")) return secure(await adminMedia(request, env));
     if (url.pathname.replace(/\/$/, "") === "/api/orders") {
       const store: OrderStore = {
         find: (id) =>

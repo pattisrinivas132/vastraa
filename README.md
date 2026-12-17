@@ -8,7 +8,7 @@ Use Node.js 22.13 or newer. Run `npm ci` and `npm run dev`. For a Vercel-style p
 
 ## Storefront and admin
 
-Product images are delivered through Cloudinary; local font files remain in `public/fonts/`. The shipped product collection is defined in `lib/catalog.json`. The admin at `/admin/` is an editorial workspace for exploring the collection and drafting local changes. Its edits and uploaded draft photos remain in browser local storage and do not change the published product pages. It has no login or server-side role checks. Do not expose it as a production inventory console.
+Product images are delivered through Cloudinary; local font files remain in `public/fonts/`. The shipped product collection is defined in `lib/catalog.json`. The admin at `/admin/` uses a password-protected studio layout. Its media library can manage Cloudinary images when server-side credentials are configured. The catalogue editor is still for drafting local product changes. Its edits and uploaded draft photos remain in browser local storage and do not change the published product pages. It has no login or server-side role checks. Do not expose it as a production inventory console.
 
 Checkout is a preview: it collects no payment details, charges nothing, and creates no shipments. The current order API writes local SQLite receipts in a persistent Sites worker environment; this storage must be replaced before using Vercel Functions for orders. See [PREDEPLOYMENT.md](PREDEPLOYMENT.md).
 
