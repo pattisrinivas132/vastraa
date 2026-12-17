@@ -167,7 +167,6 @@ export function Card({
         <Link
           href={productPath(p)}
           prefetch={false}
-          aria-label={"View " + (p.brand || "Vastraa") + " " + p.name + (p.compareAtPrice && p.compareAtPrice > p.price ? ", save " + Math.round((1-p.price/p.compareAtPrice)*100) + " percent" : "")}
         >
           {p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}
           {near && (
@@ -204,7 +203,7 @@ export function Card({
         </Link>
         {p.market && (
           <Link className="rating-chip" href={productPath(p) + "#reviews"} prefetch={false}
-            aria-label={p.market.rating.toFixed(1) + " stars, " + p.market.votes.toLocaleString("en-IN") + " ratings"}>
+            >
             {p.market.rating.toFixed(1)} <span aria-hidden="true">★</span> <small>{p.market.votes.toLocaleString("en-IN")}</small>
           </Link>
         )}
