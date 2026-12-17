@@ -45,6 +45,17 @@ body {
   margin: 0;
   background: var(--paper);
 }
+.site-loading{position:fixed;z-index:1200;inset:0 0 auto;pointer-events:none}
+.site-loading__track{display:block;height:3px;width:100%;overflow:hidden;background:#e9e3d4aa}
+.site-loading__thread{display:block;height:100%;width:38%;background:linear-gradient(90deg,#c9b478,#f7edcf 55%,#405b44);box-shadow:0 0 12px #d3b77988;animation:loading-thread 1.35s ease-in-out infinite}
+.site-loading--finishing .site-loading__thread{width:100%;animation:none;transition:width .28s ease}
+.site-loading--finishing{animation:loading-fade .32s ease forwards}
+.site-loading__label{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.7rem;padding:.55rem .85rem;border:1px solid #d9d5c9;border-radius:999px;background:#fbfaf6;box-shadow:0 8px 28px #17231920;color:#202c25;white-space:nowrap;font-size:.72rem;letter-spacing:.035em}
+.site-loading__label b{font-size:.69rem;letter-spacing:.17em}
+.site-loading__label span{border-left:1px solid #d4d0c4;padding-left:.7rem}
+@keyframes loading-thread{from{transform:translateX(-110%)}to{transform:translateX(275%)}}
+@keyframes loading-fade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.site-loading__thread,.site-loading--finishing{animation:none}.site-loading__thread{width:100%;opacity:.8}}
 button,
 a,
 input,
