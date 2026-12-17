@@ -105,11 +105,9 @@ export function StoreHero() {
       }}
     >
       <div className="hero-media">
-        {slides.map((slide, i) => (
-          <div className="hero-plane" key={slide.slug} aria-hidden={i !== index}>
-            <Photo edit={slide} priority={i === 0} />
-          </div>
-        ))}
+        <div className="hero-plane" key={edit.slug} aria-hidden="false">
+          <Photo edit={edit} priority />
+        </div>
       </div>
       <div className="hero-shade" />
       <div className="store-hero-content">

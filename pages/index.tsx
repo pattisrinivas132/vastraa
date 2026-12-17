@@ -23,6 +23,7 @@ export default function Home() {
   return (
     <>
       <Head>
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link
           rel="preload"
           as="image"

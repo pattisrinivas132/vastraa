@@ -270,6 +270,9 @@ select:focus-visible {
 .hero-plane[aria-hidden="true"] {
   opacity: 0;
 }
+.hero-plane { animation: hero-reveal .45s ease both; }
+@keyframes hero-reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-plane { animation: none; } }
 .store-hero .hero-offers {
   pointer-events: auto;
   min-height: 48px;
