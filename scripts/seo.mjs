@@ -9,9 +9,6 @@ const paths = [
   "/rail/",
   "/shop/",
   "/policies/",
-  "/lookbook/",
-  "/lookbook/soft-structure/",
-  "/lookbook/after-hours/",
   ...products.map((p) => "/pieces/" + p.id + "/"),
 ];
 writeFileSync(

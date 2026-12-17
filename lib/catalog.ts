@@ -13,30 +13,6 @@ export function discountPercent(product: Product) {
 }
 
 export const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
-export const edits = [
-  {
-    slug: "soft-structure",
-    title: "Soft Structure",
-    first: "Soft",
-    last: "Structure",
-    season: "Winter 2026",
-    ids: ["oxford-sky", "polo-forest", "bone-tee", "breton"],
-    alt: "Two models in soft cotton and knit layers in a sunlit colonnade",
-    description:
-      "Sky blue oxford, forest piqué and bone cotton. Four pieces for the space between seasons.",
-  },
-  {
-    slug: "after-hours",
-    title: "After Hours",
-    first: "After",
-    last: "Hours",
-    season: "Winter 2026",
-    ids: ["henley-brick", "oversized-ochre", "cc-graphic", "hoodie-heather"],
-    alt: "A model in a brick henley against a warm ochre wall",
-    description:
-      "Brick, ochre and ink. Relaxed proportions and deeper colours for the evening.",
-  },
-];
 export const money = (amount: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",

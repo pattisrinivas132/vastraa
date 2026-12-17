@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Product, edits, productPath, nameOf } from "@/lib/catalog";
+import { Product, productPath, nameOf } from "@/lib/catalog";
 import { Favorite } from "./Shopping";
 const slides = [
-  ...edits,
+  { slug: "soft-structure", first: "Soft", last: "Structure", alt: "Two models in soft cotton and knit layers in a sunlit colonnade" },
+  { slug: "after-hours", first: "After", last: "Hours", alt: "A model in a brick henley against a warm ochre wall" },
   { slug: "city-denim", first: "City", last: "Denim", alt: "Indigo denim jacket over a white tee on a rooftop" },
   { slug: "natural-linen", first: "Natural", last: "Linen", alt: "Ivory linen shirt and tailored trousers in afternoon light" },
   { slug: "forest-polo", first: "Forest", last: "Polo", alt: "Dark green polo styled with sand trousers on stone steps" },
 ];
-export function Photo({
+function Photo({
   edit,
   priority = false,
 }: {
   edit: { slug: string; alt: string };
   priority?: boolean;
 }) {
-  const base = "/campaign/" + edit.slug;
+  const base = "/hero/" + edit.slug;
   return (
     <picture>
       <source
@@ -36,7 +37,7 @@ export function Photo({
     </picture>
   );
 }
-export function Campaign() {
+export function StoreHero() {
   const [index, setIndex] = useState(0);
   const root = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -86,8 +87,8 @@ export function Campaign() {
   const edit = slides[index];
   return (
     <section
-      className="campaign"
-      aria-label="Winter campaign"
+      className="store-hero"
+      aria-label="Featured styles"
       ref={root}
       onTouchStart={(e) => {
         touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -110,12 +111,8 @@ export function Campaign() {
         ))}
       </div>
       <div className="hero-shade" />
-      <div className="campaign-content">
+      <div className="store-hero-content">
         <div key={edit.slug} className="hero-words">
-          <p className="kicker light">
-            <span />
-            Winter 2026 &nbsp; / &nbsp; Campaign
-          </p>
           <h1>
             <span>{edit.first}</span> <em>{edit.last}</em>
           </h1>

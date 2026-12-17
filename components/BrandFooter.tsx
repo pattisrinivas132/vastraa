@@ -28,7 +28,7 @@ export function BrandFooter() {
         </nav>
         <nav aria-label="Vastraa">
           <h2>Vastraa</h2>
-          <Link href="/lookbook/">Lookbook</Link>
+
           <Link href="/rail/">The clothing rail</Link>
           <Link href="/shop/?sort=recent">Latest offers</Link>
           <Link href="/policies/#privacy">Privacy policy</Link>

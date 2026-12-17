@@ -7,7 +7,7 @@ export function Seo({
   title,
   description,
   path = "/",
-  photo = "/campaign/soft-structure-1600.webp",
+  photo = "/hero/soft-structure-1600.webp",
   privatePage = false,
   schema,
 }: {

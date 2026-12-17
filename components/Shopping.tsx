@@ -236,8 +236,8 @@ function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate
   return (
     <>
       <details ref={shopMenu} className={"nav-departments" + (mobile ? " mobile-departments" : "")}><summary>{mobile ? "Shop by category" : "Shop"}</summary><div className="nav-category-menu"><Link onClick={closeMenu} prefetch={false} href="/shop/">All clothing</Link>{catalogCategories.map((category) => <Link onClick={closeMenu} key={category} prefetch={false} href={'/shop/?category='+encodeURIComponent(category)}>{category}</Link>)}</div></details>
-      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">Latest offers</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Top rated</Link><Link onClick={closeMenu} href="/shop/?sort=deals">Sale</Link><Link onClick={closeMenu} href="/lookbook/">The campaign edit</Link><Link onClick={closeMenu} href="/rail/">The interactive rail</Link></div></details>}
-      {!mobile && <><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=recent">Latest offers</Link><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=deals">Sale</Link><Link onClick={closeMenu} prefetch={false} href="/lookbook/">Campaign</Link></>}
+      {mobile && <details className="nav-departments mobile-discover"><summary>Discover</summary><div className="nav-category-menu"><Link onClick={closeMenu} href="/shop/?sort=recent">Latest offers</Link><Link onClick={closeMenu} href="/shop/?sort=popular">Top rated</Link><Link onClick={closeMenu} href="/shop/?sort=deals">Sale</Link><Link onClick={closeMenu} href="/rail/">The interactive rail</Link></div></details>}
+      {!mobile && <><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=recent">Latest offers</Link><Link onClick={closeMenu} prefetch={false} href="/shop/?sort=deals">Sale</Link></>}
     </>
   );
 }
