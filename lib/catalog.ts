@@ -1,6 +1,7 @@
 import catalog from "./catalog.json";
 type Entry = (typeof catalog)[number];
 export type Product = Omit<Entry, "sizes"> & { sizes: string[] };
+export const retiredIds = ["symbol-b081bcrby4", "symbol-b081cwx3nw", "symbol-b084bc7m5k"];
 export const products: Product[] = catalog;
 export const offers = products.filter(p => p.market);
 export const byRating = (a: Product, b: Product) =>

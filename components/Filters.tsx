@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { type Product } from "@/lib/catalog";
 import { Icon } from "./Icon";
 export type Filters = {
-  stores: string[];
+  brands: string[];
   sizes: string[];
   colors: string[];
   ratedOnly: boolean;
@@ -11,7 +11,7 @@ export type Filters = {
 };
 export function filterProducts(products: Product[], filters: Filters) {
   return products.filter(product =>
-    (!filters.stores.length || filters.stores.includes(product.market?.store ?? "")) &&
+    (!filters.brands.length || filters.brands.includes(product.brand)) &&
     (!filters.sizes.length || filters.sizes.some(size => product.sizes.includes(size))) &&
     (!filters.colors.length || filters.colors.includes(product.shade)) &&
     (!filters.ratedOnly || (product.market?.rating ?? 0) >= 4) &&
@@ -39,7 +39,7 @@ export function FilterPanel({
   }, [open, value]);
   const sizes = Array.from(new Set(products.flatMap(p => p.sizes)));
   const colors = Array.from(new Set(products.map((p) => p.shade)));
-  function toggle(key: "stores" | "sizes" | "colors", item: string) {
+  function toggle(key: "brands" | "sizes" | "colors", item: string) {
     setDraft((d) => ({
       ...d,
       [key]: d[key].includes(item)
@@ -81,15 +81,15 @@ export function FilterPanel({
             <Icon name="close" />
           </button>
         </div>
-        <fieldset className="filter-group">
-          <legend>Retailer</legend>
+        <details className="filter-group brand-filter">
+          <summary>Brand{draft.brands.length ? " · "+draft.brands.length : ""}</summary>
           <div className="filter-pills">
-            {Array.from(new Set(products.map(p => p.market?.store))).map(store => store && (
-              <button type="button" key={store} aria-pressed={draft.stores.includes(store)}
-                onClick={() => toggle("stores", store)}>{store}</button>
+            {Array.from(new Set(products.map(p => p.brand))).sort().map(brand => (
+              <button type="button" key={brand} aria-pressed={draft.brands.includes(brand)}
+                onClick={() => toggle("brands", brand)}>{brand}</button>
             ))}
           </div>
-        </fieldset>
+        </details>
         <fieldset className="filter-group">
           <legend>Listed sizes</legend>
           <div className="filter-pills">
@@ -176,7 +176,7 @@ export function FilterPanel({
             className="textlink"
             onClick={() =>
               setDraft({
-                stores: [],
+                brands: [],
                 sizes: [],
                 colors: [],
                 ratedOnly: false,

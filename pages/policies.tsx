@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Seo } from "@/components/Seo";
 
 const policies = [
-  ["Retailer offers", "You can add any listed item to your Vastraa bag. Prices and ratings reflect the date shown. Adding a piece does not reserve stock or confirm size availability. Purchases made on another website follow that retailer’s policies."],
+  ["Product information", "Ratings and review excerpts are imported product feedback. They do not represent verified purchases on Vastraa. Adding an item to your bag does not reserve stock."],
   ["Shipping & delivery", "Checkout shows estimated delivery charges. Orders are not currently shipped and no payment is taken."],
   ["Returns & exchanges", "Saved order summaries are not purchases. There is nothing to return or exchange."],
   ["Privacy", "Your bag and saved pieces are stored in this browser. Saving an order summary sends the selected items, sizes, quantities and delivery option to the store."],

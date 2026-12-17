@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 
 const categories = ["All pieces", ...catalogCategories];
 const emptyFilters: Filters = {
-  stores: [],
+  brands: [],
   sizes: [],
   colors: [],
   ratedOnly: false,
@@ -52,7 +52,7 @@ export default function Shop() {
     }
   }, [collection, sort, filters]);
   const activeFilterCount =
-    filters.stores.length +
+    filters.brands.length +
     filters.sizes.length +
     filters.colors.length +
     Number(filters.ratedOnly) +
@@ -62,13 +62,13 @@ export default function Shop() {
     <div className="wrap collection-page">
       <Seo
         title="Shop Men’s Clothing"
-        description="Shop the complete Vastraa edit of shirts, T-shirts and layers. Filter by size, colour, retailer and price."
+        description="Shop the complete Vastraa edit of shirts, T-shirts and layers. Filter by size, colour, brand and price."
         path="/shop/"
       />
       <div className="page-heading">
         <h1>{category !== "All pieces" ? category : deal ? (maxDeal < 100 ? deal + "–" + maxDeal + "% off" : deal + "% off or more") : budget ? "Under ₹500" : sort === "popular" ? "Top rated" : sort === "deals" ? "Biggest discounts" : sort === "recent" ? "Latest offers" : <>Shop <em>all</em></>}</h1>
       </div>
-      <p className="offer-date">Prices recorded 16 Dec 2026 · Confirm availability with the retailer.</p>
+      <p className="offer-date">Prices recorded 16 Dec 2026</p>
       <div className="filterbar">
         <div className="tabs" aria-label="Product category">
           {categories.map((item) => (

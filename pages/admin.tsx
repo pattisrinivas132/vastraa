@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { catalogCategories, money, products } from "@/lib/catalog";
+import { catalogCategories, money, products, retiredIds } from "@/lib/catalog";
 import { Seo } from "@/components/Seo";
 import { Icon } from "@/components/Icon";
 
@@ -23,7 +23,7 @@ export default function Admin() {
     try { custom = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch {}
     const existing = products.map((p) => ({ id: p.id, name: p.name, category: p.category, price: p.price, shade: p.shade, material: p.material || p.details[0], fit: p.fit || p.details[1], sku: p.sku || `VC-${p.id.toUpperCase()}`, stock: p.market ? 0 : 24, image: p.image, sizes: p.sizes, description: p.description, status: "Active" as const }));
     const byId = new Map<string, AdminProduct>(existing.map((p) => [p.id, p]));
-    custom.forEach((p) => { if (p.status === "Removed") byId.delete(p.id); else byId.set(p.id, p); });
+    custom.filter(p => !retiredIds.includes(p.id)).forEach((p) => { if (p.status === "Removed") byId.delete(p.id); else byId.set(p.id, p); });
     setItems([...byId.values()]);
   }, []);
   const visible = useMemo(() => items.filter((p) => (category === "All departments" || p.category === category) && `${p.name} ${p.sku} ${p.category}`.toLowerCase().includes(query.toLowerCase())), [items, category, query]);

@@ -1991,7 +1991,6 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
   margin-top: .25rem;
   font-size: 1rem;
 }
-.offer-card .card-info .market-name { display: block; color: #606060; font-size: .85rem; }
 .offer-page .pdp-grid > * { min-width: 0; }
 .offer-page .pdp-photo { background: #f7f7f6; }
 .offer-page .pdp-photo > img { padding: 0; object-fit: contain; }
@@ -2039,3 +2038,8 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 .customer-ratings blockquote b { white-space: nowrap; }
 .customer-ratings blockquote p { margin: 0; }
 .customer-ratings .textlink { margin-top: .75rem; }
+
+.review-heading { font-size: .95rem; font-weight: 600; margin: 1rem 0 .5rem; }
+.customer-ratings .fit-feedback { line-height: 1.6; }
+.brand-filter summary { cursor: pointer; font-weight: 600; }
+.brand-filter[open] summary { margin-bottom: .85rem; }

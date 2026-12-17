@@ -24,16 +24,17 @@ export function MarketplaceDetails({ product }: { product: Product }) {
 
 export function MarketplaceReviews({ product }: { product: Product }) {
   const offer = product.market;
-  if (!offer) return null;
+  if (!offer) return (
+    <section className="customer-ratings" id="reviews">
+      <h2>Ratings &amp; reviews</h2>
+      <p className="offer-note">No reviews yet.</p>
+    </section>
+  );
   const count = offer.votes.toLocaleString("en-IN");
   return (
-    <>
-      <p className="offer-note">
-        {offer.source ? <a href={offer.source} target="_blank" rel="noopener noreferrer">Price History</a> : offer.store}
-        {" · "}Price and ratings recorded {offer.checked}.
-      </p>
       <section className="customer-ratings" id="reviews">
         <h2>Ratings &amp; reviews</h2>
+        <p className="offer-note">Imported ratings and feedback · {offer.checked}</p>
         <div className="score-summary">
           <div>
             <strong>{offer.rating.toFixed(1)} <span>★</span></strong>
@@ -51,19 +52,15 @@ export function MarketplaceReviews({ product }: { product: Product }) {
               )).reverse()}
             </ol>
           )}
-          {offer.source && <p>Price History reports {(offer.rating * 2).toFixed(1)}/10. The score shown here is out of five.</p>}
         </div>
         {offer.feedback && <p className="fit-feedback">{offer.feedback}</p>}
+        {!!offer.reviews?.length && <h3 className="review-heading">Selected review excerpts</h3>}
         {offer.reviews?.map(({stars, text}, i) => (
           <blockquote key={i}>
             <b>{stars} ★</b>
             <p>{text}</p>
           </blockquote>
         ))}
-        <a className="textlink" href={offer.url} target="_blank" rel="noopener noreferrer">
-          Read reviews on {offer.store} ↗
-        </a>
       </section>
-    </>
   );
 }

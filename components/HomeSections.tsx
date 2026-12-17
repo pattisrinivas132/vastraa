@@ -51,7 +51,7 @@ export function SaleEdits() {
         <h2>{title}</h2>
         <Link className="textlink" href={href}>View all&nbsp; ›</Link>
       </div>
-      {title === "Latest offers" && <p className="offer-date">Prices recorded 16 Dec 2026 · Check current offers on each retailer’s site.</p>}
+      {title === "Latest offers" && <p className="offer-date">Prices recorded 16 Dec 2026</p>}
       <ProductCarousel items={items} label={title} />
     </section>
   ));

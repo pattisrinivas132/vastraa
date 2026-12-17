@@ -279,8 +279,6 @@
     "featured": false,
     "sku": "roadster-teal-shirt",
     "market": {
-      "store": "Myntra",
-      "url": "https://www.myntra.com/shirts/roadster/roadster-men-teal-blue-slim-fit-solid-casual-shirt/14641446/buy",
       "rating": 4.2,
       "votes": 34847,
       "reviewCount": 5357,
@@ -292,41 +290,6 @@
         20243
       ],
       "feedback": "70% of respondents found the fit just right and 78% said the length was right.",
-      "checked": "16 Dec 2026"
-    }
-  },
-  {
-    "id": "symbol-b081bcrby4",
-    "name": "Polo T-shirt",
-    "brand": "Symbol",
-    "category": "T-shirts",
-    "kind": "tee",
-    "shade": "Orange",
-    "color": "#ed9225",
-    "price": 399,
-    "compareAtPrice": 799,
-    "tag": "₹399",
-    "description": "Cotton rich · Regular fit · Orange",
-    "details": [
-      "Cotton rich",
-      "Regular fit",
-      "Orange"
-    ],
-    "material": "Cotton rich",
-    "fit": "Regular fit",
-    "sizes": [],
-    "availability": "external",
-    "image": "/offers/symbol-b081bcrby4-0.webp",
-    "backImage": "/offers/symbol-b081bcrby4-1.webp",
-    "sideImage": "/offers/symbol-b081bcrby4-2.webp",
-    "featured": false,
-    "sku": "symbol-b081bcrby4",
-    "market": {
-      "store": "Amazon",
-      "url": "https://www.amazon.in/dp/B081BCRBY4",
-      "source": "https://pricehistory.app/p/amazon-brand-symbol-mens-solid-cotton-rich-ZwZvQvyp",
-      "rating": 3.8,
-      "votes": 1783,
       "checked": "16 Dec 2026"
     }
   },
@@ -366,8 +329,6 @@
     "featured": false,
     "sku": "rare-rabbit-solid-casual-shirt-dey5b7",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/rare-rabbit-men-solid-casual-grey-shirt/p/itm52aa2cc2fb33c?pid=SHTHMAQYYRDEY5B7",
       "rating": 4.3,
       "votes": 1023,
       "reviewCount": 59,
@@ -426,8 +387,6 @@
     "featured": false,
     "sku": "puma-polo-t-shirt-dznybz",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/puma-solid-men-polo-neck-beige-t-shirt/p/itm2ee8a85ab6538?pid=TSHHRV2ARTDZNYBZ",
       "rating": 4.4,
       "votes": 480,
       "reviewCount": 23,
@@ -487,8 +446,6 @@
     "featured": false,
     "sku": "levi-s-tapered-jeans-tkzsgy",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/levi-s-tapered-fit-men-dark-blue-jeans/p/itm64cafd2bf0cde?pid=JEAHZGT2DSTKZSGY",
       "rating": 4.2,
       "votes": 406,
       "reviewCount": 14,
@@ -544,8 +501,6 @@
     "featured": false,
     "sku": "kotty-relaxed-trousers-y4ywzx",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/kotty-relaxed-men-beige-trousers/p/itm02e15f4865929?pid=TROHNUGA2UY4YWZX",
       "rating": 4,
       "votes": 1486,
       "reviewCount": 190,
@@ -597,8 +552,6 @@
     "featured": false,
     "sku": "cantabil-quilted-jacket-zg2qyy",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/cantabil-full-sleeve-solid-men-jacket/p/itm476575d8d578f?pid=JCKH4K3AVRZG2QYY",
       "rating": 4,
       "votes": 52,
       "reviewCount": 3,
@@ -654,8 +607,6 @@
     "featured": false,
     "sku": "loomzy-solid-hoodie-u4tygj",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/loomzy-full-sleeve-solid-men-sweatshirt/p/itm01705499d06f0?pid=SWSHRNJ8JYU4TYGJ",
       "rating": 4,
       "votes": 343,
       "reviewCount": 95,
@@ -712,8 +663,6 @@
     "featured": false,
     "sku": "reebok-track-pants-dm5s9s",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/reebok-solid-men-green-track-pants/p/itm192be83531d47?pid=TKPHZFNEUYDM5S9S",
       "rating": 4.3,
       "votes": 12,
       "reviewCount": 1,
@@ -768,8 +717,6 @@
     "featured": false,
     "sku": "bellstone-cargo-shorts-myy4us",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/bellstone-solid-men-grey-cargo-shorts/p/itm2b833c359ca61?pid=SRTHHFUMMPMYY4US",
       "rating": 3.8,
       "votes": 1115,
       "reviewCount": 96,
@@ -826,8 +773,6 @@
     "featured": false,
     "sku": "vdlooks-striped-casual-shirt-6drmwz",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/vdlooks-men-striped-casual-multicolor-shirt/p/itm5ff17013ff7e3?pid=SHTHNHGUUA6DRMWZ",
       "rating": 3.9,
       "votes": 2443,
       "reviewCount": 186,
@@ -884,8 +829,6 @@
     "featured": false,
     "sku": "arete-fashions-graphic-crew-neck-t-shirt-t8mwz3",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/arete-fashions-graphic-print-men-crew-neck-white-t-shirt/p/itm9a8db74375c43?pid=TSHHSTRHEZT8MWZ3",
       "rating": 4.6,
       "votes": 32,
       "reviewCount": 3,
@@ -939,8 +882,6 @@
     "featured": false,
     "sku": "the-indian-garage-co-straight-jeans-pgtdxh",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/indian-garage-co-straight-fit-men-blue-jeans/p/itm76b3ba4be5c62?pid=JEAHF8BXPYPGTDXH",
       "rating": 4.1,
       "votes": 149,
       "reviewCount": 5,
@@ -994,8 +935,6 @@
     "featured": false,
     "sku": "el-cielo-regular-trousers-ehudhx",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/el-cielo-regular-fit-men-beige-trousers/p/itm9089d81cb80d5?pid=TROGEJJ6WZEHUDHX",
       "rating": 3.8,
       "votes": 148550,
       "reviewCount": 8149,
@@ -1051,8 +990,6 @@
     "featured": false,
     "sku": "plus91-colour-block-jacket-jkfktq",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/plus91-full-sleeve-colorblock-men-jacket/p/itm744221be4e11a?pid=JCKHPXYWZNJKFKTQ",
       "rating": 3.7,
       "votes": 7474,
       "reviewCount": 401,
@@ -1108,8 +1045,6 @@
     "featured": false,
     "sku": "tripr-graphic-hoodie-kegpnq",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/tripr-full-sleeve-graphic-print-men-sweatshirt/p/itm84e3780acac49?pid=SWSHSHMGQWKEGPNQ",
       "rating": 4,
       "votes": 2827,
       "reviewCount": 197,
@@ -1120,12 +1055,7 @@
         478,
         1578
       ],
-      "reviews": [
-        {
-          "stars": 4,
-          "text": "Thanks Flipkart.... 💙✨"
-        }
-      ],
+      "reviews": [],
       "checked": "16 Dec 2026"
     }
   },
@@ -1161,8 +1091,6 @@
     "featured": false,
     "sku": "keesun-striped-track-pants-n5uvnj",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/keesun-striped-men-beige-track-pants/p/itmf106531cde0ea?pid=TKPHM2EGE4N5UVNJ",
       "rating": 4,
       "votes": 2447,
       "reviewCount": 160,
@@ -1218,8 +1146,6 @@
     "featured": false,
     "sku": "coastal-clothier-cargo-shorts-pack-of-2-phgpju",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/coastal-clothier-solid-men-black-grey-cargo-shorts/p/itmc38bf2789f55f?pid=SRTHPQKQZAPHGPJU",
       "rating": 3.9,
       "votes": 229,
       "reviewCount": 10,
@@ -1278,8 +1204,6 @@
     "featured": false,
     "sku": "spoque-textured-casual-shirt-ymzztn",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/spoque-men-self-design-casual-grey-shirt/p/itm6654713c76d6f?pid=SHTHGGF7CZYMZZTN",
       "rating": 4.1,
       "votes": 5836,
       "reviewCount": 334,
@@ -1336,8 +1260,6 @@
     "featured": false,
     "sku": "aachipan-colour-block-polo-jm6frx",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/aachipan-colorblock-men-polo-neck-dark-blue-t-shirt/p/itm0054fcd5a5182?pid=TSHHR5AYYKJM6FRX",
       "rating": 3.9,
       "votes": 274,
       "reviewCount": 12,
@@ -1395,8 +1317,6 @@
     "featured": false,
     "sku": "high-denim-straight-jeans-kr2sxh",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/high-denim-straight-fit-men-grey-jeans/p/itmf776184d6cd39?pid=JEAHJT3639KR2SXH",
       "rating": 3.8,
       "votes": 6533,
       "reviewCount": 380,
@@ -1452,8 +1372,6 @@
     "featured": false,
     "sku": "hustlewell-loose-trousers-ddznuq",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/hustlewell-loose-fit-men-grey-trousers/p/itm6fa51a5f780ed?pid=TROHMP8WYPDDZNUQ",
       "rating": 3.7,
       "votes": 2305,
       "reviewCount": 191,
@@ -1513,8 +1431,6 @@
     "featured": false,
     "sku": "motrex-appliqu-jacket-zk4wx6",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/motrex-full-sleeve-applique-men-jacket/p/itm4e806a0bcb999?pid=JCKGUHRKWKZK4WX6",
       "rating": 3.9,
       "votes": 52880,
       "reviewCount": 2570,
@@ -1569,8 +1485,6 @@
     "featured": false,
     "sku": "m2hit-printed-zip-hoodie-xkvayz",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/m2hit-full-sleeve-printed-men-sweatshirt/p/itm96cfa2c61e842?pid=SWSHPTHWG9XKVAYZ",
       "rating": 3.8,
       "votes": 627,
       "reviewCount": 35,
@@ -1626,8 +1540,6 @@
     "featured": false,
     "sku": "paralians-striped-track-pants-hhgagx",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/paralians-striped-men-black-track-pants/p/itm22fbcfdfbd744?pid=TKPHHPKYKJHHGAGX",
       "rating": 3.8,
       "votes": 5268,
       "reviewCount": 300,
@@ -1683,8 +1595,6 @@
     "featured": false,
     "sku": "adrenex-training-shorts-pack-of-2-vm79ep",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/adrenex-solid-men-black-orange-basic-shorts/p/itm8f675cd56bbb8?pid=SRTHK3QMBXVM79EP",
       "rating": 3.7,
       "votes": 101357,
       "reviewCount": 5332,
@@ -1741,8 +1651,6 @@
     "featured": false,
     "sku": "nortex-embroidered-shirt-ctuyby",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/nortex-men-embroidered-casual-cream-shirt/p/itm72f37dc0b24a0?pid=SHTHNZXUNECTUYBY",
       "rating": 4.1,
       "votes": 1485,
       "reviewCount": 660,
@@ -1799,8 +1707,6 @@
     "featured": false,
     "sku": "trillion-henley-t-shirt-wph3fg",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/trillion-solid-men-henley-neck-black-t-shirt/p/itm4116706c0c981?pid=TSHHHVJZDBWPH3FG",
       "rating": 4.1,
       "votes": 578,
       "reviewCount": 36,
@@ -1857,8 +1763,6 @@
     "featured": false,
     "sku": "7-cuts-straight-jeans-xpagnk",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/7-cuts-straight-fit-men-grey-jeans/p/itm7387f0e63ee49?pid=JEAHZ2XUCRXPAGNK",
       "rating": 3.7,
       "votes": 1949,
       "reviewCount": 116,
@@ -1915,8 +1819,6 @@
     "featured": false,
     "sku": "roadster-slim-trousers-2aszmh",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/roadster-slim-fit-men-blue-trousers/p/itmcc121a9fb9c63?pid=TROG9EVF3F2ASZMH",
       "rating": 3.9,
       "votes": 481,
       "reviewCount": 52,
@@ -1972,8 +1874,6 @@
     "featured": false,
     "sku": "clwn-sleeveless-jacket-3ef9bv",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/clwn-half-sleeve-solid-men-jacket/p/itm907a8c887b9eb?pid=JCKHP8KNHH3EF9BV",
       "rating": 3.7,
       "votes": 2393,
       "reviewCount": 207,
@@ -2029,8 +1929,6 @@
     "featured": false,
     "sku": "greensixapparel-fleece-hoodie-aptpwm",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/greensixapparel-full-sleeve-solid-men-sweatshirt/p/itmb2727937a49a2?pid=SWSHPSJZZUAPTPWM",
       "rating": 4.8,
       "votes": 14,
       "reviewCount": 2,
@@ -2089,8 +1987,6 @@
     "featured": false,
     "sku": "joggers-park-colour-block-track-pants-fddgfp",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/joggers-park-colorblock-men-multicolor-track-pants/p/itmab02ee9408fcb?pid=TKPHJ2EVGPFDDGFP",
       "rating": 3.9,
       "votes": 21351,
       "reviewCount": 968,
@@ -2142,8 +2038,6 @@
     "featured": false,
     "sku": "wereko-casual-shorts-pack-of-3-gag6ph",
     "market": {
-      "store": "Flipkart",
-      "url": "https://www.flipkart.com/wereko-self-design-men-dark-blue-silver-black-casual-shorts/p/itmfb86cbc52e2e1?pid=SRTHY2FDZWGAG6PH",
       "rating": 4,
       "votes": 19394,
       "reviewCount": 620,
@@ -2198,8 +2092,6 @@
     "featured": false,
     "sku": "roadster-black-polo",
     "market": {
-      "store": "Myntra",
-      "url": "https://www.myntra.com/tshirts/roadster/roadster-men-polo-collar-t-shirt/22981744/buy",
       "rating": 4.1,
       "votes": 26753,
       "reviewCount": 4578,
@@ -2211,76 +2103,6 @@
         14941
       ],
       "feedback": "72% of respondents found the fit just right and 74% said the length was right.",
-      "checked": "16 Dec 2026"
-    }
-  },
-  {
-    "id": "symbol-b081cwx3nw",
-    "name": "Polo T-shirts – Pack of 2",
-    "brand": "Symbol",
-    "category": "T-shirts",
-    "kind": "tee",
-    "shade": "Green, Pink",
-    "color": "#385d48",
-    "price": 609,
-    "compareAtPrice": 2198,
-    "tag": "₹609",
-    "description": "Cotton rich · Regular fit · Green, Pink",
-    "details": [
-      "Cotton rich",
-      "Regular fit",
-      "Green, Pink"
-    ],
-    "material": "Cotton rich",
-    "fit": "Regular fit",
-    "sizes": [],
-    "availability": "external",
-    "image": "/offers/symbol-b081cwx3nw-0.webp",
-    "backImage": "/offers/symbol-b081cwx3nw-1.webp",
-    "sideImage": "/offers/symbol-b081cwx3nw-2.webp",
-    "featured": false,
-    "sku": "symbol-b081cwx3nw",
-    "market": {
-      "store": "Amazon",
-      "url": "https://www.amazon.in/dp/B081CWX3NW",
-      "source": "https://pricehistory.app/p/QUWwyfmb",
-      "rating": 3.8,
-      "votes": 918,
-      "checked": "16 Dec 2026"
-    }
-  },
-  {
-    "id": "symbol-b084bc7m5k",
-    "name": "Polo T-shirts – Pack of 2",
-    "brand": "Symbol",
-    "category": "T-shirts",
-    "kind": "tee",
-    "shade": "Black, White",
-    "color": "#212121",
-    "price": 559,
-    "compareAtPrice": 1399,
-    "tag": "₹559",
-    "description": "Cotton · Regular fit · Black, White",
-    "details": [
-      "Cotton",
-      "Regular fit",
-      "Black, White"
-    ],
-    "material": "Cotton",
-    "fit": "Regular fit",
-    "sizes": [],
-    "availability": "external",
-    "image": "/offers/symbol-b084bc7m5k-0.webp",
-    "backImage": "/offers/symbol-b084bc7m5k-1.webp",
-    "sideImage": "/offers/symbol-b084bc7m5k-2.webp",
-    "featured": false,
-    "sku": "symbol-b084bc7m5k",
-    "market": {
-      "store": "Amazon",
-      "url": "https://www.amazon.in/dp/B084BC7M5K",
-      "source": "https://pricehistory.app/p/amazon-brand-symbol-mens-cotton-regular-fit-HjWfPemb",
-      "rating": 4,
-      "votes": 129,
       "checked": "16 Dec 2026"
     }
   }

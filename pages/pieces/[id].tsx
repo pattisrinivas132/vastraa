@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   products,
+  retiredIds,
   productPath,
   pendingSize,
   sizes,
@@ -15,7 +16,7 @@ import { Seo, origin } from "@/components/Seo";
 import { Icon } from "@/components/Icon";
 export function getStaticPaths() {
   return {
-    paths: products.map((p) => ({ params: { id: p.id } })),
+    paths: [...products.map(p => p.id), ...retiredIds].map(id => ({ params: { id } })),
     fallback: false,
   };
 }
@@ -23,6 +24,23 @@ export function getStaticProps({ params }: { params: { id: string } }) {
   return { props: { id: params.id } };
 }
 export default function Piece({ id }: { id: string }) {
+  if (retiredIds.includes(id)) {
+    return (
+      <div className="wrap collection-page">
+        <Seo title="Product unavailable" description="Browse similar T-shirts." path="/shop/" privatePage />
+        <div className="page-heading"><h1>This item is no longer available</h1></div>
+        <div className="section-head">
+          <h2>More T-shirts</h2>
+          <Link className="textlink" href="/shop/?category=T-shirts">View all</Link>
+        </div>
+        <Grid items={products.filter(item => item.market && item.category === "T-shirts").slice(0, 4)} />
+      </div>
+    );
+  }
+  return <AvailablePiece id={id} />;
+}
+
+function AvailablePiece({ id }: { id: string }) {
   const p = getProduct(id)!;
   const { add } = useShop(),
     [face, setFace] = useState(0),
@@ -193,7 +211,7 @@ export default function Piece({ id }: { id: string }) {
               Add to the bag <Icon name="bag" size={18} />
             </button>
           </div>
-          {p.market ? <MarketplaceReviews product={p} /> : (
+          {!p.market && (
             <>
               {p.featured && (
                 <details className="accordion">
@@ -204,6 +222,7 @@ export default function Piece({ id }: { id: string }) {
               <Link href="/policies/#shipping" className="textlink">Shipping &amp; returns</Link>
             </>
           )}
+          <MarketplaceReviews product={p} />
           <div className="pdp-share">
             <span>Share this piece</span>
             <button className="textlink" onClick={async () => {

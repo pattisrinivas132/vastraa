@@ -227,7 +227,6 @@ export function Card({
           <b>{p.tag}</b>
           {p.compareAtPrice && p.compareAtPrice > p.price && <del>₹{p.compareAtPrice.toLocaleString("en-IN")}</del>}
         </span>
-        {p.market && <small className="market-name">{p.market.store}{p.market.source && " via Price History"}</small>}
       </div>
     </article>
   );
