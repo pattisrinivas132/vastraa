@@ -18,18 +18,19 @@ export function MarketplaceDetails({ product }: { product: Product }) {
         </>}
       </div>
       <p className="pdp-desc">{product.description}</p>
-      {!!product.sizes.length && (
-        <div className="offer-sizes">
-          <h2>Listed sizes</h2>
-          <ul>{product.sizes.map(size => <li key={size}>{size}</li>)}</ul>
-        </div>
-      )}
-      <a className="btn dark offer-buy" href={offer.url} target="_blank" rel="noopener noreferrer">
-        Shop on {offer.store} ↗
-      </a>
+    </>
+  );
+}
+
+export function MarketplaceReviews({ product }: { product: Product }) {
+  const offer = product.market;
+  if (!offer) return null;
+  const count = offer.votes.toLocaleString("en-IN");
+  return (
+    <>
       <p className="offer-note">
         {offer.source ? <a href={offer.source} target="_blank" rel="noopener noreferrer">Price History</a> : offer.store}
-        {" · "}Snapshot collected {offer.checked}. Confirm price, size and stock on {offer.store}.
+        {" · "}Price and ratings recorded {offer.checked}.
       </p>
       <section className="customer-ratings" id="reviews">
         <h2>Ratings &amp; reviews</h2>

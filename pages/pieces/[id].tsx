@@ -3,12 +3,13 @@ import Link from "next/link";
 import {
   products,
   productPath,
+  pendingSize,
   sizes,
   getProduct,
   nameOf,
 } from "@/lib/catalog";
 import { Favorite, useShop } from "@/components/Shopping";
-import { MarketplaceDetails } from "@/components/MarketplaceDetails";
+import { MarketplaceDetails, MarketplaceReviews } from "@/components/MarketplaceDetails";
 import { Grid } from "@/components/Edit";
 import { Seo, origin } from "@/components/Seo";
 import { Icon } from "@/components/Icon";
@@ -63,12 +64,12 @@ export default function Piece({ id }: { id: string }) {
     url: origin + productPath(p),
   };
   const submit = () => {
-    if (!size) {
+    if (p.sizes.length && !size) {
       setMissing(true);
       firstSize.current?.focus();
       return;
     }
-    add(id, size, quantity);
+    add(id, p.sizes.length ? size : pendingSize, quantity);
   };
   const hasChestGuide = ["T-shirts", "Shirts", "Jackets", "Layers", "Hoodies"].includes(p.category);
   return (
@@ -131,61 +132,69 @@ export default function Piece({ id }: { id: string }) {
                 <i style={{ background: p.color }} />
                 {p.shade}
               </p>
-              <fieldset>
-                <legend>Choose a size</legend>
-                <div className="size-options">
-                  {p.sizes.map((s, i) => (
-                    <button
-                      key={s}
-                      ref={i === 0 ? firstSize : undefined}
-                      aria-pressed={s === size}
-                      onClick={() => {
-                        setSize(s);
-                        setMissing(false);
-                      }}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              {hasChestGuide && (
-                <button className="textlink size-guide" onClick={() => guide.current?.showModal()}>
-                  Size guide
-                </button>
-              )}
-              {missing && (
-                <p className="form-error" role="alert">
-                  Choose a size to add this piece.
-                </p>
-              )}
-              <div className="quantity-control">
-                <span>Quantity</span>
-                <div>
+            </>
+          )}
+          {p.sizes.length > 0 ? (
+            <fieldset>
+              <legend>Choose a size</legend>
+              <div className="size-options">
+                {p.sizes.map((s, i) => (
                   <button
-                    type="button"
-                    aria-label="Decrease quantity"
-                    disabled={quantity === 1}
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    key={s}
+                    ref={i === 0 ? firstSize : undefined}
+                    aria-pressed={s === size}
+                    onClick={() => {
+                      setSize(s);
+                      setMissing(false);
+                    }}
                   >
-                    −
+                    {s}
                   </button>
-                  <span aria-live="polite">{quantity}</span>
-                  <button
-                    type="button"
-                    aria-label="Increase quantity"
-                    disabled={quantity === 10}
-                    onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                  >
-                    +
-                  </button>
-                </div>
+                ))}
               </div>
-              <div className="pdp-actions">
-                <button className="btn dark buy" onClick={submit}>
-                  Add to bag <Icon name="bag" size={18} />
-                </button>
-              </div>
+            </fieldset>
+          ) : (
+            <p className="offer-note">Size information is unavailable. You can add this item without a size.</p>
+          )}
+          {!p.market && hasChestGuide && (
+            <button className="textlink size-guide" onClick={() => guide.current?.showModal()}>
+              Size guide
+            </button>
+          )}
+          {missing && (
+            <p className="form-error" role="alert">
+              Choose a size to add this piece.
+            </p>
+          )}
+          <div className="quantity-control">
+            <span>Quantity</span>
+            <div>
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                disabled={quantity === 1}
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              >
+                −
+              </button>
+              <span aria-live="polite">{quantity}</span>
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                disabled={quantity === 10}
+                onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div className="pdp-actions">
+            <button className="btn dark buy" onClick={submit}>
+              Add to the bag <Icon name="bag" size={18} />
+            </button>
+          </div>
+          {p.market ? <MarketplaceReviews product={p} /> : (
+            <>
               {p.featured && (
                 <details className="accordion">
                   <summary>Product details <Icon name="plus" size={17} /></summary>

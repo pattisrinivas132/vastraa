@@ -45,13 +45,15 @@ export const money = (amount: number) =>
 export const productPath = (p: Product) => "/pieces/" + p.id + "/";
 export const nameOf = (p: Product) => p.name.split(" · ")[0];
 export const getProduct = (id: string) => products.find((p) => p.id === id);
+export const pendingSize = "Unconfirmed";
 export type Line = { id: string; size: string; qty: number };
 export function validLine(value: unknown): value is Line {
   if (!value || typeof value !== "object") return false;
   const line = value as Line;
+  const product = getProduct(line.id);
+  if (!product || !(product.availability === "in-stock" || (product.market && product.availability === "external"))) return false;
   return (
-    getProduct(line.id)?.availability === "in-stock" &&
-    sizes.some((s) => s === line.size) &&
+    (product.sizes.length ? product.sizes.includes(line.size) : line.size === pendingSize) &&
     Number.isInteger(line.qty) &&
     line.qty > 0 &&
     line.qty <= 10

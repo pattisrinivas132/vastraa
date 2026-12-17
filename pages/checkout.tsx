@@ -134,7 +134,7 @@ export default function Checkout() {
                   <div>
                     {nameOf(p)}
                     <small>
-                      {p.shade} · {l.size} · Qty {l.qty}
+                      {p.shade} · Size {l.size} · Qty {l.qty}
                     </small>
                   </div>
                   <b>{money(p.price * l.qty)}</b>

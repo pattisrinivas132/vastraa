@@ -365,7 +365,7 @@ function Panels() {
                       <div>
                         <Link href={productPath(p)}>{nameOf(p)}</Link>
                         <small>
-                          {p.shade} · {l.size}
+                          {p.shade} · Size {l.size}
                         </small>
                         <div className="stepper">
                           <button
