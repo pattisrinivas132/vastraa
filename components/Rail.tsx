@@ -36,7 +36,7 @@ export function Rail({ standalone = false }: { standalone?: boolean }) {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px" },
+      { rootMargin: "0px 0px -35% 0px" },
     );
     observer.observe(ref.current);
     return () => observer.disconnect();

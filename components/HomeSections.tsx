@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { Grid } from "@/components/Edit";
 import { offers, byRating, catalogCategories, discountPercent, type Product } from "@/lib/catalog";
+import { sizedMediaUrl } from "@/lib/media";
 
 export function Departments() {
   return (
@@ -16,7 +17,7 @@ export function Departments() {
           return (
             <Link className="department-card" key={category} href={{ pathname: "/shop/", query: { category } }}>
               <div className="department-photo">
-                <img src={product.image} alt="" loading="lazy" width="520" height="620" />
+                <img src={sizedMediaUrl(product.image, 640)} alt="" loading="lazy" width="520" height="620" />
                 <span>{category}</span>
               </div>
             </Link>
@@ -74,7 +75,7 @@ function ProductCarousel({ items, label }: { items: Product[]; label: string }) 
       <button type="button" aria-label={"Next "+label} onClick={() => move(1)}>→</button>
     </div>
     <div className="home-product-rail" ref={track} role="region" aria-label={label}>
-      <Grid items={items}/>
+      <Grid items={items} deferImages />
     </div>
   </>;
 }

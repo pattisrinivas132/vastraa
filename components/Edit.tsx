@@ -1,4 +1,4 @@
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, sizedMediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Product, productPath, nameOf } from "@/lib/catalog";
@@ -165,12 +165,15 @@ export function Card({
         <Link
           href={productPath(p)}
           prefetch={false}
+          aria-label={`${p.compareAtPrice && p.compareAtPrice > p.price ? `Save ${Math.round((1 - p.price / p.compareAtPrice) * 100)}% ` : ""}${p.brand || "Vastraa"} ${p.name}`}
         >
           {p.compareAtPrice && p.compareAtPrice > p.price && <span className="sale-badge">Save {Math.round((1-p.price/p.compareAtPrice)*100)}%</span>}
           {near && (
             <img
               className="card-front"
-              src={frontImage}
+              src={sizedMediaUrl(frontImage, 480)}
+              srcSet={`${sizedMediaUrl(frontImage, 480)} 480w, ${sizedMediaUrl(frontImage, 720)} 720w`}
+              sizes="(max-width: 650px) 50vw, (max-width: 1000px) 33vw, 20vw"
               alt={p.brand + " " + p.name + " in " + p.shade}
               loading="lazy"
               width="330"
@@ -191,7 +194,9 @@ export function Card({
             <img
               className="card-back"
               onLoad={() => setBackReady(true)}
-              src={backImage}
+              src={sizedMediaUrl(backImage, 480)}
+              srcSet={`${sizedMediaUrl(backImage, 480)} 480w, ${sizedMediaUrl(backImage, 720)} 720w`}
+              sizes="(max-width: 650px) 50vw, (max-width: 1000px) 33vw, 20vw"
               alt=""
               loading="lazy"
               width="330"
