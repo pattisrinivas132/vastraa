@@ -149,15 +149,15 @@ export default function Admin() {
     catch (error) { setFormError(error instanceof Error ? error.message : "Cloudinary deletion failed."); }
     finally { setProductBusy(false); }
   };
-  if (session !== true) return <div className="studio-signin"><Seo title="Studio sign in" description="Vastraa admin access" privatePage/><div className="studio-signin-form"><a className="studio-signin-brand" href="/">VASTRAA <small>DIGITAL STUDIO</small></a><form onSubmit={signIn}><span className="studio-eyebrow">STUDIO WORKSPACE</span><h1>Studio sign in</h1><p>Open your workspace to manage the website.</p><label>Studio password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password"/></label>{authError && <p role="alert" className="admin-upload-error">{authError}</p>}<button type="submit" disabled={session === null}>{session === null ? "Checking access…" : "Sign in"}</button></form><a href="/">← Visit the website</a></div><div className="studio-signin-image"><div><span>CHOSEN FOR EVERY DAY</span><h2>Everyday,<br/><em>considered.</em></h2></div></div></div>;
+  if (session !== true) return <div className="studio-signin"><Seo title="Admin sign in" description="Vastraa store administration" privatePage/><div className="studio-signin-form"><a className="studio-signin-brand" href="/">VASTRAA <small>CLOTHING STORE</small></a><form onSubmit={signIn}><span className="studio-eyebrow">STORE ADMIN</span><h1>Admin sign in</h1><p>Manage your products, images, and collections.</p><label>Admin password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password"/></label>{authError && <p role="alert" className="admin-upload-error">{authError}</p>}<button type="submit" disabled={session === null}>{session === null ? "Checking access…" : "Sign in"}</button></form><a href="/">← Back to store</a></div><div className="studio-signin-image"><div><span>CHOSEN FOR EVERY DAY</span><h2>Everyday,<br/><em>considered.</em></h2></div></div></div>;
   return <div className="admin-page studio-shell">
-    <Seo title="Vastraa Studio" description="Vastraa catalogue workspace." privatePage />
+    <Seo title="Vastraa Admin" description="Manage the Vastraa clothing store." privatePage />
     <aside className="admin-sidebar studio-sidebar" aria-hidden={Boolean(selectedMedia)}>
-      <a className="studio-logo" href="/"><span>V</span><strong>Vastraa<small>Clothing Studio</small></strong></a>
+      <a className="studio-logo" href="/"><span>V</span><strong>Vastraa<small>Store Admin</small></strong></a>
       <nav className="studio-nav" aria-label="Storefront collections">
         <span className="studio-side-caption">SHOP BY CATEGORY</span>
         {catalogCategories.map(name => <button key={name} type="button" className={view === "catalogue" && category === name ? "studio-nav-active" : ""} aria-current={view === "catalogue" && category === name ? "page" : undefined} onClick={() => { setView("catalogue"); setCategory(name); setFormOpen(false); setQuery(""); }}><Icon name="bag" size={19}/>{name}</button>)}
-        <span className="studio-side-caption">WORKSPACE</span>
+        <span className="studio-side-caption">MANAGE</span>
         <button type="button" className={view === "catalogue" && category === "All products" ? "studio-nav-active" : ""} onClick={() => { setView("catalogue"); setCategory("All products"); setFormOpen(false); }}>All products</button>
         <button type="button" className={view === "media" ? "studio-nav-active" : ""} onClick={() => setView("media")}>Media library</button>
         <button type="button" className={view === "overview" ? "studio-nav-active" : ""} onClick={() => setView("overview")}>Overview</button>
@@ -165,10 +165,10 @@ export default function Admin() {
       <div className="studio-sidebar-bottom"><button type="button" onClick={signOut}>Sign out</button></div>
     </aside>
     <main className="admin-main studio-main" id="studio-main" aria-hidden={Boolean(selectedMedia)}>
-      <header className="studio-topbar"><div><span>Studio workspace</span><span aria-hidden="true">/</span><strong>{view === "media" ? "Media library" : view === "catalogue" ? category : "Overview"}</strong></div><a href="/" className="studio-top-link">View website</a></header>
+      <header className="studio-topbar"><div><span>Store admin</span><span aria-hidden="true">/</span><strong>{view === "media" ? "Media library" : view === "catalogue" ? category : "Overview"}</strong></div><a href="/" className="studio-top-link">View website</a></header>
       {view === "overview" && <>
         <section className="studio-welcome" aria-labelledby="studio-welcome-title">
-          <div className="studio-welcome-copy"><span className="studio-eyebrow">VASTRAA CLOTHING STUDIO</span><h1 id="studio-welcome-title">Your clothing<br/>workspace.</h1><p>Manage the products and images customers see on Vastraa.</p><button type="button" onClick={openNew}>Add a product</button></div>
+          <div className="studio-welcome-copy"><span className="studio-eyebrow">VASTRAA STORE ADMIN</span><h1 id="studio-welcome-title">Your clothing<br/>catalogue.</h1><p>Manage the products and images customers see on Vastraa.</p><button type="button" onClick={openNew}>Add a product</button></div>
           <div className="studio-welcome-photo" role="img" aria-label="Vastraa models wearing considered everyday clothing" style={{backgroundImage:`url(${mediaUrl("/hero/soft-structure-960.webp")})`}}><span>VASTRAA / EVERYDAY CLOTHING</span></div>
         </section>
         <section className="studio-overview" aria-labelledby="studio-overview-title"><h2 className="sr-only" id="studio-overview-title">At a glance</h2>
