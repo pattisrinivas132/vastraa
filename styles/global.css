@@ -2275,3 +2275,65 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 .verdant-upload{cursor:pointer}.verdant-upload input{position:absolute;width:1px;height:1px;opacity:0}
 .verdant-section-controls p[role=status]{margin:.6rem 0 0;color:var(--va-lime)}
 @media(max-width:700px){.verdant-section-image{align-items:start}.verdant-section-preview{width:75px;height:100px}.verdant-section-actions select{max-width:100%}}
+/* Light Vastraa studio palette. The admin layout and behavior stay unchanged. */
+.verdant-admin{--va-bg:#f6f8f3;--va-panel:#ffffffed;--va-line:#dce5d9;--va-muted:#617366;--va-lime:#d9edb7;background:var(--va-bg);color:#203329}
+.verdant-admin .studio-sidebar{background:#f0f5ed;color:#203329;border-right-color:var(--va-line)}
+.verdant-admin .studio-logo,.verdant-admin .studio-logo strong{color:#203329}
+.verdant-admin .studio-logo span{background:#d8eabd;color:#25452d}
+.verdant-admin .studio-logo small,.verdant-admin .studio-side-caption{color:#6a806f}
+.verdant-admin .studio-sidebar .studio-nav button{color:#405848}
+.verdant-admin .studio-sidebar .studio-nav button:hover{background:#e2ebdc;color:#203329}
+.verdant-admin .studio-sidebar .studio-nav .studio-nav-active{background:#d5e9b7;color:#23402a}
+.verdant-admin .studio-sidebar-bottom button{color:#405848}
+.verdant-admin .studio-main,.verdant-admin .studio-topbar{background:#f6f8f3}
+.verdant-admin .studio-topbar strong{color:#203329}
+.verdant-admin .studio-top-link{background:#fff;border-color:var(--va-line);color:#304a36}
+.verdant-dashboard:before{background:linear-gradient(180deg,#f6f8f300 0%,#f6f8f3af 52%,#f6f8f3 100%)}
+.verdant-kicker{color:#4c744a}
+.verdant-intro h1{color:#203329}
+.verdant-intro h1 em{color:#4f7054}
+.verdant-intro p{color:#506753}
+.verdant-intro>button{background:#315d3d;color:#fff}
+.verdant-workspace-grid>div{background:var(--va-panel);border-color:var(--va-line);box-shadow:0 10px 32px #1d3a2520}
+.verdant-panel-heading h2{color:#203329}
+.verdant-panel-heading button{background:#f2f6ef;border-color:var(--va-line);color:#35523b}
+.verdant-panel-icon{color:#406345}
+.verdant-metric-grid button{background:#f5f8f2;border-color:#e5ece2;color:#203329}
+.verdant-metric-grid button:hover{background:#edf5e9;border-color:#aac99e}
+.verdant-metric-grid span{color:#5d7161}
+.verdant-metric-grid small{color:#4a774c}
+.verdant-progress,.verdant-category-bars i{background:#e3ebe0}
+.verdant-progress i{background:#5b8a58}
+.verdant-category-bars button{color:#334b39}
+.verdant-category-bars button:hover span{color:#396c3a}
+.verdant-category-bars i b{background:linear-gradient(90deg,#8cab79,#4b8050)}
+.verdant-quick-products button{background:#f7faf5;border-color:#e5ece2;color:#23382a}
+.verdant-quick-products button:hover{border-color:#91b38a}
+.verdant-quick-products em{color:#976b27}
+.verdant-quick-products em.is-live{color:#387347}
+.verdant-media-strip button{background:#e4ebe2}
+.verdant-admin .studio-page-heading h1,.verdant-admin .admin-list-head h2,.verdant-admin .studio-media h1{color:#203329}
+.verdant-admin .studio-primary{background:#315d3d;border-color:#315d3d;color:#fff}
+.verdant-admin .admin-section-summary>div,.verdant-admin .admin-catalog,.verdant-admin .admin-form{background:#fff;border-color:var(--va-line);color:#203329}
+.verdant-admin .admin-table th{background:#f0f5ed;color:#56705c}
+.verdant-admin .admin-table td,.verdant-admin .admin-product b{color:#26392b}
+.verdant-admin .admin-table tbody tr:hover{background:#f3f8f1}
+.verdant-admin .admin-status-filters,.verdant-admin .admin-search{background:#f4f7f1;border-color:var(--va-line);color:#304a36}
+.verdant-admin .admin-status-filters button{color:#506a55}
+.verdant-admin .admin-status-filters button[aria-pressed=true]{background:#dcefc7;color:#26452e}
+.verdant-admin .admin-search input{color:#203329}
+.verdant-admin .admin-fields input,.verdant-admin .admin-fields select,.verdant-admin .admin-fields textarea{background:#fff;color:#203329;border-color:#cbd9cb}
+.verdant-admin .admin-sizes button{background:#f0f5ed;border-color:#c6d8c3;color:#2b4b34}
+.verdant-admin .admin-sizes button[aria-pressed=true]{background:#d3e9bb;color:#24412b;border-color:#92b782}
+.verdant-admin .admin-form-title h2,.verdant-admin .admin-catalog h2{color:#203329}
+.verdant-admin .admin-row-actions button{color:#286644}
+.verdant-admin .admin-row-actions button:last-child{color:#a34b3a}
+.verdant-admin .studio-media-grid button{background:#fff;border-color:var(--va-line);color:#203329}
+.verdant-admin .studio-media-tools input,.verdant-admin .studio-media-tools select{background:#fff;border-color:var(--va-line);color:#203329}
+.verdant-admin .studio-product-editor .admin-overline{color:#4c744a}
+.verdant-admin :is(button,a,input,select,textarea):focus-visible{outline-color:#477d4b}
+.verdant-section-preview{background:#e3ebe0}
+.verdant-section-controls h2{color:#203329}
+.verdant-section-actions select,.verdant-section-actions button,.verdant-upload{background:#f4f8f1;color:#294631;border-color:var(--va-line)}
+.verdant-section-actions button:nth-last-child(2){background:#315d3d;color:#fff}
+.verdant-section-controls p[role=status]{color:#397448}

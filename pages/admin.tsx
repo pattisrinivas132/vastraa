@@ -168,7 +168,7 @@ export default function Admin() {
     </aside>
     <main className="admin-main studio-main" id="studio-main" aria-hidden={Boolean(selectedMedia)}>
       <header className="studio-topbar"><div><span>Vastraa Admin</span><span aria-hidden="true">/</span><strong>{view === "media" ? "Media library" : view === "catalogue" ? category : "Overview"}</strong></div><a href="/" className="studio-top-link">View storefront ↗</a></header>
-      {view === "overview" && <div className="verdant-dashboard" style={{backgroundImage:`linear-gradient(90deg,rgba(5,21,13,.84),rgba(5,21,13,.34)),url(${mediaUrl("/hero/soft-structure-1600.webp")})`}}>
+      {view === "overview" && <div className="verdant-dashboard" style={{backgroundImage:`linear-gradient(90deg,rgba(249,250,245,.94),rgba(249,250,245,.68)),url(${mediaUrl("/hero/soft-structure-1600.webp")})`}}>
         <section className="verdant-intro" aria-labelledby="verdant-dashboard-title">
           <div><span className="verdant-kicker">VASTRAA / STORE CONTROL</span><h1 id="verdant-dashboard-title">The collection,<br/><em>in your hands.</em></h1><p>Manage the pieces, imagery, and sections customers see on Vastraa.</p></div>
           <button type="button" onClick={openNew}><Icon name="plus" size={17}/> Add product</button>
