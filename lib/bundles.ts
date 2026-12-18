@@ -33,7 +33,7 @@ export const bundles = [
   },
 ] as const;
 
-export function bundleOffer(lines: Line[]) {
+export function bundleOffer(lines: Line[], catalogue: readonly { id: string; price: number }[] = products) {
   const remaining = new Map<string, number>();
   for (const line of lines) {
     remaining.set(line.id, (remaining.get(line.id) || 0) + line.qty);
@@ -49,7 +49,7 @@ export function bundleOffer(lines: Line[]) {
 
     const price = bundle.ids.reduce(
       (sum, id) =>
-        sum + (products.find((product) => product.id === id)?.price || 0),
+        sum + (catalogue.find((product) => product.id === id)?.price || 0),
       0,
     );
     saved += sets * Math.round(price * 0.1);

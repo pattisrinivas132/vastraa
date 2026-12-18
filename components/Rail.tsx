@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { products, productPath } from "@/lib/catalog";
+import { useLiveCatalogue } from "@/lib/managed";
 import type { RailGarment } from "./ui/product-rail-gallery";
 const Original = dynamic(() => import("./ui/product-rail-gallery"), {
   ssr: false,
@@ -24,6 +25,11 @@ const railItems = [
   return product ? { ...product, href: productPath(product), tag: undefined } : null;
 }).filter((item): item is NonNullable<typeof item> => item !== null) as RailGarment[];
 export function Rail({ standalone = false }: { standalone?: boolean }) {
+  const { products: liveProducts } = useLiveCatalogue();
+  const visibleRailItems = railItems.flatMap(item => {
+    const live = liveProducts.find(product => product.id === item.id);
+    return live ? [{ ...item, ...live, href: productPath(live), tag: undefined }] : [];
+  }) as RailGarment[];
   const ref = useRef<HTMLDivElement>(null),
     [near, setNear] = useState(standalone),
     [playing, setPlaying] = useState(true);
@@ -56,7 +62,7 @@ export function Rail({ standalone = false }: { standalone?: boolean }) {
       <div className="rail-mount">
         {near && (
           <Original
-            items={railItems}
+            items={visibleRailItems}
             hanger="none"
             heading=""
             eyebrow=""

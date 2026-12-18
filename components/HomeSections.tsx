@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Grid } from "@/components/Edit";
-import { offers, byRating, catalogCategories, discountPercent, type Product } from "@/lib/catalog";
+import { byRating, catalogCategories, discountPercent, type Product } from "@/lib/catalog";
 import { sizedMediaUrl } from "@/lib/media";
+import { useLiveCatalogue } from "@/lib/managed";
 
 export function Departments() {
+  const { products: liveProducts } = useLiveCatalogue();
+  const [sectionImages, setSectionImages] = useState<Record<string, string>>({});
+  useEffect(() => { void fetch("/api/sections", { cache: "no-store" }).then(response => response.json()).then(data => setSectionImages(Object.fromEntries((data.sections || []).filter((item: { image?: { secure_url?: string } }) => item.image?.secure_url).map((item: { name: string; image: { secure_url: string } }) => [item.name, item.image.secure_url])))).catch(() => {}); }, []);
   return (
     <section className="section wrap department-section" aria-labelledby="department-title">
       <div className="section-head">
@@ -12,12 +16,12 @@ export function Departments() {
       </div>
       <div className="department-grid">
         {catalogCategories.map(category => {
-          const product = offers.find(item => item.category === category);
+          const product = liveProducts.find(item => item.category === category);
           if (!product) return null;
           return (
             <Link className="department-card" key={category} href={{ pathname: "/shop/", query: { category } }}>
               <div className="department-photo">
-                <img src={sizedMediaUrl(product.image, 640)} alt="" loading="lazy" width="520" height="620" />
+                <img src={sizedMediaUrl(sectionImages[category] || product.image, 640)} alt="" loading="lazy" width="520" height="620" />
                 <span>{category}</span>
               </div>
             </Link>
@@ -28,7 +32,7 @@ export function Departments() {
   );
 }
 
-function curateOffers() {
+function curateOffers(offers: Product[]) {
   const used = new Set<string>();
   function select(candidates: Product[]) {
     const items = candidates.filter(p => !used.has(p.id)).slice(0, 8);
@@ -36,23 +40,22 @@ function curateOffers() {
     return items;
   }
   return [
-    { title: "Latest offers", href: "/shop/?sort=recent", items: select(catalogCategories.map(category => offers.find(p => p.category === category)!)) },
+    { title: "Latest offers", href: "/shop/?sort=recent", items: select(catalogCategories.flatMap(category => { const product = offers.find(p => p.category === category); return product ? [product] : []; })) },
     { title: "Top rated", href: "/shop/?sort=popular", items: select([...offers].sort(byRating)) },
     { title: "Biggest discounts", href: "/shop/?sort=deals", items: select([...offers].sort((a,b) => discountPercent(b) - discountPercent(a))) },
     { title: "Under ₹500", href: "/shop/?under=500", items: select(offers.filter(p => p.price < 500)) },
   ];
 }
 
-const selections = curateOffers();
-
 export function SaleEdits() {
+  const { products: liveProducts } = useLiveCatalogue();
+  const selections = curateOffers(liveProducts.filter(p => p.market));
   return selections.map(({title, href, items}) => (
     <section className="section wrap tones-product-section" key={title} aria-label={title}>
       <div className="section-head">
         <h2>{title}</h2>
         <Link className="textlink" href={href}>View all&nbsp; ›</Link>
       </div>
-      {title === "Latest offers" && <p className="offer-date">Prices recorded 16 Dec 2026</p>}
       <ProductCarousel items={items} label={title} />
     </section>
   ));

@@ -4,17 +4,18 @@ import { useRef, useState, type FormEvent } from "react";
 import { Seo } from "@/components/Seo";
 import { bundleOffer } from "@/lib/bundles";
 import { useShop } from "@/components/Shopping";
-import { getProduct, totalOf, deliveryFee, money, nameOf } from "@/lib/catalog";
+import { deliveryFee, money } from "@/lib/catalog";
 export default function Checkout() {
-  const { lines, ready, open } = useShop(),
+  const { lines, ready, open, catalogue } = useShop(),
     router = useRouter(),
     [delivery, setDelivery] = useState("standard"),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     submitting = useRef(false),
     keyRef = useRef({ fingerprint: "", key: "" });
-  const subtotal = totalOf(lines),
-    offer = bundleOffer(lines),
+  const available = [...catalogue.products, ...catalogue.newProducts];
+  const subtotal = lines.reduce((sum, line) => sum + (available.find(product => product.id === line.id)?.price || 0) * line.qty, 0),
+    offer = bundleOffer(lines, available),
     discounted = subtotal - offer.saved,
     shipping = deliveryFee(discounted, delivery);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -127,14 +128,15 @@ export default function Checkout() {
               </button>
             </div>
             {lines.map((l) => {
-              const p = getProduct(l.id)!;
+              const p = available.find(product => product.id === l.id);
+              if (!p) return null;
               return (
                 <div className="summary-line" key={l.id + l.size}>
                   <img src={p.image} alt="" />
                   <div>
-                    {nameOf(p)}
+                    {p.name}
                     <small>
-                      {p.shade} · Size {l.size} · Qty {l.qty}
+                      Size {l.size} · Qty {l.qty}
                     </small>
                   </div>
                   <b>{money(p.price * l.qty)}</b>

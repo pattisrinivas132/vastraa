@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import {
   products,
@@ -14,6 +14,7 @@ import { MarketplaceDetails, MarketplaceReviews } from "@/components/Marketplace
 import { Grid } from "@/components/Edit";
 import { Seo, origin } from "@/components/Seo";
 import { Icon } from "@/components/Icon";
+import type { ManagedProduct } from "@/lib/managed";
 export function getStaticPaths() {
   return {
     paths: [...products.map(p => p.id), ...retiredIds].map(id => ({ params: { id } })),
@@ -41,7 +42,11 @@ export default function Piece({ id }: { id: string }) {
 }
 
 function AvailablePiece({ id }: { id: string }) {
-  const p = getProduct(id)!;
+  const [managed, setManaged] = useState<ManagedProduct | null>(null);
+  const [availability, setAvailability] = useState<"loading" | "ready" | "missing">("loading");
+  useEffect(() => { let active = true; setAvailability("loading"); fetch(`/api/products/${encodeURIComponent(id)}`, { cache: "no-store" }).then(async response => { if (!active) return; if (!response.ok) { setAvailability("missing"); return; } setManaged((await response.json()).product); setAvailability("ready"); }).catch(() => { if (active) setAvailability("missing"); }); return () => { active = false; }; }, [id]);
+  const original = getProduct(id)!;
+  const p = managed ? { ...original, name: managed.name, category: managed.category, price: managed.price, sizes: managed.sizes, description: managed.description, image: managed.image, backImage: managed.images[1]?.url || "", sideImage: managed.images[2]?.url || "" } : original;
   const { add } = useShop(),
     [face, setFace] = useState(0),
     [size, setSize] = useState(""),
@@ -52,7 +57,7 @@ function AvailablePiece({ id }: { id: string }) {
   const zoom = useRef<HTMLDialogElement>(null),
     guide = useRef<HTMLDialogElement>(null),
     firstSize = useRef<HTMLButtonElement>(null);
-  const gallery = [
+  const gallery = managed ? managed.images.map((image, index) => ({ src: image.url, label: index === 0 ? "Cover" : `View ${index + 1}` })) : [
     { src: p.image, label: p.market ? "View 1" : "Front" },
     { src: p.backImage, label: p.market ? "View 2" : "Back" },
     { src: p.sideImage, label: p.market ? "View 3" : "Side" },
@@ -90,6 +95,8 @@ function AvailablePiece({ id }: { id: string }) {
     add(id, p.sizes.length ? size : pendingSize, quantity);
   };
   const hasChestGuide = ["T-shirts", "Shirts", "Jackets", "Layers", "Hoodies"].includes(p.category);
+  if (availability === "loading") return <div className="wrap pdp"><p role="status">Loading product…</p></div>;
+  if (availability === "missing") return <div className="wrap pdp"><h1>This item is unavailable.</h1><Link href="/shop/">Back to the collection</Link></div>;
   return (
     <div className={p.market ? "wrap pdp offer-page" : "wrap pdp"}>
       <Seo

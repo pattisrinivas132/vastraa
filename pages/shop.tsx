@@ -3,9 +3,11 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { Grid } from "@/components/Edit";
 import { Seo } from "@/components/Seo";
-import { offers, catalogCategories, byRating, discountPercent } from "@/lib/catalog";
+import { offers, products, catalogCategories, byRating, discountPercent } from "@/lib/catalog";
 import { FilterPanel, filterProducts, type Filters } from "@/components/Filters";
 import { Icon } from "@/components/Icon";
+import { loadManagedCatalogue, managedPath, type ManagedProduct } from "@/lib/managed";
+import { money } from "@/lib/catalog";
 
 const categories = ["All pieces", ...catalogCategories];
 const emptyFilters: Filters = {
@@ -23,6 +25,9 @@ export default function Shop() {
   const [sort, setSort] = useState("featured");
   const [filters, setFilters] = useState(emptyFilters);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [managedItems, setManagedItems] = useState<ManagedProduct[]>([]);
+  const [suppressedIds, setSuppressedIds] = useState<string[]>([]);
+  useEffect(() => { void loadManagedCatalogue().then(data => { setManagedItems(data.products); setSuppressedIds(data.suppressedIds); }).catch(() => setManagedItems([])); }, []);
   useEffect(() => {
     if (typeof router.query.category === "string" && categories.includes(router.query.category)) setCategory(router.query.category);
     else setCategory("All pieces");
@@ -33,12 +38,15 @@ export default function Shop() {
   const deal = typeof router.query.deal === "string" ? Number(router.query.deal) : 0;
   const maxDeal = typeof router.query.maxDeal === "string" ? Number(router.query.maxDeal) : 100;
   const budget = router.query.under === "500";
-  const collection = useMemo(() => offers.filter(product => {
+  const collection = useMemo(() => offers.filter(product => !suppressedIds.includes(product.id)).map(product => {
+    const managed = managedItems.find(item => item.id === product.id);
+    return managed ? { ...product, name: managed.name, category: managed.category, price: managed.price, image: managed.image, backImage: managed.images[1]?.url || managed.image, sideImage: managed.images[2]?.url || managed.image } : product;
+  }).filter(product => {
     const matchesCategory = category === "All pieces" || product.category === category ||
       (category === "Jackets" && product.category === "Layers");
     const discount = discountPercent(product);
     return (!budget || product.price < 500) && matchesCategory && discount >= deal && discount <= maxDeal;
-  }), [category, deal, maxDeal, budget]);
+  }), [category, deal, maxDeal, budget, managedItems, suppressedIds]);
 
   const items = useMemo(() => {
     const results = filterProducts(collection, filters);
@@ -51,6 +59,15 @@ export default function Shop() {
       default: return results.sort((a,b) => (b.market?.rating ?? 0) * discountPercent(b) - (a.market?.rating ?? 0) * discountPercent(a));
     }
   }, [collection, sort, filters]);
+  const newItems = useMemo(() => managedItems.filter(p =>
+    !products.some(original => original.id === p.id) &&
+    (category === "All pieces" || p.category === category || (category === "Jackets" && p.category === "Layers")) &&
+    (!budget || p.price < 500) && deal === 0 &&
+    (!filters.min || p.price >= Number(filters.min)) &&
+    (!filters.max || p.price <= Number(filters.max)) &&
+    (!filters.sizes.length || filters.sizes.some(size => p.sizes.includes(size))) &&
+    !filters.brands.length && !filters.colors.length && !filters.ratedOnly
+  ).sort((a,b) => sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0), [managedItems, category, budget, deal, filters, sort]);
   const activeFilterCount =
     filters.brands.length +
     filters.sizes.length +
@@ -68,7 +85,6 @@ export default function Shop() {
       <div className="page-heading">
         <h1>{category !== "All pieces" ? category : deal ? (maxDeal < 100 ? deal + "–" + maxDeal + "% off" : deal + "% off or more") : budget ? "Under ₹500" : sort === "popular" ? "Top rated" : sort === "deals" ? "Biggest discounts" : sort === "recent" ? "Latest offers" : <>Shop <em>all</em></>}</h1>
       </div>
-      <p className="offer-date">Prices recorded 16 Dec 2026</p>
       <div className="filterbar">
         <div className="tabs" aria-label="Product category">
           {categories.map((item) => (
@@ -102,10 +118,10 @@ export default function Shop() {
           </label>
         </div>
       </div>
-      <p className="result-count" aria-live="polite">{items.length} {items.length === 1 ? "product" : "products"}</p>
+      <p className="result-count" aria-live="polite">{items.length + newItems.length} {items.length + newItems.length === 1 ? "product" : "products"}</p>
       {items.length ? (
         <Grid items={items} />
-      ) : (
+      ) : !newItems.length && (
         <div className="empty filter-empty">
           <h2>No pieces match those filters.</h2>
           <button className="textlink" onClick={() => { setFilters(emptyFilters); setCategory("All pieces"); router.push("/shop/"); }}>
@@ -113,6 +129,7 @@ export default function Shop() {
           </button>
         </div>
       )}
+      {newItems.length > 0 && <section className="managed-collection" aria-label="New products"><h2>More pieces</h2><div className="managed-product-grid">{newItems.map(p => <a key={p.id} href={managedPath(p.id)} className="managed-product-card"><img src={p.image} alt={p.name} loading="lazy"/><span><b>{p.name}</b><small>{p.category} · {p.sku}</small><strong>{money(p.price)}</strong></span></a>)}</div></section>}
       <FilterPanel
         products={collection}
         open={filterOpen}

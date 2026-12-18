@@ -1,9 +1,10 @@
 import mediaFiles from "../lib/media.json";
 
-type Config = { ADMIN_PASSWORD?: string; ADMIN_SESSION_SECRET?: string; CLOUDINARY_CLOUD_NAME?: string; CLOUDINARY_API_KEY?: string; CLOUDINARY_API_SECRET?: string };
+type Config = { ADMIN_PASSWORD?: string; ADMIN_SESSION_SECRET?: string; CLOUDINARY_CLOUD_NAME?: string; CLOUDINARY_API_KEY?: string; CLOUDINARY_API_SECRET?: string; DB?: { prepare(sql: string): { bind(...values: (string | number | null)[]): { run(): Promise<unknown> } } } };
 const encoder = new TextEncoder();
 const managed = new Set(Object.values(mediaFiles).map(value => value.replace(/\.[^.]+$/, "")));
 const prefix = "vastraa-admin/";
+export const MANAGED_PREFIX = prefix;
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 const cookie = "vastraa_admin_session";
 function sameOrigin(request: Request) { const origin = request.headers.get("origin"); return !origin || origin === new URL(request.url).origin; }
@@ -11,7 +12,7 @@ async function sign(value: string, secret: string) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value))), b => b.toString(16).padStart(2, "0")).join("");
 }
-async function authorized(request: Request, config: Config) {
+export async function authorized(request: Request, config: Config) {
   if (!config.ADMIN_SESSION_SECRET) return false;
   const value = request.headers.get("cookie")?.split("; ").find(p => p.startsWith(cookie + "="))?.slice(cookie.length + 1);
   if (!value) return false;
@@ -49,7 +50,7 @@ export async function adminMedia(request: Request, config: Config): Promise<Resp
     response.headers.set("Set-Cookie", `${cookie}=; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=0`);
     return response;
   }
-  if (path === "/api/admin/session" && (!config.ADMIN_PASSWORD || !config.ADMIN_SESSION_SECRET)) return json({ ok: true, preview: true, cloudinaryConfigured: false });
+  if (path === "/api/admin/session" && (!config.ADMIN_PASSWORD || !config.ADMIN_SESSION_SECRET)) return json({ error: "Admin access is not configured." }, 503);
   if (!(await authorized(request, config))) return json({ error: "Sign in to continue." }, 401);
   if (path === "/api/admin/session") return json({ ok: true, cloudinaryConfigured: Boolean(cloudConfig(config)) });
   if (path !== "/api/admin/media") return json({ error: "Not found." }, 404);
@@ -74,16 +75,25 @@ export async function adminMedia(request: Request, config: Config): Promise<Resp
     if (!(file instanceof File) || file.size > 15_000_000 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) return json({ error: "Choose a JPG, PNG or WebP image under 15 MB." }, 400);
     const upload = new FormData(); upload.set("file", file);
     const replaceId = String(form?.get("public_id") || "");
-    if (replaceId) { if (!(managed.has(replaceId) || replaceId.startsWith(prefix))) return json({ error: "This image is outside the Vastraa library." }, 403); upload.set("public_id", replaceId); upload.set("overwrite", "true"); upload.set("invalidate", "true"); }
+    if (replaceId) return json({ error: "Replace images by attaching a new upload; existing Cloudinary files are preserved." }, 409);
     else { upload.set("folder", "vastraa-admin"); upload.set("overwrite", "false"); }
     const title = String(form?.get("title") || file.name).slice(0, 120).replace(/[=|]/g, " ");
     upload.set("context", `title=${title}|alt=${title}`);
-    return cloudRequest(config, "image/upload", { method: "POST", body: upload });
+    const result = await cloudRequest(config, "image/upload", { method: "POST", body: upload });
+    if (!result.ok) return result;
+    const asset = await result.clone().json() as { asset_id?: string; public_id?: string; secure_url?: string };
+    if (!asset.asset_id || !asset.public_id?.startsWith(prefix) || !asset.secure_url?.startsWith(`https://res.cloudinary.com/${config.CLOUDINARY_CLOUD_NAME}/`)) return json({ error: "Cloudinary returned an asset outside the Vastraa admin folder." }, 502);
+    try {
+      if (!config.DB) throw new Error("Catalogue database unavailable");
+      await config.DB.prepare("INSERT OR IGNORE INTO managed_media(asset_id,public_id,secure_url,cleanup_pending,created_at) VALUES(?,?,?,?,?)").bind(asset.asset_id, asset.public_id, asset.secure_url, 0, new Date().toISOString()).run();
+    } catch { return json({ error: "Image uploaded but could not be added to the catalogue. Please retry from the media library." }, 502); }
+    return result;
   }
   const body = await request.json().catch(() => null);
   const publicId = String(body?.public_id || "");
   if (!(managed.has(publicId) || publicId.startsWith(prefix))) return json({ error: "This image is outside the Vastraa library." }, 403);
   if (request.method === "PATCH") {
+    if (managed.has(publicId)) return json({ error: "Existing storefront assets are protected." }, 409);
     const form = new FormData(); form.set("public_id", publicId);
     const title = String(body?.title || publicId).slice(0, 120).replace(/[=|]/g, " ");
     const description = String(body?.description || title).slice(0, 500).replace(/[=|]/g, " ");
@@ -91,9 +101,7 @@ export async function adminMedia(request: Request, config: Config): Promise<Resp
     return cloudRequest(config, "image/explicit", { method: "POST", body: form });
   }
   if (request.method === "DELETE") {
-    if (managed.has(publicId)) return json({ error: "This image is used by the storefront. Replace its references before deleting it." }, 409);
-    const form = new FormData(); form.set("public_id", publicId); form.set("invalidate", "true");
-    return cloudRequest(config, "image/destroy", { method: "POST", body: form });
+    return json({ error: "Use the product image manager to unlink first; existing assets are protected." }, 409);
   }
   return json({ error: "Method not allowed." }, 405);
 }

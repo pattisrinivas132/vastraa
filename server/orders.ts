@@ -1,7 +1,5 @@
 import {
   getProduct,
-  validLine,
-  totalOf,
   deliveryFee,
   type Line,
 } from "../lib/catalog";
@@ -36,6 +34,7 @@ function reply(value: unknown, status = 200) {
 export async function orders(
   request: Request,
   store: OrderStore,
+  resolveProduct: (id: string) => Promise<{ name: string; price: number; sizes: string[] } | null> = async id => getProduct(id) || null,
 ): Promise<Response> {
   const url = new URL(request.url);
   if (request.method === "GET") {
@@ -88,7 +87,6 @@ export async function orders(
     !Array.isArray(input.lines) ||
     !input.lines.length ||
     input.lines.length > 50 ||
-    !input.lines.every(validLine) ||
     !["standard", "express"].includes(input.delivery)
   )
     return reply(
@@ -98,10 +96,12 @@ export async function orders(
   const lines: Line[] = input.lines
     .map(({ id, size, qty }: Line) => ({ id, size, qty }))
     .sort((a: Line, b: Line) => (a.id + a.size).localeCompare(b.id + b.size));
+  const resolved = await Promise.all(lines.map(line => typeof line.id === "string" ? resolveProduct(line.id) : null));
+  if (lines.some((line, index) => !resolved[index] || typeof line.size !== "string" || !resolved[index]!.sizes.includes(line.size) || !Number.isInteger(line.qty) || line.qty < 1 || line.qty > 10)) return reply({ error: "A piece in your bag is unavailable. Review your bag and try again." }, 409);
   if (new Set(lines.map((l) => l.id + l.size)).size !== lines.length)
     return reply({ error: "Duplicate size in bag." }, 400);
-  const subtotal = totalOf(lines),
-    offer = bundleOffer(lines),
+  const subtotal = lines.reduce((sum, line, index) => sum + resolved[index]!.price * line.qty, 0),
+    offer = bundleOffer(lines, lines.map((line, index) => ({ id: line.id, price: resolved[index]!.price }))),
     discounted = subtotal - offer.saved,
     shipping = deliveryFee(discounted, input.delivery);
   const receipt: Receipt = {
@@ -110,8 +110,8 @@ export async function orders(
     delivery: input.delivery,
     lines: lines.map((l) => ({
       ...l,
-      name: getProduct(l.id)!.name,
-      price: getProduct(l.id)!.price,
+      name: resolved[lines.indexOf(l)]!.name,
+      price: resolved[lines.indexOf(l)]!.price,
     })),
     subtotal,
     shipping,

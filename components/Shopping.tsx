@@ -21,6 +21,7 @@ import {
 } from "@/lib/catalog";
 import { Icon } from "./Icon";
 import { bundleOffer } from "@/lib/bundles";
+import { useLiveCatalogue, managedPath, type ManagedProduct } from "@/lib/managed";
 type Panel = "bag" | "search" | "menu" | null;
 const BAG_STORAGE_KEY = "vastra.bag.v2";
 type ShoppingState = {
@@ -33,6 +34,7 @@ type ShoppingState = {
   toggle: (id: string) => void;
   open: (panel: Panel) => void;
   panel: Panel;
+  catalogue: ReturnType<typeof useLiveCatalogue>;
 };
 const Context = createContext<ShoppingState | null>(null);
 export function useShop() {
@@ -64,6 +66,7 @@ function readBag(): unknown[] {
   }
 }
 export function Shopping({ children }: { children: ReactNode }) {
+  const catalogue = useLiveCatalogue();
   const [lines, setLines] = useState<Line[]>([]),
     [saved, setSaved] = useState<string[]>([]),
     [ready, setReady] = useState(false),
@@ -71,18 +74,25 @@ export function Shopping({ children }: { children: ReactNode }) {
   const linesRef = useRef<Line[]>([]);
   const router = useRouter();
   useEffect(() => {
+    if (!catalogue.ready) return;
+    const valid = (value: unknown): value is Line => {
+      if (!value || typeof value !== "object") return false;
+      const line = value as Line;
+      const product = catalogue.newProducts.find(item => item.id === line.id) || catalogue.products.find(item => item.id === line.id);
+      return Boolean(product && product.sizes.includes(line.size) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 10);
+    };
     const load = (event?: StorageEvent) => {
       // Ignore changes to the other key. Reloading both values on every
       // storage event lets a stale tab's bag update race with a fresh save.
       if (!event || event.key === null || event.key === BAG_STORAGE_KEY) {
-        const next = readBag().filter(validLine);
+        const next = readBag().filter(valid);
         linesRef.current = next;
         setLines(next);
       }
       if (!event || event.key === null || event.key === "vastra.saved.v1") {
         setSaved(
           readList("vastra.saved.v1").filter(
-            (id): id is string => typeof id === "string" && !!getProduct(id),
+            (id): id is string => typeof id === "string" && Boolean(catalogue.products.find(item => item.id === id) || catalogue.newProducts.find(item => item.id === id)),
           ),
         );
       }
@@ -91,7 +101,7 @@ export function Shopping({ children }: { children: ReactNode }) {
     setReady(true);
     window.addEventListener("storage", load);
     return () => window.removeEventListener("storage", load);
-  }, []);
+  }, [catalogue.ready, catalogue.products.map(p => p.id).join("|"), catalogue.newProducts.map(p => p.id).join("|")]);
   useEffect(() => {
     if (ready) {
       try {
@@ -146,6 +156,7 @@ export function Shopping({ children }: { children: ReactNode }) {
         toggle,
         open,
         panel,
+        catalogue,
       }}
     >
       {children}
@@ -258,11 +269,13 @@ export function Favorite({ id }: { id: string }) {
   );
 }
 function Panels() {
-  const { panel, open, lines, quantity } = useShop(),
+  const { panel, open, lines, quantity, catalogue } = useShop(),
     ref = useRef<HTMLDialogElement>(null);
+  const { products: liveProducts, newProducts } = catalogue;
   const [query, setQuery] = useState("");
-  const offer = bundleOffer(lines),
-    discounted = totalOf(lines) - offer.saved;
+  const subtotal = lines.reduce((sum, line) => sum + (liveProducts.find(item => item.id === line.id)?.price || newProducts.find(item => item.id === line.id)?.price || 0) * line.qty, 0);
+  const offer = bundleOffer(lines, [...liveProducts, ...newProducts]);
+  const discounted = subtotal - offer.saved;
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -277,11 +290,12 @@ function Panels() {
     d.close();
     setQuery("");
   }, [panel]);
-  const results = products.filter((p) =>
+  const results = liveProducts.filter((p) =>
     (p.brand + " " + p.name + " " + p.shade + " " + p.category + " " + p.details.join(" ") + " " + (p.material || ""))
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
+  const newResults = newProducts.filter(p => `${p.name} ${p.category} ${p.description} ${p.sku}`.toLowerCase().includes(query.toLowerCase().trim()));
   return (
     <dialog
       className="drawer"
@@ -327,7 +341,7 @@ function Panels() {
                 onChange={(e) => setQuery(e.target.value)}
               />
             </label>
-            <span className="micro">{results.length} pieces</span>
+            <span className="micro">{results.length + newResults.length} pieces</span>
             <div className="result-list">
               {results.map((p) => (
                 <Link href={productPath(p)} prefetch={false} key={p.id}>
@@ -345,7 +359,8 @@ function Panels() {
                   <b>{p.tag}</b>
                 </Link>
               ))}
-              {!results.length && (
+              {newResults.map(p => <Link href={managedPath(p.id)} prefetch={false} key={p.id}><img src={p.image} width="60" height="76" alt="" loading="lazy"/><span>{p.name}<small>{p.category}</small></span><b>{money(p.price)}</b></Link>)}
+              {!results.length && !newResults.length && (
                 <p>Try a colour like olive or a fabric like cotton.</p>
               )}
             </div>
@@ -356,16 +371,18 @@ function Panels() {
             <>
               <div className="bag-list">
                 {lines.map((l) => {
-                  const p = getProduct(l.id)!;
+                  const p = liveProducts.find(item => item.id === l.id) || newProducts.find(item => item.id === l.id);
+                  if (!p) return null;
+                  const href = getProduct(p.id) ? productPath(p as (typeof liveProducts)[number]) : managedPath(p.id);
                   return (
                     <div className="bag-line" key={l.id + l.size}>
-                      <Link href={productPath(p)}>
+                      <Link href={href}>
                         <img src={p.image} alt={p.name} />
                       </Link>
                       <div>
-                        <Link href={productPath(p)}>{nameOf(p)}</Link>
+                        <Link href={href}>{p.name}</Link>
                         <small>
-                          {p.shade} · Size {l.size}
+                          Size {l.size}
                         </small>
                         <div className="stepper">
                           <button
@@ -397,7 +414,7 @@ function Panels() {
               <div className="drawer-total">
                 <div>
                   <span>Subtotal</span>
-                  <b>{money(totalOf(lines))}</b>
+                  <b>{money(subtotal)}</b>
                 </div>
                 {offer.saved > 0 && (
                   <p className="bundle-discount">

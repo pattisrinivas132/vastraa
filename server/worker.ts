@@ -1,8 +1,13 @@
 import { orders, type OrderStore, type Stored } from "./orders";
 import { adminMedia } from "./admin-media";
+import { managedProducts } from "./managed-products";
+import { managedSections } from "./managed-sections";
+import { getProduct } from "../lib/catalog";
 interface Statement {
-  bind(...a: string[]): Statement;
+  bind(...a: (string | number | null)[]): Statement;
   first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<unknown>;
 }
 interface Env {
   ADMIN_PASSWORD?: string;
@@ -27,6 +32,8 @@ export default {
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     };
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/sections") || url.pathname.startsWith("/api/sections")) return secure(await managedSections(request, env as Parameters<typeof managedProducts>[1]));
+    if (url.pathname.startsWith("/api/admin/products") || url.pathname.startsWith("/api/products")) return secure(await managedProducts(request, env as Parameters<typeof managedProducts>[1]));
     if (url.pathname.startsWith("/api/admin/")) return secure(await adminMedia(request, env));
     if (url.pathname.replace(/\/$/, "") === "/api/orders") {
       const store: OrderStore = {
@@ -49,7 +56,12 @@ export default {
         },
       };
       try {
-        return secure(await orders(request, store));
+        return secure(await orders(request, store, async id => {
+          const row = await env.DB.prepare("SELECT name,price,status,sizes_json FROM managed_products WHERE id=?").bind(id).first<{name:string;price:number;status:string;sizes_json:string}>();
+          if (row) return row.status === "Active" ? { name: row.name, price: row.price, sizes: JSON.parse(row.sizes_json) as string[] } : null;
+          const original = getProduct(id);
+          return original ? { name: original.name, price: original.price, sizes: original.sizes.length ? original.sizes : ["Unconfirmed"] } : null;
+        }));
       } catch {
         return secure(Response.json(
           {
