@@ -57,8 +57,8 @@ export default {
       };
       try {
         return secure(await orders(request, store, async id => {
-          const row = await env.DB.prepare("SELECT name,price,status,sizes_json FROM managed_products WHERE id=?").bind(id).first<{name:string;price:number;status:string;sizes_json:string}>();
-          if (row) return row.status === "Active" ? { name: row.name, price: row.price, sizes: JSON.parse(row.sizes_json) as string[] } : null;
+          const row = await env.DB.prepare("SELECT name,price,stock,status,sizes_json FROM managed_products WHERE id=?").bind(id).first<{name:string;price:number;stock:number|null;status:string;sizes_json:string}>();
+          if (row) return row.status === "Active" ? { name: row.name, price: row.price, stock: row.stock, sizes: JSON.parse(row.sizes_json) as string[] } : null;
           const original = getProduct(id);
           return original ? { name: original.name, price: original.price, sizes: original.sizes.length ? original.sizes : ["Unconfirmed"] } : null;
         }));

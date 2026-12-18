@@ -14,6 +14,7 @@ export const byRating = (a: Product, b: Product) =>
   (b.market?.rating ?? 0) - (a.market?.rating ?? 0) ||
   (b.market?.votes ?? 0) - (a.market?.votes ?? 0);
 export const catalogCategories = ["Shirts", "T-shirts", "Jeans", "Trousers", "Jackets", "Hoodies", "Track pants", "Shorts"];
+export const catalogSizeOptions = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "26", "28", "30", "32", "34", "36", "38", "40", "42", "44"];
 export function discountPercent(product: Product) {
   return product.compareAtPrice ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
 }

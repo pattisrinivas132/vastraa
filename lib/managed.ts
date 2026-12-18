@@ -29,7 +29,7 @@ export function useLiveCatalogue() {
   const suppressed = new Set(catalogue?.suppressedIds || []);
   const merged: Product[] = products.filter(product => !suppressed.has(product.id)).map(product => {
     const saved = live.find(item => item.id === product.id);
-    return saved ? { ...product, name: saved.name, category: saved.category, price: saved.price, image: saved.image, backImage: saved.images[1]?.url || saved.image, sideImage: saved.images[2]?.url || saved.image } : product;
+    return saved ? { ...product, name: saved.name, category: saved.category, price: saved.price, sizes: saved.sizes, image: saved.image, backImage: saved.images[1]?.url || saved.image, sideImage: saved.images[2]?.url || saved.image } : product;
   });
   return { products: merged, newProducts: live.filter(item => !products.some(original => original.id === item.id)), ready: catalogue !== null };
 }

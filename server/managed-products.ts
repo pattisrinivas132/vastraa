@@ -1,5 +1,6 @@
 import { authorized, MANAGED_PREFIX } from "./admin-media";
 import originalCatalog from "../lib/catalog.json";
+import { catalogSizeOptions } from "../lib/catalog";
 
 type Row = { id: string; sku: string; name: string; category: string; price: number; stock: number | null; status: string; description: string; sizes_json: string; image_asset_id: string | null; image_public_id: string | null; image_url: string | null; created_at: string; updated_at: string };
 type MediaRow = { asset_id: string; public_id: string; secure_url: string; cleanup_pending: number };
@@ -11,6 +12,7 @@ export type ManagedEnv = {
 };
 const categories = new Set(["Shirts", "T-shirts", "Layers", "Jeans", "Trousers", "Jackets", "Hoodies", "Track pants", "Shorts"]);
 const originalIds = new Set(originalCatalog.map(product => product.id));
+const allowedSizes = new Set(catalogSizeOptions);
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 const sameOrigin = (request: Request) => { const origin = request.headers.get("origin"); return !origin || origin === new URL(request.url).origin; };
 async function publicProduct(env: ManagedEnv, row: Row) {
@@ -76,7 +78,7 @@ function validate(form: FormData) {
   const description = String(form.get("description") || "").trim();
   let sizes: unknown;
   try { sizes = JSON.parse(String(form.get("sizes") || "[]")); } catch { sizes = null; }
-  if (!/^[a-z0-9][a-z0-9-]{2,79}$/.test(id) || !/^[A-Za-z0-9-]{3,60}$/.test(sku) || name.length < 3 || name.length > 120 || !categories.has(category) || !Number.isInteger(price) || price < 1 || price > 1_000_000 || (stock !== null && (!Number.isInteger(stock) || stock < 0 || stock > 1_000_000)) || !["Draft", "Active"].includes(status) || description.length < 3 || description.length > 1000 || !Array.isArray(sizes) || !sizes.length || sizes.some(s => typeof s !== "string" || !["XS","S","M","L","XL","XXL"].includes(s))) return null;
+  if (!/^[a-z0-9][a-z0-9-]{2,79}$/.test(id) || !/^[A-Za-z0-9-]{3,60}$/.test(sku) || name.length < 3 || name.length > 120 || !categories.has(category) || !Number.isInteger(price) || price < 1 || price > 1_000_000 || (stock !== null && (!Number.isInteger(stock) || stock < 0 || stock > 1_000_000)) || !["Draft", "Active"].includes(status) || description.length < 3 || description.length > 1000 || !Array.isArray(sizes) || !sizes.length || sizes.some(s => typeof s !== "string" || !allowedSizes.has(s))) return null;
   return { id, sku, name, category, price, stock, status, description, sizesJson: JSON.stringify(sizes) };
 }
 export async function managedProducts(request: Request, env: ManagedEnv): Promise<Response> {

@@ -15,7 +15,7 @@ import {
   totalOf,
   productPath,
   nameOf,
-  validLine,
+  pendingSize,
   Line,
   catalogCategories,
 } from "@/lib/catalog";
@@ -79,7 +79,7 @@ export function Shopping({ children }: { children: ReactNode }) {
       if (!value || typeof value !== "object") return false;
       const line = value as Line;
       const product = catalogue.newProducts.find(item => item.id === line.id) || catalogue.products.find(item => item.id === line.id);
-      return Boolean(product && product.sizes.includes(line.size) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 10);
+      return Boolean(product && (product.sizes.length ? product.sizes.includes(line.size) : line.size === pendingSize) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 10);
     };
     const load = (event?: StorageEvent) => {
       // Ignore changes to the other key. Reloading both values on every
@@ -130,7 +130,10 @@ export function Shopping({ children }: { children: ReactNode }) {
   const quantity = (id: string, size: string, qty: number) => {
     const next = linesRef.current
         .map((l) => (l.id === id && l.size === size ? { ...l, qty } : l))
-        .filter(validLine);
+        .filter(line => {
+          const product = catalogue.products.find(item => item.id === line.id) || catalogue.newProducts.find(item => item.id === line.id);
+          return Boolean(product && (product.sizes.length ? product.sizes.includes(line.size) : line.size === pendingSize) && Number.isInteger(line.qty) && line.qty > 0 && line.qty <= 10);
+        });
     linesRef.current = next;
     setLines(next);
     try { localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(next)); } catch {}
