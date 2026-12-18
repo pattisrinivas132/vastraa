@@ -2167,3 +2167,111 @@ body .mast .mast-inner .wordmark { font-size: 1.35rem; }
 @media(max-width:700px){.studio-shell{display:block}.studio-shell .studio-sidebar{position:relative;height:auto;padding:.8rem 1rem}.studio-shell .studio-logo{border:0;margin:0;padding:.3rem 0}.studio-shell .studio-nav{display:flex;overflow-x:auto;margin-top:.6rem;scrollbar-width:thin}.studio-shell .studio-nav button{flex:0 0 auto}.studio-shell .studio-nav button small{display:none}.studio-shell .studio-topbar{height:56px}.studio-shell .studio-page-heading{align-items:stretch}.admin-section-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-shell .admin-list-tools{align-items:stretch}.studio-shell .admin-search{flex:1 1 100%}.studio-shell .admin-search input{width:100%}}
 
 .managed-collection{padding:3rem 0;border-top:1px solid #ddd;margin-top:3rem}.managed-collection h2{font:clamp(2rem,4vw,3rem) var(--serif);margin:0 0 1.5rem}.managed-product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}.managed-product-card{display:grid;gap:.65rem;color:inherit;text-decoration:none}.managed-product-card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#efefeb}.managed-product-card span{display:grid;gap:.25rem}.managed-product-card small{color:#687269}.managed-piece-page{padding-block:3rem 5rem;min-height:70vh}.managed-piece-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:clamp(2rem,6vw,6rem);margin-top:2rem}.managed-piece-photo img{display:block;width:100%;max-height:800px;object-fit:contain;background:#efefeb}.managed-piece-details h1{font:clamp(3rem,6vw,6rem)/1 var(--serif);margin:1rem 0}.managed-piece-details strong{font-size:1.5rem}.managed-piece-details p{line-height:1.6}.managed-disclaimer{margin-top:3rem;color:#66736a;border-top:1px solid #ddd;padding-top:1rem}@media(max-width:700px){.managed-piece-layout{grid-template-columns:1fr}.managed-piece-page{padding-top:2rem}}
+
+/* Vastraa admin, informed by the supplied dark dashboard motion reference. */
+.verdant-admin{--va-bg:#071910;--va-panel:#10251be8;--va-line:#ffffff24;--va-muted:#b0c3b3;--va-lime:#d5f266;grid-template-columns:210px minmax(0,1fr);background:var(--va-bg);color:#f7fbf0}
+.verdant-admin .studio-sidebar{background:#0b2118;color:#f4faef;border-right:1px solid var(--va-line);padding:1.25rem .7rem}
+.verdant-admin .studio-logo{border-bottom-color:var(--va-line);color:#f7fbf0}
+.verdant-admin .studio-logo span{background:var(--va-lime);color:#17341d}
+.verdant-admin .studio-logo strong{color:#f7fbf0}
+.verdant-admin .studio-logo small,.verdant-admin .studio-side-caption{color:var(--va-muted)}
+.verdant-admin .studio-sidebar .studio-nav button{color:#c9d8c9}
+.verdant-admin .studio-sidebar .studio-nav button:hover{background:#ffffff13;color:#fff}
+.verdant-admin .studio-sidebar .studio-nav .studio-nav-active{background:var(--va-lime);color:#172c14}
+.verdant-admin .studio-sidebar .studio-nav button small{color:inherit;opacity:.75}
+.verdant-admin .studio-sidebar-bottom{border-top-color:var(--va-line)}
+.verdant-admin .studio-sidebar-bottom button{color:#e5f0df}
+.verdant-admin .studio-main{padding:0 clamp(1.1rem,3vw,3rem) 3rem;background:#0a1b13}
+.verdant-admin .studio-topbar{height:70px;background:#0a1b13;border-color:var(--va-line)}
+.verdant-admin .studio-topbar>div>span:first-child{color:var(--va-muted)}
+.verdant-admin .studio-topbar strong{color:#fff}
+.verdant-admin .studio-top-link{border-color:var(--va-line);color:#e7f4de;background:#ffffff0c}
+.verdant-dashboard{position:relative;isolation:isolate;min-height:calc(100vh - 70px);margin:0 calc(-1 * clamp(1.1rem,3vw,3rem)) -3rem;padding:clamp(1.5rem,4vw,3.5rem);background-size:cover;background-position:center 35%;background-attachment:fixed}
+.verdant-dashboard:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06170f22 0%,#06170fd9 55%,#06170ff2 100%);z-index:-1}
+.verdant-intro{display:flex;align-items:end;justify-content:space-between;gap:2rem;min-height:235px;padding:1rem 0 2rem}
+.verdant-kicker{display:block;color:var(--va-lime);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.verdant-intro h1{font:clamp(2.7rem,5vw,5rem)/.96 var(--serif);letter-spacing:-.05em;margin:.75rem 0;color:#fff}
+.verdant-intro h1 em{font-weight:400;color:#d9e9cd}
+.verdant-intro p{color:#d6e5d4;max-width:430px;font-size:.94rem;line-height:1.5;margin:0}
+.verdant-intro>button{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;background:var(--va-lime);border:0;border-radius:999px;color:#17321b;padding:.8rem 1.1rem;font-weight:750;cursor:pointer}
+.verdant-workspace-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(260px,.72fr);gap:1rem;align-items:stretch}
+.verdant-workspace-grid>div{min-width:0;background:var(--va-panel);border:1px solid var(--va-line);border-radius:18px;padding:1.25rem;box-shadow:0 14px 40px #0004;backdrop-filter:blur(22px)}
+.verdant-panel-heading{display:flex;align-items:start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.verdant-panel-heading h2{font:1.35rem/1.2 var(--sans);font-weight:650;color:#fff;margin:.35rem 0 0}
+.verdant-panel-heading button{border:1px solid var(--va-line);border-radius:999px;padding:.45rem .8rem;color:#e7f0e3;background:#ffffff10;cursor:pointer;font-size:.76rem}
+.verdant-panel-icon{display:grid;place-items:center;border:1px solid var(--va-line);border-radius:10px;width:32px;height:32px;color:#e9f6dc}
+.verdant-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.verdant-metric-grid button{display:flex;flex-direction:column;align-items:start;min-height:125px;border:1px solid #ffffff12;border-radius:13px;background:linear-gradient(140deg,#ffffff12,#ffffff05);color:#f7fbf1;padding:1rem;text-align:left;cursor:pointer}
+.verdant-metric-grid button:hover{border-color:#d5f26688;background:#ffffff19}
+.verdant-metric-grid span{color:#c2d1bf;font-size:.78rem}
+.verdant-metric-grid strong{font:700 2rem/1.1 var(--sans);margin:.45rem 0;font-variant-numeric:tabular-nums}
+.verdant-metric-grid small{color:var(--va-lime);font-size:.69rem}
+.verdant-publish{display:flex;align-items:center;gap:1rem;margin-top:1.25rem}
+.verdant-publish>div:first-child{display:grid;gap:.25rem;min-width:150px}
+.verdant-publish span{color:var(--va-muted);font-size:.7rem}
+.verdant-publish strong{font-size:.8rem;font-weight:600}
+.verdant-progress{height:7px;border-radius:99px;background:#ffffff22;flex:1;overflow:hidden}
+.verdant-progress i{display:block;height:100%;background:var(--va-lime);border-radius:inherit}
+.verdant-category-bars{display:grid;gap:.55rem}
+.verdant-category-bars button{display:grid;grid-template-columns:84px minmax(0,1fr) 24px;align-items:center;gap:.6rem;width:100%;border:0;background:transparent;color:#dce9d9;text-align:left;font-size:.75rem;cursor:pointer;padding:.22rem 0}
+.verdant-category-bars button:hover span{color:var(--va-lime)}
+.verdant-category-bars i{display:block;height:7px;border-radius:9px;background:#ffffff18;overflow:hidden}
+.verdant-category-bars i b{display:block;height:100%;background:linear-gradient(90deg,#799d54,var(--va-lime));border-radius:inherit}
+.verdant-category-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.verdant-quick-products{display:grid;gap:.6rem}
+.verdant-quick-products button{display:flex;align-items:center;gap:.7rem;border:1px solid #ffffff13;background:#ffffff08;color:#f4faf1;border-radius:10px;text-align:left;padding:.45rem;cursor:pointer;min-width:0}
+.verdant-quick-products button:hover{border-color:#d5f26677}
+.verdant-quick-products img{width:48px;height:55px;object-fit:cover;border-radius:6px;background:#254030}
+.verdant-quick-products span{display:grid;gap:.2rem;min-width:0;flex:1}
+.verdant-quick-products strong{font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.verdant-quick-products small{color:var(--va-muted);font-size:.67rem}
+.verdant-quick-products em{font-style:normal;color:#ddc27f;font-size:.67rem}
+.verdant-quick-products em.is-live{color:var(--va-lime)}
+.verdant-media-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.verdant-media-strip button{border:0;background:#233c29;border-radius:8px;overflow:hidden;padding:0;cursor:pointer}
+.verdant-media-strip img{display:block;width:100%;height:116px;object-fit:cover}
+.verdant-media-panel p{color:var(--va-muted);font-size:.73rem;margin:1rem 0 0}
+.verdant-admin .studio-page-heading h1,.verdant-admin .admin-list-head h2,.verdant-admin .studio-media h1{color:#f7fbf0}
+.verdant-admin .studio-page-heading p,.verdant-admin .studio-eyebrow{color:var(--va-muted)}
+.verdant-admin .studio-primary{background:var(--va-lime);border-color:var(--va-lime);color:#172f18}
+.verdant-admin .admin-section-summary>div,.verdant-admin .admin-catalog,.verdant-admin .admin-form{background:#10261b;border-color:var(--va-line);color:#f7fbf0;box-shadow:none}
+.verdant-admin .admin-section-summary span,.verdant-admin .admin-list-head>div:first-child span,.verdant-admin .admin-fields label,.verdant-admin .admin-fields legend,.verdant-admin .admin-form-actions{color:var(--va-muted)}
+.verdant-admin .admin-list-head,.verdant-admin .admin-table td,.verdant-admin .admin-table th{border-color:var(--va-line)}
+.verdant-admin .admin-table th{background:#0d2117;color:#b9cbb9}
+.verdant-admin .admin-table td,.verdant-admin .admin-product b{color:#f3faf0}
+.verdant-admin .admin-product small{color:var(--va-muted)}
+.verdant-admin .admin-table tbody tr:hover{background:#ffffff0b}
+.verdant-admin .admin-status-filters{background:#0a1d14;border-color:var(--va-line)}
+.verdant-admin .admin-status-filters button{color:#b9c9ba}
+.verdant-admin .admin-status-filters button[aria-pressed=true]{background:var(--va-lime);color:#17321b}
+.verdant-admin .admin-search{background:#0a1d14;border-color:var(--va-line);color:#e5f3dc}
+.verdant-admin .admin-search input{background:transparent;color:#fff}
+.verdant-admin .admin-fields input,.verdant-admin .admin-fields select,.verdant-admin .admin-fields textarea{background:#eaf0e6;color:#152b1b;border-color:#d8e3d5}
+.verdant-admin .admin-sizes button{background:#193927;border-color:#45614b;color:#e8f2e2}
+.verdant-admin .admin-sizes button[aria-pressed=true]{background:var(--va-lime);color:#152916;border-color:var(--va-lime)}
+.verdant-admin .admin-form-title h2,.verdant-admin .admin-catalog h2{color:#fff}
+.verdant-admin .admin-row-actions button{color:var(--va-lime)}
+.verdant-admin .admin-row-actions button:last-child{color:#efad9d}
+.verdant-admin .admin-empty{color:var(--va-muted)}
+.verdant-admin .studio-media-grid button{background:#142b1e;border-color:var(--va-line);color:#fff}
+.verdant-admin .studio-media-grid small,.verdant-admin .studio-media-tools span{color:var(--va-muted)}
+.verdant-admin .studio-media-tools input,.verdant-admin .studio-media-tools select{background:#153323;border-color:var(--va-line);color:#fff}
+.verdant-admin .studio-product-editor .admin-overline{color:var(--va-lime)}
+.verdant-admin :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--va-lime);outline-offset:2px}
+@media(max-width:1100px){.verdant-workspace-grid{grid-template-columns:1fr 1fr}.verdant-admin{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:800px){.verdant-workspace-grid{grid-template-columns:1fr}.verdant-dashboard{background-attachment:scroll}.verdant-intro{min-height:200px}.verdant-admin{grid-template-columns:175px minmax(0,1fr)}}
+@media(max-width:700px){.verdant-admin{display:block}.verdant-admin .studio-sidebar{height:auto}.verdant-admin .studio-main{padding:0 1rem 2rem}.verdant-admin .studio-topbar{height:56px}.verdant-dashboard{margin:0 -1rem -2rem;padding:1.3rem;min-height:calc(100vh - 56px)}.verdant-intro{display:block;padding:1.2rem 0 1.7rem}.verdant-intro h1{font-size:3rem}.verdant-intro>button{margin-top:1.2rem}.verdant-workspace-grid>div{padding:1rem}.verdant-media-strip img{height:90px}}
+@media(max-width:420px){.verdant-metric-grid{gap:.45rem}.verdant-metric-grid button{min-height:116px;padding:.75rem}.verdant-category-bars button{grid-template-columns:78px minmax(0,1fr) 20px}}
+@media(prefers-reduced-motion:no-preference){.verdant-workspace-grid>div{animation:verdant-rise .45s both}.verdant-workspace-grid>div:nth-child(2){animation-delay:.06s}.verdant-workspace-grid>div:nth-child(3){animation-delay:.12s}.verdant-workspace-grid>div:nth-child(4){animation-delay:.18s}@keyframes verdant-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+.verdant-section-image{display:flex;align-items:center;gap:1.2rem;padding:1rem;margin:0 0 1rem;border-radius:15px;overflow:hidden}
+.verdant-section-preview{flex:none;width:108px;height:128px;object-fit:cover;border-radius:9px;background:#21402b}
+.verdant-section-controls{min-width:0;flex:1}
+.verdant-section-controls h2{font-size:1.15rem;margin:.3rem 0;color:#fff}
+.verdant-section-controls p{color:var(--va-muted);font-size:.78rem;margin:0 0 .8rem}
+.verdant-section-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.verdant-section-actions select,.verdant-section-actions button,.verdant-upload{font:inherit;font-size:.75rem;border:1px solid var(--va-line);border-radius:8px;background:#1a3625;color:#eef8e8;padding:.5rem .7rem;min-height:36px}
+.verdant-section-actions button{cursor:pointer}.verdant-section-actions button:disabled{opacity:.45;cursor:not-allowed}
+.verdant-section-actions button:nth-last-child(2){background:var(--va-lime);color:#17321b}
+.verdant-upload{cursor:pointer}.verdant-upload input{position:absolute;width:1px;height:1px;opacity:0}
+.verdant-section-controls p[role=status]{margin:.6rem 0 0;color:var(--va-lime)}
+@media(max-width:700px){.verdant-section-image{align-items:start}.verdant-section-preview{width:75px;height:100px}.verdant-section-actions select{max-width:100%}}

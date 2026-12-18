@@ -23,14 +23,16 @@ export function SectionImageEditor({ section, assets }: { section: string; asset
     } catch (error) { setMessage(error instanceof Error ? error.message : "Could not save the section image."); }
     finally { setBusy(false); }
   };
-  return <section className="admin-catalog" aria-label={`${section} section image`} style={{ padding: "1rem", marginBottom: "1rem" }}>
-    <h2>{section} section image</h2><p>This image appears on the home page’s {section} category card. It is separate from product covers and galleries.</p>
-    {(image?.url || fallback) && <img src={image?.url || fallback} alt={`${section} category card preview`} width={180} height={210} style={{ objectFit: "cover" }}/>}
-    <div className="admin-list-tools" style={{ marginTop: ".75rem", flexWrap: "wrap" }}>
-      <label>Upload section image <input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => setFile(event.target.files?.[0] || null)}/></label>
-      <label>Or attach library image <select value={selected} onChange={event => { setSelected(event.target.value); setFile(null); }}><option value="">Choose an image</option>{assets.map(asset => <option key={asset.assetId} value={asset.assetId}>{asset.publicId}</option>)}</select></label>
-      <button type="button" disabled={busy || (!file && !selected)} onClick={() => void save()}>{busy ? "Saving…" : "Save section image"}</button>
-      {image && <button type="button" disabled={busy} onClick={() => void save(true)}>Use original category image</button>}
-    </div>{message && <p role="status">{message}</p>}
+  return <section className="admin-catalog verdant-section-image" aria-label={`${section} section image`}>
+    <img className="verdant-section-preview" src={image?.url || fallback} alt={`${section} category card preview`} width={108} height={128}/>
+    <div className="verdant-section-controls">
+      <span className="verdant-kicker">STOREFRONT IMAGE</span><h2>{section} section image</h2><p>This appears on the home page’s {section} card, separate from product photos.</p>
+      <div className="verdant-section-actions">
+        <label className="verdant-upload">{file ? file.name : "Choose a photo"}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => { setFile(event.target.files?.[0] || null); setSelected(""); }}/></label>
+        <select aria-label="Attach library image" value={selected} onChange={event => { setSelected(event.target.value); setFile(null); }}><option value="">Use library image</option>{assets.map(asset => <option key={asset.assetId} value={asset.assetId}>{asset.publicId}</option>)}</select>
+        <button type="button" disabled={busy || (!file && !selected)} onClick={() => void save()}>{busy ? "Saving…" : "Save image"}</button>
+        {image && <button type="button" disabled={busy} onClick={() => void save(true)}>Reset</button>}
+      </div>{message && <p role="status">{message}</p>}
+    </div>
   </section>;
 }
