@@ -14,7 +14,7 @@ const categories = new Set(["Shirts", "T-shirts", "Layers", "Jeans", "Trousers",
 const originalIds = new Set(originalCatalog.map(product => product.id));
 const allowedSizes = new Set(catalogSizeOptions);
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
-const sameOrigin = (request: Request) => { const origin = request.headers.get("origin"); return !origin || origin === new URL(request.url).origin; };
+const sameOrigin = (request: Request) => request.headers.get("origin") === new URL(request.url).origin;
 async function publicProduct(env: ManagedEnv, row: Row) {
   const images = (await env.DB.prepare("SELECT i.asset_id,m.public_id,m.secure_url,i.position,i.is_cover FROM managed_product_images i JOIN managed_media m ON m.asset_id=i.asset_id WHERE i.product_id=? ORDER BY i.position").bind(row.id).all<ImageRow>()).results;
   const cover = images.find(image => image.is_cover) || images[0];
@@ -192,6 +192,7 @@ export async function cleanupManagedMedia(request: Request, env: ManagedEnv): Pr
     const result = await cleanupPhoto(env, asset.asset_id, asset.public_id);
     if (!result.pending && !result.shared) cleaned++;
   }
-  const remaining = await env.DB.prepare("SELECT COUNT(*) AS count FROM managed_media WHERE cleanup_pending=1").first<{ count: number }>();
-  return json({ cleaned, pending: remaining?.count || 0 }, remaining?.count ? 207 : 200);
+  const remaining = await env.DB.prepare("SELECT COUNT(*) AS count FROM managed_media WHERE cleanup_pending=1").first<{ count: number | string }>();
+  const pendingCount = Number(remaining?.count || 0);
+  return json({ cleaned, pending: pendingCount }, pendingCount ? 207 : 200);
 }
