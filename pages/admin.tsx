@@ -1,6 +1,6 @@
 import { mediaUrl } from "@/lib/media";
 import mediaFiles from "@/lib/media.json";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { catalogCategories, catalogSizeOptions, money } from "@/lib/catalog";
 import { Seo } from "@/components/Seo";
@@ -64,6 +64,7 @@ export default function Admin() {
   const [mediaTitle, setMediaTitle] = useState("");
   const [mediaDescription, setMediaDescription] = useState("");
   const [mediaBusy, setMediaBusy] = useState(false);
+  const mediaUploadRetry = useRef<{ signature: string; id: string } | null>(null);
   useEffect(() => { fetch("/api/admin/session/", { credentials: "same-origin" }).then(async r => { const data = await r.json().catch(() => ({})); setSession(r.ok); }).catch(() => setSession(false)); }, []);
   const loadMedia = async () => {
     setMediaLoading(true); setMediaError("");
@@ -80,7 +81,19 @@ export default function Admin() {
   const signOut = async () => { await fetch("/api/admin/logout/", { method: "POST", credentials: "same-origin" }); setSession(false); setMedia([]); };
   const addMedia = async (file?: File) => {
     if (!file) return; setMediaBusy(true); setMediaError("");
-    try { const form = new FormData(); form.set("file", file); form.set("title", file.name.replace(/\.[^.]+$/, "")); const response = await fetch("/api/admin/media/", { method: "POST", body: form, credentials: "same-origin" }); const data = await response.json(); if (!response.ok) throw new Error(data.error?.message || data.error || "Upload failed."); await loadMedia(); await loadProducts(); }
+    const signature = `${file.name}:${file.size}:${file.lastModified}`;
+    if (mediaUploadRetry.current?.signature !== signature) mediaUploadRetry.current = { signature, id: crypto.randomUUID() };
+    try {
+      const form = new FormData(); form.set("file", file); form.set("title", file.name.replace(/\.[^.]+$/, "")); form.set("uploadId", mediaUploadRetry.current.id);
+      const response = await fetch("/api/admin/media/", { method: "POST", body: form, credentials: "same-origin" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error?.message || data.error || "Upload failed.");
+      if (!data.asset_id || !data.public_id || !data.secure_url) throw new Error("Upload response was incomplete. Retry the same image.");
+      mediaUploadRetry.current = null;
+      try { await loadProducts(); await loadMedia(); }
+      catch { setMediaError("Image is registered, but the catalogue could not refresh. Reload the page to see it."); }
+      setMedia(current => current.some(asset => asset.public_id === data.public_id) ? current : [{ public_id: data.public_id, secure_url: data.secure_url, title: file.name.replace(/\.[^.]+$/, ""), description: "", bytes: file.size }, ...current]);
+    }
     catch (error) { setMediaError(error instanceof Error ? error.message : "Upload failed."); }
     finally { setMediaBusy(false); }
   };
@@ -97,7 +110,8 @@ export default function Admin() {
     if (!response.ok) throw new Error(data.error || "Could not load products.");
     setItems(data.products || []);
     const mediaResponse = await fetch("/api/admin/products/media", { credentials: "same-origin", cache: "no-store" });
-    if (mediaResponse.ok) setManagedAssets((await mediaResponse.json()).assets);
+    if (!mediaResponse.ok) throw new Error((await mediaResponse.json().catch(() => ({}))).error || "Could not load uploaded images.");
+    setManagedAssets((await mediaResponse.json()).assets);
   };
   useEffect(() => { if (session) void loadProducts().catch(error => setFormError(error.message)); }, [session]);
   const sectionItems = useMemo(() => items.filter((p) => category === "All products" || p.category === category || (category === "Jackets" && p.category === "Layers")), [items, category]);
