@@ -14,7 +14,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const env = { ADMIN_PASSWORD: process.env.ADMIN_PASSWORD, ADMIN_SESSION_SECRET: process.env.ADMIN_SESSION_SECRET, CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET };
     const result = url.pathname.replace(/\/$/, "") === "/api/admin/cleanup-media"
       ? await cleanupManagedMedia(request, { ...env, DB: postgresDb() })
-      : await adminMedia(request, env);
+      : await adminMedia(request, { ...env, DB: postgresDb() });
     result.headers.forEach((value, key) => res.setHeader(key, value));
     res.status(result.status).send(await result.text());
   } catch { res.status(503).json({ error: "Admin media is temporarily unavailable." }); }

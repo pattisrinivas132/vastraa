@@ -1,6 +1,7 @@
 import mediaFiles from "../lib/media.json";
 
-type Config = { ADMIN_PASSWORD?: string; ADMIN_SESSION_SECRET?: string; CLOUDINARY_CLOUD_NAME?: string; CLOUDINARY_API_KEY?: string; CLOUDINARY_API_SECRET?: string; DB?: { prepare(sql: string): { bind(...values: (string | number | null)[]): { run(): Promise<unknown> } } } };
+type Statement = { bind(...values: (string | number | null)[]): Statement; first<T>(): Promise<T | null>; run(): Promise<unknown> };
+type Config = { ADMIN_PASSWORD?: string; ADMIN_SESSION_SECRET?: string; CLOUDINARY_CLOUD_NAME?: string; CLOUDINARY_API_KEY?: string; CLOUDINARY_API_SECRET?: string; DB?: { prepare(sql: string): Statement } };
 const encoder = new TextEncoder();
 const managed = new Set(Object.values(mediaFiles).map(value => value.replace(/\.[^.]+$/, "")));
 const prefix = "vastraa-admin/";
@@ -73,21 +74,52 @@ export async function adminMedia(request: Request, config: Config): Promise<Resp
     const form = await request.formData().catch(() => null);
     const file = form?.get("file");
     if (!(file instanceof File) || file.size > 15_000_000 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) return json({ error: "Choose a JPG, PNG or WebP image under 15 MB." }, 400);
+    if (!config.DB) return json({ error: "Catalogue database is unavailable. Nothing was uploaded." }, 503);
+    const uploadId = String(form?.get("uploadId") || crypto.randomUUID());
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(uploadId)) return json({ error: "Invalid upload reference." }, 400);
+    const publicId = `${prefix}media-${uploadId}`;
+    let existing: { asset_id: string; public_id: string; secure_url: string } | null;
+    try { existing = await config.DB.prepare("SELECT asset_id,public_id,secure_url FROM managed_media WHERE public_id=?").bind(publicId).first(); }
+    catch { return json({ error: "Catalogue database is unavailable. Nothing was uploaded." }, 503); }
+    if (existing) return json(existing);
     const upload = new FormData(); upload.set("file", file);
     const replaceId = String(form?.get("public_id") || "");
     if (replaceId) return json({ error: "Replace images by attaching a new upload; existing Cloudinary files are preserved." }, 409);
-    else { upload.set("folder", "vastraa-admin"); upload.set("overwrite", "false"); }
+    else { upload.set("folder", "vastraa-admin"); upload.set("public_id", `media-${uploadId}`); upload.set("overwrite", "false"); }
     const title = String(form?.get("title") || file.name).slice(0, 120).replace(/[=|]/g, " ");
     upload.set("context", `title=${title}|alt=${title}`);
-    const result = await cloudRequest(config, "image/upload", { method: "POST", body: upload });
+    let result: Response;
+    let created = false;
+    try {
+      result = await cloudRequest(config, "image/upload", { method: "POST", body: upload });
+      created = result.ok;
+    } catch {
+      try { result = await cloudRequest(config, `resources/image/upload/${encodeURIComponent(publicId)}`); }
+      catch { return json({ error: "Upload outcome could not be confirmed. Retry the same image to recover it." }, 503); }
+      if (!result.ok) return json({ error: "Upload outcome could not be confirmed. Retry the same image to recover it." }, 503);
+    }
+    if (result.status === 409) {
+      result = await cloudRequest(config, `resources/image/upload/${encodeURIComponent(publicId)}`);
+      created = false;
+    }
     if (!result.ok) return result;
     const asset = await result.clone().json() as { asset_id?: string; public_id?: string; secure_url?: string };
-    if (!asset.asset_id || !asset.public_id?.startsWith(prefix) || !asset.secure_url?.startsWith(`https://res.cloudinary.com/${config.CLOUDINARY_CLOUD_NAME}/`)) return json({ error: "Cloudinary returned an asset outside the Vastraa admin folder." }, 502);
+    if (!asset.asset_id || asset.public_id !== publicId || !asset.secure_url?.startsWith(`https://res.cloudinary.com/${config.CLOUDINARY_CLOUD_NAME}/`)) return json({ error: "Cloudinary returned an unexpected asset. Review the admin upload folder." }, 502);
     try {
-      if (!config.DB) throw new Error("Catalogue database unavailable");
-      await config.DB.prepare("INSERT OR IGNORE INTO managed_media(asset_id,public_id,secure_url,cleanup_pending,created_at) VALUES(?,?,?,?,?)").bind(asset.asset_id, asset.public_id, asset.secure_url, 0, new Date().toISOString()).run();
-    } catch { return json({ error: "Image uploaded but could not be added to the catalogue. Please retry from the media library." }, 502); }
-    return result;
+      await config.DB.prepare("INSERT INTO managed_media(asset_id,public_id,secure_url,cleanup_pending,created_at) VALUES(?,?,?,?,?) ON CONFLICT(public_id) DO NOTHING").bind(asset.asset_id, asset.public_id, asset.secure_url, 0, new Date().toISOString()).run();
+      const registered = await config.DB.prepare("SELECT asset_id FROM managed_media WHERE public_id=?").bind(publicId).first<{ asset_id: string }>();
+      if (registered?.asset_id !== asset.asset_id) throw new Error("Upload reference conflict");
+    } catch {
+      if (created) {
+        const cleanup = new FormData(); cleanup.set("public_id", publicId); cleanup.set("invalidate", "true");
+        try {
+          const removed = await cloudRequest(config, "image/destroy", { method: "POST", body: cleanup });
+          if (removed.ok && ["ok", "not found"].includes((await removed.json()).result)) return json({ error: "Upload was rolled back because catalogue registration failed. Retry the image." }, 503);
+        } catch { /* The stable upload reference permits recovery on retry. */ }
+      }
+      return json({ error: "Image registration failed and cleanup could not be confirmed. Retry the same image to recover it." }, 502);
+    }
+    return json(asset);
   }
   const body = await request.json().catch(() => null);
   const publicId = String(body?.public_id || "");
